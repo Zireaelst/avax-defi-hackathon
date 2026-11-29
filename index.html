@@ -137,9 +137,27 @@
         <p class="muted maxw">Her takım en fazla 2,5 dakikalık demo videosu ve 2 dakikalık soru-cevapla değerlendiriliyor. Yalnızca bu hafta yapılan puanlanıyor.</p>
       </div>
       <div class="criteria glass-card" id="criteria"></div>
-      <div class="bonus glass-card">
-        <p class="bonus-badge">+5</p>
-        <div><h3>L1 bonusu</h3><p class="muted" data-bind="l1Bonus"></p></div>
+      <div class="l1" id="l1">
+        <div class="l1-top">
+          <div class="l1-copy">
+            <p class="kicker"><span class="dot"></span> L1 BONUSU</p>
+            <h3 class="l1-title">Kendi Avalanche L1'ini kur.<br/><span class="red">Demoda gerçekten kullan.</span></h3>
+            <p class="muted" data-bind="l1Bonus"></p>
+          </div>
+          <div class="l1-score" aria-label="100 puan artı 5 bonus, en fazla 105">
+            <div class="l1-num"><span class="l1-base">100</span><span class="l1-plus">+5</span></div>
+            <div class="l1-bar"><i class="l1-bar-base"></i><i class="l1-bar-bonus"></i></div>
+            <div class="l1-scale"><span>0</span><span>100</span><span class="red">105</span></div>
+            <p class="l1-allnone">Kısmi verilmez · ya +5 ya 0</p>
+          </div>
+        </div>
+        <div class="l1-diagram" aria-hidden="true">
+          <div class="node"><b>C-Chain</b><span>43114 · AVAX gas</span></div>
+          <div class="link"><span class="pulse"></span><em>ICM / ICTT</em></div>
+          <div class="node node-red"><b>Senin L1'in</b><span>kendi gas token'ı · allowlist · ücret modeli</span></div>
+        </div>
+        <ol class="l1-checks" id="l1Checks"></ol>
+        <div class="l1-why"><span class="label">Geçerli gerekçe örnekleri</span><span id="l1Why"></span></div>
       </div>
       <p class="small muted" data-bind="criteriaNote"></p>
     </section>

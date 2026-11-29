@@ -90,7 +90,13 @@ window.HACKATHON = {
     ["Innovation & Originality", 5, "Mevcut çözümlerden farkı."],
   ],
   criteriaNote: "Kriterler ve ağırlıklar taslak; değişirse etkinlikten önce duyurulacak.",
-  l1Bonus: "Kendi Avalanche L1'ini kuran ve demo sırasında L1 üzerinde gerçek işlem yapabilen, bunu RPC veya explorer ile doğrulatabilen ve neden C-Chain yerine kendi L1'ine ihtiyaç duyduğunu açıklayabilen projeler +5 bonus alır. Bonus kısmi verilmez.",
+  l1Bonus: "Çoğu proje doğrudan C-Chain üzerinde çalışır ve bu tamamen yeterli. Ürünün gerçekten kendi kurallarına ihtiyaç duyuyorsa, L1 kurup aşağıdaki üç koşulu sağlayan projeler 100 üzerinden puanlarına +5 alır.",
+  l1Checks: [
+    ["L1 çalışıyor", "Demo sırasında L1 üzerinde gerçek işlem yapılıyor. Yalnızca deploy edilmiş olması yetmiyor.", "canlı tx"],
+    ["Doğrulanabiliyor", "L1'in varlığı ve üzerindeki aktivite RPC, explorer veya judge tool özeti üzerinden görülebiliyor.", "RPC · explorer"],
+    ["Teknik gerekçesi var", "Ekip, ürünün neden C-Chain yerine kendi L1'ine ihtiyaç duyduğunu açıklayabiliyor.", "neden C-Chain değil?"],
+  ],
+  l1Why: ["Kendi gas token'ı", "İzinli erişim", "Uyumluluk gereksinimi", "Özel ücret yapısı", "Özel VM"],
 
   judges: [
     { name: "Mert Zamir", role: "Co-Founder & CTO", org: "Complizen", url: "https://www.linkedin.com/in/mertzamir/" },

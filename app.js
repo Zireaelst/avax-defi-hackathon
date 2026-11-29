@@ -54,17 +54,38 @@
   tick(); setInterval(tick, 1000);
 
   /* ── tracks ── */
-  const GLYPH_ROWS = (seed) => { let s = seed * 9301 + 49297, r = []; const ch = "·:+*#$01AVAX/\\"; for (let y = 0; y < 3; y++) { let row = ""; for (let x = 0; x < 14; x++) { s = (s * 9301 + 49297) % 233280; const h = 3 - Math.abs(x - 6.5) / 2.2; row += y < 3 - h ? " " : ch[s % ch.length]; } r.push(row); } return r.join("\n"); };
+  const ICONS = {
+    trading:      ["......#......","..#..###.....",".###.###...#.",".###.###..###",".###..#...###","..#.......###","...........#.","#############"],
+    lending:      ["..........#..",".........###.","..#####.#.#.#",".#######..#..","..#####...#..",".#######.....","..#####......",".#######....."],
+    payments:     ["#############","#...........#","#############","#############","#...........#","#.####...##.#","#...........#","#############"],
+    infra:        ["...#######...",".###########.",".####...####.",".####...####.",".###########.","..#########..","....#####....","......#......"],
+    rwa:          ["......#......","....#####....","..#########..",".#.#.#.#.#.#.",".#.#.#.#.#.#.",".#.#.#.#.#.#.",".###########.","#############"],
+    tokenization: ["....#####....","..##.....##..",".#...###...#.","#...#...#...#","#...#...#...#",".#...###...#.","..##.....##..","....#####...."],
+  };
+  // Dense glyphs only, so the silhouette reads; same char twice per cell keeps cells square and solid.
+  const GLYPH_CHARS = "#@$%";
+  const glyphIcon = (id, salt = 0) => (ICONS[id] || ICONS.infra).map((row, y) => [...row].map((c, x) => {
+    if (c !== "#") return '<i class="g-off">. </i>';
+    const ch = GLYPH_CHARS[(x * 5 + y * 3 + salt) % GLYPH_CHARS.length];
+    return `<i class="g-on">${ch}${ch}</i>`;
+  }).join("")).join("\n");
   $("#trackGrid").innerHTML = H.tracks.map((t, i) => `
     <article class="track" id="track-${t.id}">
       <span class="track-code">[ ${String(i + 1).padStart(2, "0")} / ${esc(t.code)} ]</span>
-      <pre class="track-glyph" aria-hidden="true">${esc(GLYPH_ROWS(i + 3))}</pre>
+      <pre class="track-glyph" aria-hidden="true" data-icon="${t.id}">${glyphIcon(t.id)}</pre>
       <p class="track-name" lang="en">${esc(t.title)}</p>
       <h3>${esc(t.hook)}</h3>
       <p>${esc(t.body)}</p>
       <div class="tags">${t.tags.map((g) => `<span class="tag" lang="en">${esc(g)}</span>`).join("")}</div>
       <div class="track-links"><a href="${esc(H.applyUrl)}" target="_blank" rel="noopener">Bu track'te başvur ↗</a><button type="button" data-prompt="${t.id}">AI prompt ↗</button></div>
     </article>`).join("");
+
+  // shimmer the glyph icon while the card is hovered
+  document.querySelectorAll(".track").forEach((card) => {
+    const pre = card.querySelector(".track-glyph"); let timer, salt = 0;
+    card.addEventListener("mouseenter", () => { if (paused) return; timer = setInterval(() => { pre.innerHTML = glyphIcon(pre.dataset.icon, ++salt); }, 90); });
+    card.addEventListener("mouseleave", () => { clearInterval(timer); salt = 0; pre.innerHTML = glyphIcon(pre.dataset.icon); });
+  });
 
   const promptFor = (t) => `${H.hosts} ${H.name} için bir takıma yardım ediyorsun. Track: "${t.title}".
 
@@ -110,6 +131,10 @@ Teslim: public repo (problem, hedef kullanıcı, mimari, contract adresleri), en
 
   /* ── criteria ── */
   $("#criteria").innerHTML = H.criteria.map(([n, w, d]) => `<div class="crit"><h3>${esc(n)}</h3><span class="w">%${w}</span><p>${esc(d)}</p><div class="meter"><i style="width:${w * 4}%"></i></div></div>`).join("");
+
+  /* ── L1 bonus ── */
+  $("#l1Checks").innerHTML = H.l1Checks.map(([h, p, tag], i) => `<li><span class="l1-n">0${i + 1}</span><div><h4>${esc(h)}</h4><p>${esc(p)}</p></div><span class="tag">${esc(tag)}</span></li>`).join("");
+  $("#l1Why").innerHTML = H.l1Why.map((w) => `<span class="tag">${esc(w)}</span>`).join("");
 
   /* ── toolkit / partners / faq ── */
   $("#toolList").innerHTML = H.toolkit.map(([n, d, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(n)}</b><i>↗</i><span>${esc(d)}</span></a></li>`).join("");
