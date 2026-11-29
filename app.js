@@ -78,7 +78,7 @@ Kısıtlar:
 - Demoda hangi kısmın gerçek contract'larla, hangisinin mock veriyle çalıştığını açıkça belirt.
 
 Teslim: public repo (problem, hedef kullanıcı, mimari, contract adresleri), en fazla 2,5 dakikalık demo videosu.
-Tarihler, kurallar ve teslim adımları: ${location.origin}/HACKATHON.md`;
+Önce şunu oku; tarihler, kurallar, Fuji kurulumu ve teslim paketi orada: ${(location.hostname === "localhost" ? H.siteUrl : location.origin)}/HACKATHON.md`;
   const dlg = $("#promptDlg");
   $("#dlgClose").onclick = () => dlg.close();
   $("#dlgCopy").onclick = async () => { try { await navigator.clipboard.writeText($("#dlgBody").textContent); $("#dlgCopy").textContent = "Kopyalandı ✓"; } catch { $("#dlgCopy").textContent = "Seçip kopyala"; } };
@@ -111,6 +111,18 @@ Tarihler, kurallar ve teslim adımları: ${location.origin}/HACKATHON.md`;
   $("#toolList").innerHTML = H.toolkit.map(([n, d, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(n)}</b><i>↗</i><span>${esc(d)}</span></a></li>`).join("");
   $("#partnerGrid").innerHTML = H.partners.map(([n, r, u]) => u ? `<a class="partner" href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(n)}</b><span>${esc(r)}</span></a>` : `<div class="partner"><b>${esc(n)}</b><span>${esc(r)}</span></div>`).join("");
   $("#faqList").innerHTML = H.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+
+  /* ── agentic section ── */
+  const site = (location.hostname === "localhost" || location.protocol === "file:") ? H.siteUrl : location.origin;
+  $("#agentPrompt").textContent = H.agentPrompt.replaceAll("{site}", site);
+  $("#agentCurl").textContent = H.agentCurl.replaceAll("{site}", site);
+  $("#agentKnow").innerHTML = H.agentKnows.map(([h, p], i) => `<li><span class="n">0${i + 1}</span><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></li>`).join("");
+  $("#agentTools").innerHTML = H.agentTools.map((t) => `<span class="tag">${esc(t)}</span>`).join("");
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-copy]"); if (!b) return;
+    try { await navigator.clipboard.writeText($(b.dataset.copy).textContent); b.textContent = "Kopyalandı ✓"; } catch { b.textContent = "Seçip kopyala"; }
+    setTimeout(() => { b.textContent = "Kopyala"; }, 1800);
+  });
 
   /* ── glyph field: a lit relief rendered as text characters ── */
   const RAMP = " .·:;-=+*xX#$%@";

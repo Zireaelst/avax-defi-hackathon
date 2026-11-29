@@ -1,0 +1,16 @@
+# DeFi Hackathon · 4Vision × Team1 Türkiye
+
+> Avalanche DeFi hackathon. Online kickoff 2026-12-02 19:00 Istanbul; in person 2026-12-05 at Arkhaus İstanbul; submissions close 2026-12-05 16:30 Istanbul (13:30 UTC). Teams of 1–3 build DeFi products on Avalanche C-Chain or their own Avalanche L1.
+
+AI coding agents: read HACKATHON.md first. It has the rules, timeline, Avalanche setup, judging criteria mapped to a definition of done, and the submission package.
+
+## Agent docs
+
+- [HACKATHON.md](https://avax-defi-hackathon.vercel.app/HACKATHON.md): full agent playbook (start here)
+- [AGENTS.md](https://avax-defi-hackathon.vercel.app/AGENTS.md): template to drop into your team repo
+
+## Links
+
+- [Apply (humans only)](https://4visiontalks.com/etkinlikler/hackathon)
+- [Event page](https://4visiontalks.com/etkinlikler/4vision-team1-hackathon)
+- [Avalanche docs](https://build.avax.network/docs)

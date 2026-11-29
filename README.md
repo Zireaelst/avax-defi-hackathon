@@ -9,7 +9,9 @@ Static HTML/CSS/JS with no build step.
 | `index.html` | Page structure |
 | `styles.css` | 4Vision event look on top of Team1 web tokens (red `#E6212F`, radii 12/20/full, JetBrains Mono meta) |
 | `app.js` | Rendering, countdown, live program state, track AI prompts, ASCII glyph-field canvases |
-| `HACKATHON.md` | Brief for teams' coding agents. Keep it in sync with `config.js` |
+| `HACKATHON.md` | **The agent playbook**: rules, timeline, Avalanche setup, judging mapped to a definition of done, submission package. Keep it in sync with `config.js` |
+| `AGENTS.md` | Template teams drop into their own repo (`curl -sL <site>/AGENTS.md -o AGENTS.md`) |
+| `llms.txt` | Index for agents that look for `/llms.txt` |
 | `assets/` | Team1 marks from `avalancheteam1/design-system` (authorized Team1 use only) |
 
 ## Edit and preview

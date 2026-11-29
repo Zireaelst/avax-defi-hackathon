@@ -29,7 +29,7 @@
         <img src="assets/team1-turkiye.svg" alt="Team1 Türkiye" class="brand-t1" />
       </a>
       <div class="nav-links">
-        <a href="#tracks">Track'ler</a><a href="#program">Program</a><a href="#odul">Ödüller</a>
+        <a href="#ajan">Ajanlar</a><a href="#tracks">Track'ler</a><a href="#program">Program</a><a href="#odul">Ödüller</a>
         <a href="#juri">Jüri</a><a href="#degerlendirme">Değerlendirme</a><a href="#sss">SSS</a>
       </div>
       <a class="btn btn-red sm" data-apply>Başvur <span aria-hidden="true">→</span></a>
@@ -46,7 +46,7 @@
         <p class="hero-prize" data-bind="prizeHeadline"></p>
         <div class="row gap">
           <a class="btn btn-red" data-apply>Başvur <span aria-hidden="true">→</span></a>
-          <a class="btn btn-glass" href="#tracks">Track'leri incele</a>
+          <a class="btn btn-glass" href="#ajan">Ajanına ver <span aria-hidden="true">→</span> HACKATHON.md</a>
         </div>
         <dl class="stats" id="stats"></dl>
       </div>
@@ -67,6 +67,29 @@
     </section>
 
     <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+    <!-- 00 AGENTIC -->
+    <section class="section container" id="ajan">
+      <div class="section-head">
+        <div><p class="kicker">00 / AGENTIC GELİŞTİRME</p><h2 class="h2">Ajanına HACKATHON.md'yi ver.<br/><span class="red">Sen karar ver, o ship etsin.</span></h2></div>
+        <p class="muted maxw">Claude Code, Codex, Cursor ya da Gemini CLI: hangisini kullanıyorsan tek bir cümleyle bu hackathonun bütün bağlamını alıyor. Tarihleri, kuralları, Fuji kurulumunu, jürinin neye baktığını ve teslim paketini biliyor.</p>
+      </div>
+      <div class="agent-grid">
+        <div class="agent-term">
+          <div class="term-bar"><span>&gt;_ ajanına yapıştır</span><button class="copy" type="button" data-copy="#agentPrompt">Kopyala</button></div>
+          <pre id="agentPrompt"></pre>
+          <div class="term-bar"><span>&gt;_ repo'na AGENTS.md ekle</span><button class="copy" type="button" data-copy="#agentCurl">Kopyala</button></div>
+          <pre id="agentCurl"></pre>
+          <div class="term-foot">
+            <a class="btn btn-red sm" href="HACKATHON.md" target="_blank" rel="noopener">HACKATHON.md'yi aç ↗</a>
+            <a class="btn btn-glass sm" href="AGENTS.md" download>AGENTS.md şablonu</a>
+            <a class="btn btn-glass sm" href="llms.txt" target="_blank" rel="noopener">llms.txt</a>
+          </div>
+        </div>
+        <ol class="agent-know" id="agentKnow"></ol>
+      </div>
+      <p class="agent-works"><span class="label">Şunlarla çalışır</span><span id="agentTools"></span></p>
+    </section>
 
     <!-- 01 TRACKS -->
     <section class="section container" id="tracks">
@@ -127,7 +150,7 @@
         <div>
           <p class="kicker">06 / BUILDER TOOLKIT</p>
           <h2 class="h2">Daha az kurulum.<br/><span class="red">Daha çok ship.</span></h2>
-          <p class="muted">Okumaktan çok yazmayı mı seviyorsun? <code>HACKATHON.md</code> dosyasını kodlama ajanına ver: tarihleri, track'leri, kuralları ve teslim adımlarını biliyor.</p>
+          <p class="muted">Fuji'de deploy, contract doğrulama, oracle ve L1 kurulumu için ihtiyacın olan her şey. Komutların hepsi <code>HACKATHON.md</code>'nin 5. bölümünde.</p>
           <div class="row gap"><a class="btn btn-white" href="HACKATHON.md" download>HACKATHON.md indir</a><a class="btn btn-glass" href="https://build.avax.network/docs" target="_blank" rel="noopener">Avalanche docs ↗</a></div>
         </div>
         <ul class="tool-list" id="toolList"></ul>

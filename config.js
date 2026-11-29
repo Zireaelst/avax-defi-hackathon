@@ -128,4 +128,16 @@ window.HACKATHON = {
     ["AI veya B2B projesi yapabilir miyim?", "DeFi ile anlamlı bir bağ kurduğu sürece evet. Bağ zayıfsa bu Market Need ve Avalanche Integration puanına yansır."],
     ["Track seçmek puanı etkiler mi?", "Hayır. Track'ler yön göstermek için; ayrı ödül kategorisi yok."],
   ],
+  // Agentic geliştirme bölümü
+  siteUrl: "https://avax-defi-hackathon.vercel.app",
+  agentPrompt: "{site}/HACKATHON.md dosyasını oku. 4Vision × Team1 Türkiye DeFi Hackathon'una katılıyorum; Avalanche üzerinde birlikte geliştireceğiz. Önce bana 3. bölümdeki soruları sor, kararları ben vereyim. Sonra Fuji kurulumunu yap ve AGENTS.md'yi repoya ekle.",
+  agentCurl: "curl -sL {site}/AGENTS.md -o AGENTS.md",
+  agentKnows: [
+    ["Kurallar ve zaman çizelgesi", "Kickoff, feature freeze, 16.30 teslim. Neyin sayılıp neyin sayılmadığı, PRIOR_WORK.md."],
+    ["Avalanche kurulumu", "Fuji RPC ve chain id, faucet, Foundry ile deploy, Snowtrace doğrulama, ne zaman kendi L1'in."],
+    ["Jürinin baktığı şey", "Her kriter bir \"definition of done\"a çevrilmiş: testler, RISKS.md, doğrulanabilir deployment, L1 bonusu."],
+    ["Teslim paketi", "README, PROBLEM, RISKS, DEPLOYMENTS, QA dosyaları; 2:30 demo video senaryosu; 16.00 kontrol listesi."],
+    ["Güvenlik sınırları", "Mainnet, para harcama ve teslim senin onayın olmadan yapılmaz. Anahtarlar asla repoya girmez."],
+  ],
+  agentTools: ["Claude Code", "Codex", "Cursor", "Gemini CLI", "Windsurf", "Boundless modelleri"],
 };
