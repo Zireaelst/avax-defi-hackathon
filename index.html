@@ -14,25 +14,29 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script>(function(){var q=new URLSearchParams(location.search).get("lang"),l=null;try{l=localStorage.getItem("lang")}catch(e){}var v=(q==="tr"||q==="en")?q:(l==="tr"||l==="en")?l:((navigator.language||"tr").toLowerCase().indexOf("tr")===0?"tr":"en");document.documentElement.lang=v;})();</script>
 </head>
 <body>
-  <a class="skip" href="#tracks">Track'lere geç</a>
+  <a class="skip" href="#tracks" data-i18n="skip">Track'lere geç</a>
 
   <!-- ambient fog (4Vision-style) -->
   <div class="fog" aria-hidden="true"><div class="fog-plum"></div><div class="fog-dusk"></div><div class="fog-red"></div><div class="fog-grain"></div></div>
 
   <header class="nav-wrap">
-    <nav class="nav glass" aria-label="Ana menü">
-      <a class="nav-brand" href="#top" aria-label="Ana sayfa">
+    <nav class="nav glass" aria-label="Ana menü" data-i18n-aria="navAria">
+      <a class="nav-brand" href="#top" aria-label="Ana sayfa" data-i18n-aria="homeAria">
         <span class="brand-4v">4Vision</span>
         <span class="brand-x">×</span>
         <img src="assets/team1-turkiye.svg" alt="Team1 Türkiye" class="brand-t1" />
       </a>
       <div class="nav-links">
-        <a href="#ajan">Ajanlar</a><a href="#tracks">Track'ler</a><a href="#program">Program</a><a href="#odul">Ödüller</a>
-        <a href="#juri">Jüri</a><a href="#degerlendirme">Değerlendirme</a><a href="#sss">SSS</a>
+        <a href="#ajan" data-i18n="navAgents">Ajanlar</a><a href="#tracks" data-i18n="navTracks">Track'ler</a><a href="#program" data-i18n="navProgram">Program</a><a href="#odul" data-i18n="navPrizes">Ödüller</a>
+        <a href="#juri" data-i18n="navJury">Jüri</a><a href="#degerlendirme" data-i18n="navJudging">Değerlendirme</a><a href="#sss" data-i18n="navFaq">SSS</a>
       </div>
-      <a class="btn btn-red sm" data-apply>Başvur <span aria-hidden="true">→</span></a>
+      <div class="nav-actions">
+        <div class="lang" role="group" data-i18n-aria="langLabel" aria-label="Dil"><button type="button" data-lang="tr">TR</button><button type="button" data-lang="en">EN</button></div>
+        <a class="btn btn-red sm" data-apply><span data-i18n="apply">Başvur</span> <span aria-hidden="true">→</span></a>
+      </div>
     </nav>
   </header>
 
@@ -40,13 +44,13 @@
     <!-- HERO -->
     <section class="hero container">
       <div class="hero-copy">
-        <p class="kicker"><span class="dot"></span> 5 Aralık 2026 · Arkhaus, İstanbul</p>
+        <p class="kicker"><span class="dot"></span> <span data-i18n="heroKicker">5 Aralık 2026 · Arkhaus, İstanbul</span></p>
         <h1 class="display">DeFi<br/>Hackathon</h1>
         <p class="hero-sub" data-bind="tagline"></p>
         <p class="hero-prize" data-bind="prizeHeadline"></p>
         <div class="row gap">
-          <a class="btn btn-red" data-apply>Başvur <span aria-hidden="true">→</span></a>
-          <a class="btn btn-glass" href="#ajan">Ajanına ver <span aria-hidden="true">→</span> HACKATHON.md</a>
+          <a class="btn btn-red" data-apply><span data-i18n="apply">Başvur</span> <span aria-hidden="true">→</span></a>
+          <a class="btn btn-glass" href="#ajan"><span data-i18n="heroAgent">Ajanına ver</span> <span aria-hidden="true">→</span> HACKATHON.md</a>
         </div>
         <dl class="stats" id="stats"></dl>
       </div>
@@ -58,7 +62,7 @@
           <p class="card-hosts">4Vision <span>×</span> team1 türkiye</p>
         </div>
         <div class="hero-card-bottom">
-          <p class="label">Teslime kalan</p>
+          <p class="label"></p>
           <div class="countdown" id="countdown"></div>
           <p class="phase" id="phase"></p>
         </div>
@@ -71,30 +75,30 @@
     <!-- 00 AGENTIC -->
     <section class="section container" id="ajan">
       <div class="section-head">
-        <div><p class="kicker">00 / AGENTIC GELİŞTİRME</p><h2 class="h2">HACKATHON.md<br/><span class="red">kodlama ajanın için</span></h2></div>
-        <p class="muted maxw">Claude Code, Codex veya Cursor gibi bir ajanla çalışıyorsan bu dosyayı ona okut. İçinde tarihler, kurallar, Fuji kurulumu, değerlendirme kriterleri ve teslim için hazırlanacak dosyalar var.</p>
+        <div><p class="kicker" data-i18n="agentKicker"></p><h2 class="h2" data-i18n="agentTitle"></h2></div>
+        <p class="muted maxw" data-i18n="agentLead"></p>
       </div>
       <div class="agent-grid">
         <div class="agent-term">
-          <div class="term-bar"><span>&gt;_ ajanına yapıştır</span><button class="copy" type="button" data-copy="#agentPrompt">Kopyala</button></div>
+          <div class="term-bar"><span data-i18n="agentPaste"></span><button class="copy" type="button" data-copy="#agentPrompt" data-i18n="copy">Kopyala</button></div>
           <pre id="agentPrompt"></pre>
-          <div class="term-bar"><span>&gt;_ repo'na AGENTS.md ekle</span><button class="copy" type="button" data-copy="#agentCurl">Kopyala</button></div>
+          <div class="term-bar"><span data-i18n="agentAdd"></span><button class="copy" type="button" data-copy="#agentCurl" data-i18n="copy">Kopyala</button></div>
           <pre id="agentCurl"></pre>
           <div class="term-foot">
-            <a class="btn btn-red sm" href="HACKATHON.md" target="_blank" rel="noopener">HACKATHON.md'yi aç ↗</a>
-            <a class="btn btn-glass sm" href="AGENTS.md" download>AGENTS.md şablonu</a>
+            <a class="btn btn-red sm" href="HACKATHON.md" target="_blank" rel="noopener" data-i18n="openMd"></a>
+            <a class="btn btn-glass sm" href="AGENTS.md" download data-i18n="agentsTpl"></a>
             <a class="btn btn-glass sm" href="llms.txt" target="_blank" rel="noopener">llms.txt</a>
           </div>
         </div>
         <ol class="agent-know" id="agentKnow"></ol>
       </div>
-      <p class="agent-works"><span class="label">Şunlarla çalışır</span><span id="agentTools"></span></p>
+      <p class="agent-works"><span class="label" data-i18n="worksWith"></span><span id="agentTools"></span></p>
     </section>
 
     <!-- 01 TRACKS -->
     <section class="section container" id="tracks">
       <div class="section-head">
-        <div><p class="kicker">01 / TRACK'LER</p><h2 class="h2">Hangi alanda<br/><span class="red">geliştirebilirsin?</span></h2></div>
+        <div><p class="kicker" data-i18n="tracksKicker"></p><h2 class="h2" data-i18n="tracksTitle"></h2></div>
         <p class="muted maxw" data-bind="trackNote"></p>
       </div>
       <div class="track-grid" id="trackGrid"></div>
@@ -103,9 +107,9 @@
     <!-- 02 PROGRAM -->
     <section class="section container" id="program">
       <div class="section-head">
-        <div><p class="kicker">02 / PROGRAM</p><h2 class="h2">Bir hafta online,<br/><span class="red">son gün Arkhaus'ta</span></h2></div>
+        <div><p class="kicker" data-i18n="programKicker"></p><h2 class="h2" data-i18n="programTitle"></h2></div>
         <div class="venue glass-card">
-          <p class="label">Mekân</p>
+          <p class="label" data-i18n="venue"></p>
           <p><a id="venueLink" target="_blank" rel="noopener"></a></p>
           <p class="muted small" id="venueAddr"></p>
         </div>
@@ -117,7 +121,7 @@
     <!-- 03 PRIZES -->
     <section class="section container" id="odul">
       <div class="section-head">
-        <div><p class="kicker">03 / ÖDÜLLER</p><h2 class="h2"><span data-bind="prizeHeadline"></span></h2></div>
+        <div><p class="kicker" data-i18n="prizesKicker"></p><h2 class="h2"><span data-bind="prizeHeadline"></span></h2></div>
       </div>
       <div class="podium" id="podium"></div>
       <div class="extras" id="extras"></div>
@@ -125,39 +129,39 @@
 
     <!-- 04 JUDGES -->
     <section class="section container" id="juri">
-      <p class="kicker">04 / JÜRİ</p>
-      <h2 class="h2">Projeleri <span class="red">değerlendirecek jüri</span></h2>
+      <p class="kicker" data-i18n="juryKicker"></p>
+      <h2 class="h2" data-i18n="juryTitle"></h2>
       <div class="judge-grid" id="judgeGrid"></div>
     </section>
 
     <!-- 05 CRITERIA -->
     <section class="section container" id="degerlendirme">
       <div class="section-head">
-        <div><p class="kicker">05 / DEĞERLENDİRME</p><h2 class="h2">Projeler nasıl<br/><span class="red">puanlanıyor?</span></h2></div>
-        <p class="muted maxw">Jüri her takımın en fazla 2,5 dakikalık demo videosunu izliyor, ardından 2 dakika soru soruyor. Yalnızca hackathon haftasında yapılan iş puanlanıyor.</p>
+        <div><p class="kicker" data-i18n="judgingKicker"></p><h2 class="h2" data-i18n="judgingTitle"></h2></div>
+        <p class="muted maxw" data-i18n="judgingLead"></p>
       </div>
       <div class="criteria glass-card" id="criteria"></div>
       <div class="l1" id="l1">
         <div class="l1-top">
           <div class="l1-copy">
-            <p class="kicker"><span class="dot"></span> L1 BONUSU</p>
-            <h3 class="l1-title">Kendi Avalanche L1'ini kurarsan<br/><span class="red">+5 puan</span></h3>
+            <p class="kicker"><span class="dot"></span> <span data-i18n="l1Kicker"></span></p>
+            <h3 class="l1-title" data-i18n="l1Title"></h3>
             <p class="muted" data-bind="l1Bonus"></p>
           </div>
-          <div class="l1-score" aria-label="100 puan artı 5 bonus, en fazla 105">
+          <div class="l1-score" data-i18n-aria="l1Aria">
             <div class="l1-num"><span class="l1-base">100</span><span class="l1-plus">+5</span></div>
             <div class="l1-bar"><i class="l1-bar-base"></i><i class="l1-bar-bonus"></i></div>
             <div class="l1-scale"><span>0</span><span>100</span><span class="red">105</span></div>
-            <p class="l1-allnone">Kısmi verilmez · ya +5 ya 0</p>
+            <p class="l1-allnone" data-i18n="l1AllNone"></p>
           </div>
         </div>
         <div class="l1-diagram" aria-hidden="true">
           <div class="node"><b>C-Chain</b><span>43114 · AVAX gas</span></div>
           <div class="link"><span class="pulse"></span><em>ICM / ICTT</em></div>
-          <div class="node node-red"><b>Senin L1'in</b><span>kendi gas token'ı · allowlist · ücret modeli</span></div>
+          <div class="node node-red"><b data-i18n="l1Yours"></b><span data-i18n="l1YoursSub"></span></div>
         </div>
         <ol class="l1-checks" id="l1Checks"></ol>
-        <div class="l1-why"><span class="label">Geçerli gerekçe örnekleri</span><span id="l1Why"></span></div>
+        <div class="l1-why"><span class="label" data-i18n="l1WhyLabel"></span><span id="l1Why"></span></div>
       </div>
       <p class="small muted" data-bind="criteriaNote"></p>
     </section>
@@ -166,10 +170,10 @@
     <section class="section container" id="toolkit">
       <div class="split">
         <div>
-          <p class="kicker">06 / BUILDER TOOLKIT</p>
-          <h2 class="h2">Kurulum için<br/><span class="red">gerekenler</span></h2>
-          <p class="muted">Fuji'de deploy, contract doğrulama, oracle ve L1 kurulumu için linkler. Komutlar <code>HACKATHON.md</code>'nin Procedure bölümünde.</p>
-          <div class="row gap"><a class="btn btn-white" href="HACKATHON.md" download>HACKATHON.md indir</a><a class="btn btn-glass" href="https://build.avax.network/docs" target="_blank" rel="noopener">Avalanche docs ↗</a></div>
+          <p class="kicker" data-i18n="toolkitKicker"></p>
+          <h2 class="h2" data-i18n="toolkitTitle"></h2>
+          <p class="muted" data-i18n="toolkitLead"></p>
+          <div class="row gap"><a class="btn btn-white" href="HACKATHON.md" download data-i18n="downloadMd"></a><a class="btn btn-glass" href="https://build.avax.network/docs" target="_blank" rel="noopener" data-i18n="docs"></a></div>
         </div>
         <ul class="tool-list" id="toolList"></ul>
       </div>
@@ -177,14 +181,14 @@
 
     <!-- PARTNERS -->
     <section class="section container" id="partnerler">
-      <p class="kicker">BİRLİKTE DÜZENLİYORUZ</p>
+      <p class="kicker" data-i18n="partnersKicker"></p>
       <div class="partner-grid" id="partnerGrid"></div>
     </section>
 
     <!-- 07 FAQ -->
     <section class="section container" id="sss">
       <div class="split">
-        <div><p class="kicker">07 / SSS</p><h2 class="h2">Sık sorulan<br/><span class="red">sorular</span></h2></div>
+        <div><p class="kicker" data-i18n="faqKicker"></p><h2 class="h2" data-i18n="faqTitle"></h2></div>
         <div class="faq" id="faqList"></div>
       </div>
     </section>
@@ -193,10 +197,10 @@
     <section class="cta container">
       <div class="cta-card">
         <canvas id="ctaGlyphs" aria-hidden="true"></canvas>
-        <p class="kicker">BAŞVURULAR AÇIK</p>
-        <h2 class="display sm">Başvurular<br/>açık</h2>
-        <p class="muted">Bireysel ya da 2–3 kişilik takımla başvurabilirsin. Takımdaki herkes formu ayrı dolduruyor; Luma kaydı başvuru yerine geçmiyor.</p>
-        <div class="row gap center"><a class="btn btn-red" data-apply>Başvur <span aria-hidden="true">→</span></a><a class="btn btn-glass" id="dayLink" target="_blank" rel="noopener">5 Aralık: günün tamamı ↗</a></div>
+        <p class="kicker" data-i18n="ctaKicker"></p>
+        <h2 class="display sm" data-i18n="ctaTitle"></h2>
+        <p class="muted" data-i18n="ctaLead"></p>
+        <div class="row gap center"><a class="btn btn-red" data-apply><span data-i18n="apply">Başvur</span> <span aria-hidden="true">→</span></a><a class="btn btn-glass" id="dayLink" target="_blank" rel="noopener" data-i18n="ctaDay"></a></div>
       </div>
     </section>
   </main>
@@ -204,13 +208,13 @@
   <footer class="footer container">
     <img src="assets/team1-white.svg" alt="Team1" class="footer-t1" />
     <p class="small muted">DeFi Hackathon · 4Vision × Team1 Türkiye</p>
-    <a class="small" href="#top">Başa dön ↑</a>
+    <a class="small" href="#top" data-i18n="backTop"></a>
   </footer>
 
   <dialog id="promptDlg">
     <p class="kicker" id="dlgTitle"></p>
     <pre id="dlgBody"></pre>
-    <div class="row gap"><button class="btn btn-red sm" id="dlgCopy" type="button">Prompt'u kopyala</button><a class="btn btn-glass sm" id="dlgFull" target="_blank" rel="noopener">Tam dosya ↗</a><button class="btn btn-glass sm" id="dlgClose" type="button">Kapat</button></div>
+    <div class="row gap"><button class="btn btn-red sm" id="dlgCopy" type="button" data-i18n="copyPrompt"></button><a class="btn btn-glass sm" id="dlgFull" target="_blank" rel="noopener" data-i18n="fullFile"></a><button class="btn btn-glass sm" id="dlgClose" type="button" data-i18n="close"></button></div>
   </dialog>
 
   <script src="config.js"></script>

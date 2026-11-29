@@ -1,21 +1,40 @@
 (() => {
-  const H = window.HACKATHON;
+  const C = window.HACKATHON;
+  const root = document.documentElement;
+  // Language: ?lang= → saved choice → browser language (set early in <head>)
+  const lang = root.lang === "en" ? "en" : "tr";
+  const L = C.i18n[lang], U = L.ui;
+  const H = { ...C, ...L };
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const usd = (n) => n.toLocaleString("tr-TR") + " $";
-  const root = document.documentElement;
+  const usd = (n) => lang === "tr" ? n.toLocaleString("tr-TR") + " $" : "$" + n.toLocaleString("en-US");
+
+  /* ── i18n: static strings, meta, language switch ── */
+  document.querySelectorAll("[data-i18n]").forEach((n) => { if (U[n.dataset.i18n] != null) n.innerHTML = U[n.dataset.i18n]; });
+  document.querySelectorAll("[data-i18n-aria]").forEach((n) => n.setAttribute("aria-label", U[n.dataset.i18nAria]));
+  document.title = L.title;
+  document.querySelector('meta[name="description"]').setAttribute("content", L.description);
+  root.style.setProperty("--now-label", `" ● ${U.now}"`);
+  document.querySelectorAll("[data-lang]").forEach((b) => {
+    b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+    b.onclick = () => {
+      if (b.dataset.lang === lang) return;
+      try { localStorage.setItem("lang", b.dataset.lang); } catch {}
+      const u = new URL(location.href); u.searchParams.set("lang", b.dataset.lang); location.replace(u.toString());
+    };
+  });
 
   /* ── bindings & links ── */
   document.querySelectorAll("[data-bind]").forEach((n) => { n.textContent = H[n.dataset.bind] ?? ""; });
   document.querySelectorAll("[data-apply]").forEach((a) => { a.href = H.applyUrl; a.target = "_blank"; a.rel = "noopener"; });
   $("#dayLink").href = H.dayUrl;
   $("#venueLink").href = H.venue.url; $("#venueLink").textContent = H.venue.name + " ↗"; $("#venueAddr").textContent = H.venue.address;
-  $("#stats").innerHTML = H.stats.map(([n, l]) => `<div><dt>${esc(n)}</dt><dd>${esc(l)}</dd></div>`).join("");
+  $("#stats").innerHTML = C.stats.map((n, i) => `<div><dt>${esc(n)}</dt><dd>${esc(L.stats[i])}</dd></div>`).join("");
 
   /* ── motion toggle ── */
   let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const mb = $("#motionBtn");
-  const syncMotion = () => { root.dataset.motion = paused ? "paused" : "running"; mb.textContent = paused ? "▶" : "❚❚"; mb.setAttribute("aria-label", paused ? "Animasyonu başlat" : "Animasyonu durdur"); };
+  const syncMotion = () => { root.dataset.motion = paused ? "paused" : "running"; mb.textContent = paused ? "▶" : "❚❚"; mb.setAttribute("aria-label", paused ? U.motionPlay : U.motionPause); };
   mb.onclick = () => { paused = !paused; syncMotion(); };
   syncMotion();
 
@@ -26,10 +45,11 @@
   /* ── countdown + program state ── */
   const T = (k) => new Date(H.schedule[k]).getTime();
   function phase(now) {
-    if (now < T("kickoff")) return ["Kickoff'a kalan", T("kickoff"), "2 Aralık 19.00 · online kickoff"];
-    if (now < T("submit")) return ["Teslime kalan", T("submit"), "Teslimler 5 Aralık 16.30'da kapanıyor"];
-    if (now < T("results")) return ["Jüri değerlendiriyor", 0, "Kazananlar akşam 4Vision Live sahnesinde"];
-    return ["Hackathon tamamlandı", 0, "Kazananlar 4Vision Live sahnesinde açıklandı"];
+    const P = U.phases;
+    if (now < T("kickoff")) return [P[0][0], T("kickoff"), P[0][1]];
+    if (now < T("submit")) return [P[1][0], T("submit"), P[1][1]];
+    if (now < T("results")) return [P[2][0], 0, P[2][1]];
+    return [P[3][0], 0, P[3][1]];
   }
   function tick() {
     const now = Date.now(), [label, target, note] = phase(now);
@@ -37,24 +57,24 @@
     $("#phase").textContent = note;
     if (target) {
       const s = Math.max(0, Math.floor((target - now) / 1000));
-      $("#countdown").innerHTML = [["GÜN", s / 86400], ["SAAT", (s / 3600) % 24], ["DAK", (s / 60) % 60], ["SN", s % 60]]
+      $("#countdown").innerHTML = [[U.units[0], s / 86400], [U.units[1], (s / 3600) % 24], [U.units[2], (s / 60) % 60], [U.units[3], s % 60]]
         .map(([u, v]) => `<div><b>${String(Math.floor(v)).padStart(2, "0")}</b><small>${u}</small></div>`).join("");
     } else $("#countdown").innerHTML = "";
     // program: now / done
     const rows = [...document.querySelectorAll("#programList li")];
     let current = -1;
-    H.program.forEach((p, i) => { if (now >= new Date(p[4]).getTime()) current = i; });
+    C.program.forEach((p, i) => { if (now >= new Date(p[1]).getTime()) current = i; });
     rows.forEach((li, i) => { li.classList.toggle("done", i < current); li.classList.toggle("now", i === current && now < T("results") + 6 * 3600e3); });
-    const start = new Date(H.program[0][4]).getTime(), end = new Date(H.program.at(-1)[4]).getTime();
+    const start = new Date(C.program[0][1]).getTime(), end = new Date(C.program.at(-1)[1]).getTime();
     $("#railFill").style.width = Math.min(100, Math.max(0, ((now - start) / (end - start)) * 100)) + "%";
   }
 
   /* ── program ── */
-  $("#programList").innerHTML = H.program.map(([d, t, h, p]) => `<li><span class="day">${esc(d)}</span><span class="time">${esc(t)}</span><div><h3>${esc(h)}</h3>${p ? `<p>${esc(p)}</p>` : ""}</div></li>`).join("");
+  $("#programList").innerHTML = L.program.map(([d, h, p], i) => `<li><span class="day">${esc(d)}</span><span class="time">${esc(C.program[i][0] ?? L.programEvening)}</span><div><h3>${esc(h)}</h3>${p ? `<p>${esc(p)}</p>` : ""}</div></li>`).join("");
   tick(); setInterval(tick, 1000);
 
   /* ── tracks ── */
-  $("#trackGrid").innerHTML = H.tracks.map((t, i) => `
+  $("#trackGrid").innerHTML = C.tracks.map((t0, i) => { const t = { ...t0, ...L.tracks[t0.id] }; return `
     <article class="track" id="track-${t.id}">
       <span class="track-code">[ ${String(i + 1).padStart(2, "0")} / ${esc(t.code)} ]</span>
       <div class="track-art" aria-hidden="true"><canvas data-icon="${t.id}"></canvas></div>
@@ -62,29 +82,17 @@
       <h3>${esc(t.hook)}</h3>
       <p>${esc(t.body)}</p>
       <div class="tags">${t.tags.map((g) => `<span class="tag" lang="en">${esc(g)}</span>`).join("")}</div>
-      <div class="track-links"><a href="${esc(H.applyUrl)}" target="_blank" rel="noopener">Bu track'te başvur ↗</a><button type="button" data-prompt="${t.id}">AI prompt ↗</button></div>
-    </article>`).join("");
+      <div class="track-links"><a href="${esc(H.applyUrl)}" target="_blank" rel="noopener">${U.trackApply}</a><button type="button" data-prompt="${t.id}">${U.aiPrompt}</button></div>
+    </article>`; }).join("");
 
-  const promptFor = (t) => `${H.hosts} ${H.name} için bir takıma yardım ediyorsun. Track: "${t.title}".
-
-Hedef: ${t.body}
-
-Kısıtlar:
-- Önce Avalanche Fuji testnet'e (chain id 43113) deploy et; mainnet opsiyonel. Contract adreslerini README'ye yaz.
-- Solidity + Foundry ve jürinin 2 dakikada tıklayıp görebileceği minimal bir web arayüzü kullan.
-- Avalanche'ın (C-Chain, kendi L1, ICM/ICTT) bu tasarıma neden katkı sağladığını açıkla; sağlamıyorsa açıkça söyle.
-- Para hareket ettiren her yol için test yaz. En büyük 3 riski (reentrancy, oracle manipülasyonu, liquidation vb.) ve tasarımın bunları nasıl ele aldığını listele.
-- Demoda hangi kısmın gerçek contract'larla, hangisinin mock veriyle çalıştığını açıkça belirt.
-
-Teslim: public repo (problem, hedef kullanıcı, mimari, contract adresleri), en fazla 2,5 dakikalık demo videosu.
-Önce şunu oku; tarihler, kurallar, Fuji kurulumu ve teslim paketi orada: ${(location.hostname === "localhost" ? H.siteUrl : location.origin)}/HACKATHON.md`;
+  const promptFor = (t) => `Read ${H.siteUrl}/HACKATHON.md first. I'm taking part in the ${H.name} by ${H.hosts}, track: ${t.title}.`;
   const dlg = $("#promptDlg");
   $("#dlgClose").onclick = () => dlg.close();
-  $("#dlgCopy").onclick = async () => { try { await navigator.clipboard.writeText($("#dlgBody").textContent); $("#dlgCopy").textContent = "Kopyalandı ✓"; } catch { $("#dlgCopy").textContent = "Seçip kopyala"; } };
+  $("#dlgCopy").onclick = async () => { try { await navigator.clipboard.writeText($("#dlgBody").textContent); $("#dlgCopy").textContent = U.copied; } catch { $("#dlgCopy").textContent = U.copyFail; } };
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-prompt]"); if (!b) return;
-    const t = H.tracks.find((x) => x.id === b.dataset.prompt);
-    $("#dlgTitle").textContent = `AI PROMPT · ${t.title.toUpperCase()}`; $("#dlgBody").textContent = promptFor(t); $("#dlgCopy").textContent = "Prompt'u kopyala";
+    const t = C.tracks.find((x) => x.id === b.dataset.prompt);
+    $("#dlgTitle").textContent = `AI PROMPT · ${t.title.toUpperCase()}`; $("#dlgBody").textContent = promptFor(t); $("#dlgCopy").textContent = U.copyPrompt;
     $("#dlgFull").href = `prompts/${t.id}.md`; dlg.showModal();
     fetch(`prompts/${t.id}.md`).then((r) => r.ok ? r.text() : Promise.reject()).then((md) => {
       const parts = md.split(/^---$/m); if (parts.length >= 3) $("#dlgBody").textContent = parts[1].trim();
@@ -92,11 +100,11 @@ Teslim: public repo (problem, hedef kullanıcı, mimari, contract adresleri), en
   });
 
   /* ── prizes ── */
-  $("#podium").innerHTML = H.prizes.map((p, i) => `
+  $("#podium").innerHTML = C.prizes.map((p, i) => `
     <div class="prize${i === 0 ? " first" : ""}">
-      <p class="place">${esc(p.place)}</p>
+      <p class="place">${esc(L.prizePlaces[i])}</p>
       <p class="cash">${usd(p.cash)}</p>
-      <ul><li><span>DT Cloud kredisi</span><span>${usd(p.dt)}</span></li><li><span>Boundless inference kredisi</span><span>${usd(p.boundless)}</span></li></ul>
+      <ul><li><span>${U.dtCredit}</span><span>${usd(p.dt)}</span></li><li><span>${U.bdCredit}</span><span>${usd(p.boundless)}</span></li></ul>
     </div>`).join("");
   $("#extras").innerHTML = H.prizeExtras.map(([h, p]) => `<div class="glass-card"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
 
@@ -104,19 +112,19 @@ Teslim: public repo (problem, hedef kullanıcı, mimari, contract adresleri), en
   const initials = (n) => n.split(" ").map((w) => w[0]).slice(0, 2).join("");
   $("#judgeGrid").innerHTML = H.judges.map((j) => {
     const inner = `<div class="avatar">${esc(initials(j.name))}</div><h3>${esc(j.name)}</h3><p>${esc(j.role)}</p><p class="org">${esc(j.org)}</p>`;
-    return j.url ? `<a class="judge" href="${esc(j.url)}" target="_blank" rel="noopener" aria-label="${esc(j.name)}, LinkedIn profili">${inner}</a>` : `<div class="judge">${inner}</div>`;
+    return j.url ? `<a class="judge" href="${esc(j.url)}" target="_blank" rel="noopener" aria-label="${esc(j.name)}, ${U.linkedin}">${inner}</a>` : `<div class="judge">${inner}</div>`;
   }).join("");
 
   /* ── criteria ── */
-  $("#criteria").innerHTML = H.criteria.map(([n, w, d]) => `<div class="crit"><h3>${esc(n)}</h3><span class="w">%${w}</span><p>${esc(d)}</p><div class="meter"><i style="width:${w * 4}%"></i></div></div>`).join("");
+  $("#criteria").innerHTML = C.criteria.map(([n, w], i) => `<div class="crit"><h3>${esc(n)}</h3><span class="w">${lang === "tr" ? "%" + w : w + "%"}</span><p>${esc(L.criteria[i])}</p><div class="meter"><i style="width:${w * 4}%"></i></div></div>`).join("");
 
   /* ── L1 bonus ── */
   $("#l1Checks").innerHTML = H.l1Checks.map(([h, p, tag], i) => `<li><span class="l1-n">0${i + 1}</span><div><h4>${esc(h)}</h4><p>${esc(p)}</p></div><span class="tag">${esc(tag)}</span></li>`).join("");
   $("#l1Why").innerHTML = H.l1Why.map((w) => `<span class="tag">${esc(w)}</span>`).join("");
 
   /* ── toolkit / partners / faq ── */
-  $("#toolList").innerHTML = H.toolkit.map(([n, d, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(n)}</b><i>↗</i><span>${esc(d)}</span></a></li>`).join("");
-  $("#partnerGrid").innerHTML = H.partners.map(([n, r, u]) => u ? `<a class="partner" href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(n)}</b><span>${esc(r)}</span></a>` : `<div class="partner"><b>${esc(n)}</b><span>${esc(r)}</span></div>`).join("");
+  $("#toolList").innerHTML = C.toolkit.map(([n, u], i) => `<li><a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(n)}</b><i>↗</i><span>${esc(L.toolkit[i])}</span></a></li>`).join("");
+  $("#partnerGrid").innerHTML = C.partners.map(([n, u], i) => { const r = L.partnerRoles[i]; return u ? `<a class="partner" href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(n)}</b><span>${esc(r)}</span></a>` : `<div class="partner"><b>${esc(n)}</b><span>${esc(r)}</span></div>`; }).join("");
   $("#faqList").innerHTML = H.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
 
   /* ── agentic section ── */
@@ -124,11 +132,11 @@ Teslim: public repo (problem, hedef kullanıcı, mimari, contract adresleri), en
   $("#agentPrompt").textContent = H.agentPrompt.replaceAll("{site}", site);
   $("#agentCurl").textContent = H.agentCurl.replaceAll("{site}", site);
   $("#agentKnow").innerHTML = H.agentKnows.map(([h, p], i) => `<li><span class="n">0${i + 1}</span><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></li>`).join("");
-  $("#agentTools").innerHTML = H.agentTools.map((t) => `<span class="tag">${esc(t)}</span>`).join("");
+  $("#agentTools").innerHTML = [...C.agentTools, L.agentToolsExtra].map((t) => `<span class="tag">${esc(t)}</span>`).join("");
   document.addEventListener("click", async (e) => {
     const b = e.target.closest("[data-copy]"); if (!b) return;
-    try { await navigator.clipboard.writeText($(b.dataset.copy).textContent); b.textContent = "Kopyalandı ✓"; } catch { b.textContent = "Seçip kopyala"; }
-    setTimeout(() => { b.textContent = "Kopyala"; }, 1800);
+    try { await navigator.clipboard.writeText($(b.dataset.copy).textContent); b.textContent = U.copied; } catch { b.textContent = U.copyFail; }
+    setTimeout(() => { b.textContent = U.copy; }, 1800);
   });
 
   /* ── glyph field: a lit relief rendered as text characters ── */

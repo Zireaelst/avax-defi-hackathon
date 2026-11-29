@@ -5,7 +5,7 @@ Static HTML/CSS/JS with no build step.
 
 | File | What it holds |
 | --- | --- |
-| `config.js` | **All content**: dates, tracks, program, prizes, jury, criteria, partners, FAQ, links |
+| `config.js` | **All content**. Shared data (links, dates, amounts, names) at the top; Turkish and English text under `i18n.tr` and `i18n.en` — keep both in sync |
 | `index.html` | Page structure |
 | `styles.css` | 4Vision event look on top of Team1 web tokens (red `#E6212F`, radii 12/20/full, JetBrains Mono meta) |
 | `app.js` | Rendering, countdown, live program state, track AI prompts, ASCII glyph-field canvases |
@@ -13,6 +13,10 @@ Static HTML/CSS/JS with no build step.
 | `AGENTS.md` | Template teams drop into their own repo (`curl -sL <site>/AGENTS.md -o AGENTS.md`) |
 | `llms.txt` | Index for agents that look for `/llms.txt` |
 | `assets/` | Team1 marks from `avalancheteam1/design-system` (authorized Team1 use only) |
+
+## Languages
+
+The site is Turkish and English. The TR / EN switch in the nav sets `?lang=` and remembers the choice; without one, the browser language decides (Turkish browsers get Turkish, everyone else English). Static page strings use `data-i18n` keys from `i18n.<lang>.ui`. `HACKATHON.md`, `AGENTS.md` and `/prompts` stay in English for agents.
 
 ## Edit and preview
 
