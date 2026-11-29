@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DeFi Hackathon · 4Vision × Team1 Türkiye</title>
+  <meta name="description" content="Avalanche üzerinde DeFi hackathonu. 2 Aralık online kickoff, 5 Aralık 2026 Arkhaus İstanbul. 2.000 $ nakit + 100.000 $'a varan kredi." />
+  <meta property="og:title" content="DeFi Hackathon · 4Vision × Team1 Türkiye" />
+  <meta property="og:description" content="Avalanche üzerinde DeFi. Bir hafta online, bir gün İstanbul'da. 5 Aralık 2026, Arkhaus." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/apple-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#tracks">Track'lere geç</a>
+
+  <!-- ambient fog (4Vision-style) -->
+  <div class="fog" aria-hidden="true"><div class="fog-plum"></div><div class="fog-dusk"></div><div class="fog-red"></div><div class="fog-grain"></div></div>
+
+  <header class="nav-wrap">
+    <nav class="nav glass" aria-label="Ana menü">
+      <a class="nav-brand" href="#top" aria-label="Ana sayfa">
+        <span class="brand-4v">4Vision</span>
+        <span class="brand-x">×</span>
+        <img src="assets/team1-turkiye.svg" alt="Team1 Türkiye" class="brand-t1" />
+      </a>
+      <div class="nav-links">
+        <a href="#tracks">Track'ler</a><a href="#program">Program</a><a href="#odul">Ödüller</a>
+        <a href="#juri">Jüri</a><a href="#degerlendirme">Değerlendirme</a><a href="#sss">SSS</a>
+      </div>
+      <a class="btn btn-red sm" data-apply>Başvur <span aria-hidden="true">→</span></a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero container">
+      <div class="hero-copy">
+        <p class="kicker"><span class="dot"></span> 5 Aralık 2026 · Arkhaus, İstanbul</p>
+        <h1 class="display">DeFi<br/>Hackathon</h1>
+        <p class="hero-sub" data-bind="tagline"></p>
+        <p class="hero-prize" data-bind="prizeHeadline"></p>
+        <div class="row gap">
+          <a class="btn btn-red" data-apply>Başvur <span aria-hidden="true">→</span></a>
+          <a class="btn btn-glass" href="#tracks">Track'leri incele</a>
+        </div>
+        <dl class="stats" id="stats"></dl>
+      </div>
+      <div class="hero-card">
+        <div class="card-glow"></div>
+        <canvas id="glyphs" aria-hidden="true"></canvas>
+        <div class="hero-card-top">
+          <p class="time-chip"><span class="bar-key"></span> 11:00 – 18:00</p>
+          <p class="card-hosts">4Vision <span>×</span> team1 türkiye</p>
+        </div>
+        <div class="hero-card-bottom">
+          <p class="label">Teslime kalan</p>
+          <div class="countdown" id="countdown"></div>
+          <p class="phase" id="phase"></p>
+        </div>
+        <button class="motion-btn" id="motionBtn" type="button">❚❚</button>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+    <!-- 01 TRACKS -->
+    <section class="section container" id="tracks">
+      <div class="section-head">
+        <div><p class="kicker">01 / TRACK'LER</p><h2 class="h2">Çözmeye değer<br/><span class="red">bir problem seç.</span></h2></div>
+        <p class="muted maxw" data-bind="trackNote"></p>
+      </div>
+      <div class="track-grid" id="trackGrid"></div>
+    </section>
+
+    <!-- 02 PROGRAM -->
+    <section class="section container" id="program">
+      <div class="section-head">
+        <div><p class="kicker">02 / PROGRAM</p><h2 class="h2">Bir hafta online.<br/><span class="red">Bir gün Arkhaus.</span></h2></div>
+        <div class="venue glass-card">
+          <p class="label">Mekân</p>
+          <p><a id="venueLink" target="_blank" rel="noopener"></a></p>
+          <p class="muted small" id="venueAddr"></p>
+        </div>
+      </div>
+      <div class="rail" aria-hidden="true"><div class="rail-fill" id="railFill"></div></div>
+      <ol class="program" id="programList"></ol>
+    </section>
+
+    <!-- 03 PRIZES -->
+    <section class="section container" id="odul">
+      <div class="section-head">
+        <div><p class="kicker">03 / ÖDÜLLER</p><h2 class="h2"><span data-bind="prizeHeadline"></span></h2></div>
+      </div>
+      <div class="podium" id="podium"></div>
+      <div class="extras" id="extras"></div>
+    </section>
+
+    <!-- 04 JUDGES -->
+    <section class="section container" id="juri">
+      <p class="kicker">04 / JÜRİ</p>
+      <h2 class="h2">Yaptığını <span class="red">kimler değerlendirecek?</span></h2>
+      <div class="judge-grid" id="judgeGrid"></div>
+    </section>
+
+    <!-- 05 CRITERIA -->
+    <section class="section container" id="degerlendirme">
+      <div class="section-head">
+        <div><p class="kicker">05 / DEĞERLENDİRME</p><h2 class="h2">Çalışan ürün.<br/><span class="red">Gerçek problem.</span></h2></div>
+        <p class="muted maxw">Her takım en fazla 2,5 dakikalık demo videosu ve 2 dakikalık soru-cevapla değerlendiriliyor. Yalnızca bu hafta yapılan puanlanıyor.</p>
+      </div>
+      <div class="criteria glass-card" id="criteria"></div>
+      <div class="bonus glass-card">
+        <p class="bonus-badge">+5</p>
+        <div><h3>L1 bonusu</h3><p class="muted" data-bind="l1Bonus"></p></div>
+      </div>
+      <p class="small muted" data-bind="criteriaNote"></p>
+    </section>
+
+    <!-- 06 TOOLKIT -->
+    <section class="section container" id="toolkit">
+      <div class="split">
+        <div>
+          <p class="kicker">06 / BUILDER TOOLKIT</p>
+          <h2 class="h2">Daha az kurulum.<br/><span class="red">Daha çok ship.</span></h2>
+          <p class="muted">Okumaktan çok yazmayı mı seviyorsun? <code>HACKATHON.md</code> dosyasını kodlama ajanına ver: tarihleri, track'leri, kuralları ve teslim adımlarını biliyor.</p>
+          <div class="row gap"><a class="btn btn-white" href="HACKATHON.md" download>HACKATHON.md indir</a><a class="btn btn-glass" href="https://build.avax.network/docs" target="_blank" rel="noopener">Avalanche docs ↗</a></div>
+        </div>
+        <ul class="tool-list" id="toolList"></ul>
+      </div>
+    </section>
+
+    <!-- PARTNERS -->
+    <section class="section container" id="partnerler">
+      <p class="kicker">BİRLİKTE DÜZENLİYORUZ</p>
+      <div class="partner-grid" id="partnerGrid"></div>
+    </section>
+
+    <!-- 07 FAQ -->
+    <section class="section container" id="sss">
+      <div class="split">
+        <div><p class="kicker">07 / SSS</p><h2 class="h2">Sorular?<br/><span class="red">Buradan başla.</span></h2></div>
+        <div class="faq" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta container">
+      <div class="cta-card">
+        <canvas id="ctaGlyphs" aria-hidden="true"></canvas>
+        <p class="kicker">BAŞVURULAR AÇIK</p>
+        <h2 class="display sm">Dördüncü vizyon<br/>builder'lar.</h2>
+        <p class="muted">Sahnede girişimci, yatırımcı ve içerik üretici konuşurken builder'lar hackathon alanında üretiyor.</p>
+        <div class="row gap center"><a class="btn btn-red" data-apply>Başvur <span aria-hidden="true">→</span></a><a class="btn btn-glass" id="dayLink" target="_blank" rel="noopener">5 Aralık: günün tamamı ↗</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <img src="assets/team1-white.svg" alt="Team1" class="footer-t1" />
+    <p class="small muted">DeFi Hackathon · 4Vision × Team1 Türkiye · Avalanche üzerinde inşa edildi</p>
+    <a class="small" href="#top">Başa dön ↑</a>
+  </footer>
+
+  <dialog id="promptDlg">
+    <p class="kicker" id="dlgTitle"></p>
+    <pre id="dlgBody"></pre>
+    <div class="row gap"><button class="btn btn-red sm" id="dlgCopy" type="button">Prompt'u kopyala</button><button class="btn btn-glass sm" id="dlgClose" type="button">Kapat</button></div>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

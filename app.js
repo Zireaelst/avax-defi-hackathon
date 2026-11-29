@@ -1,0 +1,190 @@
+(() => {
+  const H = window.HACKATHON;
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const usd = (n) => n.toLocaleString("tr-TR") + " $";
+  const root = document.documentElement;
+
+  /* ── bindings & links ── */
+  document.querySelectorAll("[data-bind]").forEach((n) => { n.textContent = H[n.dataset.bind] ?? ""; });
+  document.querySelectorAll("[data-apply]").forEach((a) => { a.href = H.applyUrl; a.target = "_blank"; a.rel = "noopener"; });
+  $("#dayLink").href = H.dayUrl;
+  $("#venueLink").href = H.venue.url; $("#venueLink").textContent = H.venue.name + " ↗"; $("#venueAddr").textContent = H.venue.address;
+  $("#stats").innerHTML = H.stats.map(([n, l]) => `<div><dt>${esc(n)}</dt><dd>${esc(l)}</dd></div>`).join("");
+
+  /* ── motion toggle ── */
+  let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mb = $("#motionBtn");
+  const syncMotion = () => { root.dataset.motion = paused ? "paused" : "running"; mb.textContent = paused ? "▶" : "❚❚"; mb.setAttribute("aria-label", paused ? "Animasyonu başlat" : "Animasyonu durdur"); };
+  mb.onclick = () => { paused = !paused; syncMotion(); };
+  syncMotion();
+
+  /* ── marquee ── */
+  const items = [...H.marquee, ...H.marquee];
+  $("#marquee").innerHTML = [...items, ...items].map((t) => `<span>${esc(t)}</span><span class="sep">▲</span>`).join("");
+
+  /* ── countdown + program state ── */
+  const T = (k) => new Date(H.schedule[k]).getTime();
+  function phase(now) {
+    if (now < T("kickoff")) return ["Kickoff'a kalan", T("kickoff"), "2 Aralık 19.00 · online kickoff"];
+    if (now < T("submit")) return ["Teslime kalan", T("submit"), "Teslimler 5 Aralık 16.30'da kapanıyor"];
+    if (now < T("results")) return ["Jüri değerlendiriyor", 0, "Kazananlar akşam 4Vision Live sahnesinde"];
+    return ["Hackathon tamamlandı", 0, "Kazananlar 4Vision Live sahnesinde açıklandı"];
+  }
+  function tick() {
+    const now = Date.now(), [label, target, note] = phase(now);
+    $(".hero-card-bottom .label").textContent = label;
+    $("#phase").textContent = note;
+    if (target) {
+      const s = Math.max(0, Math.floor((target - now) / 1000));
+      $("#countdown").innerHTML = [["GÜN", s / 86400], ["SAAT", (s / 3600) % 24], ["DAK", (s / 60) % 60], ["SN", s % 60]]
+        .map(([u, v]) => `<div><b>${String(Math.floor(v)).padStart(2, "0")}</b><small>${u}</small></div>`).join("");
+    } else $("#countdown").innerHTML = "";
+    // program: now / done
+    const rows = [...document.querySelectorAll("#programList li")];
+    let current = -1;
+    H.program.forEach((p, i) => { if (now >= new Date(p[4]).getTime()) current = i; });
+    rows.forEach((li, i) => { li.classList.toggle("done", i < current); li.classList.toggle("now", i === current && now < T("results") + 6 * 3600e3); });
+    const start = new Date(H.program[0][4]).getTime(), end = new Date(H.program.at(-1)[4]).getTime();
+    $("#railFill").style.width = Math.min(100, Math.max(0, ((now - start) / (end - start)) * 100)) + "%";
+  }
+
+  /* ── program ── */
+  $("#programList").innerHTML = H.program.map(([d, t, h, p]) => `<li><span class="day">${esc(d)}</span><span class="time">${esc(t)}</span><div><h3>${esc(h)}</h3>${p ? `<p>${esc(p)}</p>` : ""}</div></li>`).join("");
+  tick(); setInterval(tick, 1000);
+
+  /* ── tracks ── */
+  const GLYPH_ROWS = (seed) => { let s = seed * 9301 + 49297, r = []; const ch = "·:+*#$01AVAX/\\"; for (let y = 0; y < 3; y++) { let row = ""; for (let x = 0; x < 14; x++) { s = (s * 9301 + 49297) % 233280; const h = 3 - Math.abs(x - 6.5) / 2.2; row += y < 3 - h ? " " : ch[s % ch.length]; } r.push(row); } return r.join("\n"); };
+  $("#trackGrid").innerHTML = H.tracks.map((t, i) => `
+    <article class="track" id="track-${t.id}">
+      <span class="track-code">[ ${String(i + 1).padStart(2, "0")} / ${esc(t.code)} ]</span>
+      <pre class="track-glyph" aria-hidden="true">${esc(GLYPH_ROWS(i + 3))}</pre>
+      <p class="track-name" lang="en">${esc(t.title)}</p>
+      <h3>${esc(t.hook)}</h3>
+      <p>${esc(t.body)}</p>
+      <div class="tags">${t.tags.map((g) => `<span class="tag" lang="en">${esc(g)}</span>`).join("")}</div>
+      <div class="track-links"><a href="${esc(H.applyUrl)}" target="_blank" rel="noopener">Bu track'te başvur ↗</a><button type="button" data-prompt="${t.id}">AI prompt ↗</button></div>
+    </article>`).join("");
+
+  const promptFor = (t) => `${H.hosts} ${H.name} için bir takıma yardım ediyorsun. Track: "${t.title}".
+
+Hedef: ${t.body}
+
+Kısıtlar:
+- Önce Avalanche Fuji testnet'e (chain id 43113) deploy et; mainnet opsiyonel. Contract adreslerini README'ye yaz.
+- Solidity + Foundry ve jürinin 2 dakikada tıklayıp görebileceği minimal bir web arayüzü kullan.
+- Avalanche'ın (C-Chain, kendi L1, ICM/ICTT) bu tasarıma neden katkı sağladığını açıkla; sağlamıyorsa açıkça söyle.
+- Para hareket ettiren her yol için test yaz. En büyük 3 riski (reentrancy, oracle manipülasyonu, liquidation vb.) ve tasarımın bunları nasıl ele aldığını listele.
+- Demoda hangi kısmın gerçek contract'larla, hangisinin mock veriyle çalıştığını açıkça belirt.
+
+Teslim: public repo (problem, hedef kullanıcı, mimari, contract adresleri), en fazla 2,5 dakikalık demo videosu.
+Tarihler, kurallar ve teslim adımları: ${location.origin}/HACKATHON.md`;
+  const dlg = $("#promptDlg");
+  $("#dlgClose").onclick = () => dlg.close();
+  $("#dlgCopy").onclick = async () => { try { await navigator.clipboard.writeText($("#dlgBody").textContent); $("#dlgCopy").textContent = "Kopyalandı ✓"; } catch { $("#dlgCopy").textContent = "Seçip kopyala"; } };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-prompt]"); if (!b) return;
+    const t = H.tracks.find((x) => x.id === b.dataset.prompt);
+    $("#dlgTitle").textContent = `AI PROMPT · ${t.title.toUpperCase()}`; $("#dlgBody").textContent = promptFor(t); $("#dlgCopy").textContent = "Prompt'u kopyala"; dlg.showModal();
+  });
+
+  /* ── prizes ── */
+  $("#podium").innerHTML = H.prizes.map((p, i) => `
+    <div class="prize${i === 0 ? " first" : ""}">
+      <p class="place">${esc(p.place)}</p>
+      <p class="cash">${usd(p.cash)}</p>
+      <ul><li><span>DT Cloud kredisi</span><span>${usd(p.dt)}</span></li><li><span>Boundless inference kredisi</span><span>${usd(p.boundless)}</span></li></ul>
+    </div>`).join("");
+  $("#extras").innerHTML = H.prizeExtras.map(([h, p]) => `<div class="glass-card"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
+
+  /* ── judges ── */
+  const initials = (n) => n.split(" ").map((w) => w[0]).slice(0, 2).join("");
+  $("#judgeGrid").innerHTML = H.judges.map((j) => {
+    const inner = `<div class="avatar">${esc(initials(j.name))}</div><h3>${esc(j.name)}</h3><p>${esc(j.role)}</p><p class="org">${esc(j.org)}</p>`;
+    return j.url ? `<a class="judge" href="${esc(j.url)}" target="_blank" rel="noopener" aria-label="${esc(j.name)}, LinkedIn profili">${inner}</a>` : `<div class="judge">${inner}</div>`;
+  }).join("");
+
+  /* ── criteria ── */
+  $("#criteria").innerHTML = H.criteria.map(([n, w, d]) => `<div class="crit"><h3>${esc(n)}</h3><span class="w">%${w}</span><p>${esc(d)}</p><div class="meter"><i style="width:${w * 4}%"></i></div></div>`).join("");
+
+  /* ── toolkit / partners / faq ── */
+  $("#toolList").innerHTML = H.toolkit.map(([n, d, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(n)}</b><i>↗</i><span>${esc(d)}</span></a></li>`).join("");
+  $("#partnerGrid").innerHTML = H.partners.map(([n, r, u]) => u ? `<a class="partner" href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(n)}</b><span>${esc(r)}</span></a>` : `<div class="partner"><b>${esc(n)}</b><span>${esc(r)}</span></div>`).join("");
+  $("#faqList").innerHTML = H.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+
+  /* ── glyph field: a lit relief rendered as text characters ── */
+  const RAMP = " .·:;-=+*xX#$%@";
+  const NOISE = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$#%&";
+  function glyphField(canvas, drawRelief, opts = {}) {
+    const ctx = canvas.getContext("2d");
+    const relief = document.createElement("canvas"), rctx = relief.getContext("2d", { willReadFrequently: true });
+    let W, Hh, cols, rows, cw, ch, lum = [], seeds = [], mouse = { x: -1, y: -1 }, visible = true;
+    function setup() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      W = canvas.clientWidth; Hh = canvas.clientHeight; if (!W || !Hh) return;
+      canvas.width = W * dpr; canvas.height = Hh * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cw = W < 420 ? 7 : 8; ch = cw * 1.45; cols = Math.ceil(W / cw); rows = Math.ceil(Hh / ch);
+      relief.width = cols; relief.height = rows;
+      rctx.clearRect(0, 0, cols, rows); drawRelief(rctx, cols, rows);
+      const d = rctx.getImageData(0, 0, cols, rows).data;
+      lum = new Float32Array(cols * rows); seeds = new Float32Array(cols * rows);
+      for (let i = 0; i < cols * rows; i++) { lum[i] = (d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11) / 255 * (d[i * 4 + 3] / 255); seeds[i] = Math.random(); }
+    }
+    function frame(t) {
+      requestAnimationFrame(frame);
+      if (!visible || !lum.length || (paused && frame.drawn)) return;
+      frame.drawn = true;
+      const time = t / 1000;
+      ctx.clearRect(0, 0, W, Hh);
+      ctx.font = `500 ${cw * 1.25}px "JetBrains Mono", monospace`; ctx.textBaseline = "top";
+      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+        const i = y * cols + x; let L = lum[i];
+        if (L < 0.04) continue;
+        const wave = Math.sin(x * 0.12 + y * 0.05 - time * 1.4) * 0.08;
+        const md = mouse.x < 0 ? 1e9 : Math.hypot(x * cw - mouse.x, y * ch - mouse.y);
+        L = Math.min(1, L + wave + (md < 120 ? (1 - md / 120) * 0.35 : 0));
+        const s = seeds[i]; const flick = (s * 997 + Math.floor(time * (2 + s * 6))) | 0;
+        const c = s > 0.82 ? NOISE[flick % NOISE.length] : RAMP[Math.max(1, Math.min(RAMP.length - 1, Math.round(L * (RAMP.length - 1))))];
+        const redMix = opts.redFrom != null ? Math.max(0, Math.min(1, (y / rows - opts.redFrom) / 0.35)) : 0;
+        const r = 255, g = Math.round(255 - redMix * 222), b = Math.round(255 - redMix * 208);
+        ctx.fillStyle = `rgba(${r},${g},${b},${0.12 + L * 0.85})`;
+        ctx.fillText(c, x * cw, y * ch);
+      }
+    }
+    const host = canvas.parentElement;
+    host.addEventListener("pointermove", (e) => { const b = canvas.getBoundingClientRect(); mouse = { x: e.clientX - b.left, y: e.clientY - b.top }; frame.drawn = false; });
+    host.addEventListener("pointerleave", () => { mouse = { x: -1, y: -1 }; frame.drawn = false; });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(canvas);
+    new ResizeObserver(() => { setup(); frame.drawn = false; }).observe(canvas);
+    setup(); requestAnimationFrame(frame);
+  }
+
+  // Hero relief: snow-lit mountain range with a sun behind the main peak.
+  glyphField($("#glyphs"), (c, w, h) => {
+    const sun = c.createRadialGradient(w * 0.5, h * 0.42, 0, w * 0.5, h * 0.42, w * 0.34);
+    sun.addColorStop(0, "rgba(255,255,255,.95)"); sun.addColorStop(0.35, "rgba(255,255,255,.35)"); sun.addColorStop(1, "rgba(255,255,255,0)");
+    c.fillStyle = sun; c.fillRect(0, 0, w, h);
+    const peak = (cx, top, half, light) => {
+      const g = c.createLinearGradient(cx - half, 0, cx + half, 0);
+      g.addColorStop(0, `rgba(255,255,255,${light * 0.35})`); g.addColorStop(0.5, `rgba(255,255,255,${light})`); g.addColorStop(0.52, `rgba(255,255,255,${light * 0.45})`); g.addColorStop(1, `rgba(255,255,255,${light * 0.12})`);
+      c.fillStyle = g; c.beginPath(); c.moveTo(cx - half, h); c.lineTo(cx, top); c.lineTo(cx + half, h); c.closePath(); c.fill();
+    };
+    peak(w * 0.18, h * 0.58, w * 0.42, 0.55);
+    peak(w * 0.84, h * 0.6, w * 0.4, 0.5);
+    peak(w * 0.5, h * 0.36, w * 0.5, 0.95);
+    const fade = c.createLinearGradient(0, h * 0.7, 0, h); fade.addColorStop(0, "rgba(0,0,0,0)"); fade.addColorStop(1, "rgba(0,0,0,.85)");
+    c.globalCompositeOperation = "destination-out"; c.fillStyle = fade; c.fillRect(0, 0, w, h); c.globalCompositeOperation = "source-over";
+  }, { redFrom: 0.55 });
+
+  // CTA relief: a wide horizon glow with rolling ridges.
+  glyphField($("#ctaGlyphs"), (c, w, h) => {
+    const g = c.createRadialGradient(w / 2, h * 1.05, 0, w / 2, h * 1.05, w * 0.6);
+    g.addColorStop(0, "rgba(255,255,255,.75)"); g.addColorStop(0.5, "rgba(255,255,255,.18)"); g.addColorStop(1, "rgba(255,255,255,0)");
+    c.fillStyle = g; c.fillRect(0, 0, w, h);
+    c.fillStyle = "rgba(255,255,255,.3)"; c.beginPath(); c.moveTo(0, h);
+    for (let x = 0; x <= w; x++) c.lineTo(x, h * 0.78 - Math.abs(Math.sin(x / w * Math.PI * 3)) * h * 0.18);
+    c.lineTo(w, h); c.fill();
+    const top = c.createLinearGradient(0, 0, 0, h * 0.5); top.addColorStop(0, "rgba(0,0,0,1)"); top.addColorStop(1, "rgba(0,0,0,0)");
+    c.globalCompositeOperation = "destination-out"; c.fillStyle = top; c.fillRect(0, 0, w, h); c.globalCompositeOperation = "source-over";
+  }, { redFrom: 0.6 });
+})();
