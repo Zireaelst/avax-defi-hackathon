@@ -9,7 +9,7 @@ Hackathon rules, dates, judging and the submission package: https://avax-defi-ha
 
 - Problem: TODO (one sentence; details in PROBLEM.md)
 - First user: TODO
-- Track: TODO (trading | lending | payments | infra | rwa | tokenization)
+- Track: TODO (trading | lending | payments | infra | rwa | tokenization) — example prompt: https://avax-defi-hackathon.vercel.app/prompts/<id>.md
 - Network: TODO (Fuji C-Chain | own Avalanche L1 — why?)
 - Team and roles: TODO
 
@@ -30,4 +30,4 @@ README.md · PROBLEM.md · RISKS.md · DEPLOYMENTS.md · PRIOR_WORK.md · QA.md
 
 ## Deadline
 
-Submissions close **2026-12-05 16:30 Istanbul (13:30 UTC)**. Feature freeze Dec 4 evening. Run the HACKATHON.md pre-submission checklist at 16:00 on Dec 5.
+Submissions close **2026-12-05 16:30 Istanbul (13:30 UTC)**. Feature freeze Dec 4 evening. Run the HACKATHON.md checklist (Procedure, step 4) at 16:00 on Dec 5. The human submits; agents never do.

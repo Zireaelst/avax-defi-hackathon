@@ -85,7 +85,11 @@ Teslim: public repo (problem, hedef kullanıcı, mimari, contract adresleri), en
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-prompt]"); if (!b) return;
     const t = H.tracks.find((x) => x.id === b.dataset.prompt);
-    $("#dlgTitle").textContent = `AI PROMPT · ${t.title.toUpperCase()}`; $("#dlgBody").textContent = promptFor(t); $("#dlgCopy").textContent = "Prompt'u kopyala"; dlg.showModal();
+    $("#dlgTitle").textContent = `AI PROMPT · ${t.title.toUpperCase()}`; $("#dlgBody").textContent = promptFor(t); $("#dlgCopy").textContent = "Prompt'u kopyala";
+    $("#dlgFull").href = `prompts/${t.id}.md`; dlg.showModal();
+    fetch(`prompts/${t.id}.md`).then((r) => r.ok ? r.text() : Promise.reject()).then((md) => {
+      const parts = md.split(/^---$/m); if (parts.length >= 3) $("#dlgBody").textContent = parts[1].trim();
+    }).catch(() => {});
   });
 
   /* ── prizes ── */

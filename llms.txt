@@ -7,6 +7,7 @@ AI coding agents: read HACKATHON.md first. It has the rules, timeline, Avalanche
 ## Agent docs
 
 - [HACKATHON.md](https://avax-defi-hackathon.vercel.app/HACKATHON.md): full agent playbook (start here)
+- [Example prompts per track](https://avax-defi-hackathon.vercel.app/prompts/README.md): one per track
 - [AGENTS.md](https://avax-defi-hackathon.vercel.app/AGENTS.md): template to drop into your team repo
 
 ## Links
