@@ -5,7 +5,7 @@
 window.HACKATHON = {
   name: "DeFi Hackathon",
   hosts: "4Vision × Team1 Türkiye",
-  tagline: "Avalanche üzerinde DeFi. Bir hafta online, bir gün İstanbul'da.",
+  tagline: "Avalanche üzerinde DeFi ürünü geliştiren takımlar için bir haftalık hackathon. Son gün Arkhaus İstanbul'da.",
   applyUrl: "https://4visiontalks.com/etkinlikler/hackathon",
   eventUrl: "https://4visiontalks.com/etkinlikler/4vision-team1-hackathon",
   dayUrl: "https://4visiontalks.com/etkinlikler",
@@ -32,7 +32,7 @@ window.HACKATHON = {
     ["5", "jüri"],
   ],
 
-  marquee: ["BİR HAFTA ONLINE", "BİR GÜN ARKHAUS", "AVALANCHE ÜZERİNDE DEFI", "KAZANANLAR 4VISION LIVE SAHNESİNDE"],
+  marquee: ["2 ARALIK ONLINE KICKOFF", "5 ARALIK ARKHAUS İSTANBUL", "AVALANCHE ÜZERİNDE DEFI", "KAZANANLAR 4VISION LIVE'DA AÇIKLANIYOR"],
 
   prizeHeadline: "2.000 $ nakit + 100.000 $'a varan kredi",
   prizes: [
@@ -48,26 +48,26 @@ window.HACKATHON = {
   ],
 
   tracks: [
-    { id: "trading", code: "TRD", title: "Trading & Liquidity", hook: "Likidite nerede, fiyat orada",
-      body: "Spot DEX, perp, RFQ, intent tabanlı yürütme, likidite yönetimi ve trading araçları. Mock fiyat değil, gerçek fill göster.",
+    { id: "trading", code: "TRD", title: "Trading & Liquidity", hook: "DEX, perp ve likidite araçları",
+      body: "Spot DEX, perp, RFQ, intent tabanlı emir yürütme ve likidite yönetimi. Fiyatın oracle'dan gelmesi ve işlemlerin Fuji'de gerçekten gerçekleşmesi bekleniyor.",
       tags: ["AMM / CLOB", "PERPS", "ORACLE"] },
-    { id: "lending", code: "LND", title: "Lending & Yield", hook: "Teminatı daha iyi kullan",
-      body: "Para piyasaları, izole havuzlar, vault ve getiri stratejileri, liquidation araçları. Risk modelinin nasıl dayandığını göster.",
+    { id: "lending", code: "LND", title: "Lending & Yield", hook: "Borç verme, vault ve getiri",
+      body: "Para piyasaları, izole havuzlar, vault ve getiri stratejileri, liquidation araçları. Fiyat sert düştüğünde protokolün ne yaptığını göstermen önemli.",
       tags: ["LENDING", "VAULTS", "LIQUIDATION"] },
-    { id: "payments", code: "PAY", title: "Payments & Stablecoins", hook: "Bir şirketin yarın kullanacağı para",
-      body: "Maaş, fatura, merchant ödemeleri, havale ve stablecoin rayları. Gasless UX ve fiat geçişleri dahil.",
+    { id: "payments", code: "PAY", title: "Payments & Stablecoins", hook: "Stablecoin ile ödeme",
+      body: "Maaş, fatura, mağaza ödemesi ve havale gibi işler için stablecoin altyapısı. Kullanıcının gas ödemediği akışlar ve fiat giriş-çıkışları da bu kapsamda.",
       tags: ["STABLECOIN", "ERC-4337", "x402"] },
-    { id: "infra", code: "INF", title: "DeFi Infrastructure & Risk", hook: "Herkesin ihtiyaç duyduğu araçlar",
-      body: "Risk dashboard'ları, simülasyon, izleme, güvenlik araçları ve geliştirici altyapısı. Gerektiğinde kendi Avalanche L1'in.",
+    { id: "infra", code: "INF", title: "DeFi Infrastructure & Risk", hook: "Risk ve geliştirici araçları",
+      body: "Risk paneli, simülasyon, izleme, güvenlik ve geliştirici araçları. Gerekçesi varsa kendi Avalanche L1'ini de bu track'te kurabilirsin.",
       tags: ["RİSK", "GÜVENLİK", "AVALANCHE L1"] },
-    { id: "rwa", code: "RWA", title: "Real-World Assets", hook: "Getiriyi zincire taşı",
-      body: "Tokenize tahvil, fon, fatura ve emtia için vault, teminat adaptörü ve uyumluluk katmanları. Gerçek bir finansal kullanım bekliyoruz.",
+    { id: "rwa", code: "RWA", title: "Real-World Assets", hook: "Gerçek dünya varlıkları",
+      body: "Tokenize tahvil, fon, fatura ve emtia için vault, teminat ve uyumluluk katmanları. Varlığın DeFi'de bir işe yaraması bekleniyor; yalnızca token basmak yeterli sayılmıyor.",
       tags: ["RWA", "TEMİNAT", "UYUMLULUK"] },
-    { id: "tokenization", code: "TKN", title: "Tokenization", hook: "Varlık oluşturmak yetmez",
-      body: "Tokenize edilen varlığın ne işe yaradığını göster: transfer kuralları, izinli erişim, ikincil piyasa, getiri dağıtımı.",
+    { id: "tokenization", code: "TKN", title: "Tokenization", hook: "Kurallı token'lar",
+      body: "Transfer kuralları, izinli erişim, ikincil piyasa ve getiri dağıtımı gibi, token'ın basıldıktan sonra ne yaptığını gösteren projeler.",
       tags: ["TOKEN STANDARTLARI", "İZİNLİ ERİŞİM", "ICTT"] },
   ],
-  trackNote: "Track'ler yön göstermek için var; ayrı ödül kategorisi yok. Tüm projeler aynı kriterlerle puanlanıyor.",
+  trackNote: "Track'ler fikir vermek için var. Ayrı track ödülü yok; bütün projeler aynı kriterlerle tek bir sıralamada değerlendiriliyor.",
 
   // Hafta + cumartesi programı (İstanbul saati). Son alan: başlangıç anı (UTC), "şimdi" işareti için.
   program: [
@@ -90,7 +90,7 @@ window.HACKATHON = {
     ["Innovation & Originality", 5, "Mevcut çözümlerden farkı."],
   ],
   criteriaNote: "Kriterler ve ağırlıklar taslak; değişirse etkinlikten önce duyurulacak.",
-  l1Bonus: "Çoğu proje doğrudan C-Chain üzerinde çalışır ve bu tamamen yeterli. Ürünün gerçekten kendi kurallarına ihtiyaç duyuyorsa, L1 kurup aşağıdaki üç koşulu sağlayan projeler 100 üzerinden puanlarına +5 alır.",
+  l1Bonus: "Çoğu proje C-Chain'de çalışır ve bu yeterli. Ürünün kendi kurallarıyla çalışan bir zincire gerçekten ihtiyacı varsa ve aşağıdaki üç koşulun hepsi sağlanıyorsa, 100 üzerinden alınan puana 5 puan ekleniyor.",
   l1Checks: [
     ["L1 çalışıyor", "Demo sırasında L1 üzerinde gerçek işlem yapılıyor. Yalnızca deploy edilmiş olması yetmiyor.", "canlı tx"],
     ["Doğrulanabiliyor", "L1'in varlığı ve üzerindeki aktivite RPC, explorer veya judge tool özeti üzerinden görülebiliyor.", "RPC · explorer"],
@@ -117,8 +117,8 @@ window.HACKATHON = {
 
   toolkit: [
     ["Avalanche Builder Hub", "Docs, academy, console", "https://build.avax.network/docs"],
-    ["Fuji faucet", "Test AVAX al", "https://build.avax.network/console/primary-network/faucet"],
-    ["Avalanche L1 oluştur", "Kendi zincirin (L1 bonusu için)", "https://build.avax.network/docs/tooling"],
+    ["Fuji faucet", "Test AVAX", "https://build.avax.network/console/primary-network/faucet"],
+    ["Avalanche L1 oluştur", "L1 bonusu için", "https://build.avax.network/docs/tooling"],
     ["ICM / ICTT", "L1'ler arası mesaj ve token", "https://build.avax.network/docs/cross-chain"],
     ["Snowtrace", "Explorer (C-Chain ve Fuji)", "https://testnet.snowtrace.io"],
     ["Foundry", "Solidity test ve deploy", "https://book.getfoundry.sh"],
@@ -136,14 +136,14 @@ window.HACKATHON = {
   ],
   // Agentic geliştirme bölümü
   siteUrl: "https://avax-defi-hackathon.vercel.app",
-  agentPrompt: "{site}/HACKATHON.md dosyasını oku. 4Vision × Team1 Türkiye DeFi Hackathon'una katılıyorum; Avalanche üzerinde birlikte geliştireceğiz. Önce bana 3. bölümdeki soruları sor, kararları ben vereyim. Sonra Fuji kurulumunu yap ve AGENTS.md'yi repoya ekle.",
+  agentPrompt: "{site}/HACKATHON.md dosyasını oku. 4Vision × Team1 Türkiye DeFi Hackathon'una katılıyorum; Avalanche üzerinde birlikte geliştireceğiz. Önce “What the human decides” bölümündeki soruları bana sor, kararları ben vereceğim. Sonra Fuji kurulumunu yap ve AGENTS.md'yi repoya ekle.",
   agentCurl: "curl -sL {site}/AGENTS.md -o AGENTS.md",
   agentKnows: [
-    ["Kurallar ve zaman çizelgesi", "Kickoff, feature freeze, 16.30 teslim. Neyin sayılıp neyin sayılmadığı, PRIOR_WORK.md."],
-    ["Avalanche kurulumu", "Fuji RPC ve chain id, faucet, Foundry ile deploy, Snowtrace doğrulama, ne zaman kendi L1'in."],
-    ["Jürinin baktığı şey", "Her kriter bir \"definition of done\"a çevrilmiş: testler, RISKS.md, doğrulanabilir deployment, L1 bonusu."],
-    ["Teslim paketi", "README, PROBLEM, RISKS, DEPLOYMENTS, QA dosyaları; 2:30 demo video senaryosu; 16.00 kontrol listesi."],
-    ["Güvenlik sınırları", "Mainnet, para harcama ve teslim senin onayın olmadan yapılmaz. Anahtarlar asla repoya girmez."],
+    ["Kurallar ve tarihler", "Kickoff, teslim saati ve hangi kodun puanlandığı. Kickoff'tan önce yazılan kod puana girmiyor."],
+    ["Avalanche kurulumu", "Fuji RPC ve chain id, faucet, Foundry ile deploy, contract doğrulama ve L1 kurmanın ne zaman mantıklı olduğu."],
+    ["Değerlendirme", "Her kriter için projede neyin hazır olması gerektiği: testler, RISKS.md, doğrulanabilir deployment, L1 bonusu koşulları."],
+    ["Teslim", "README ve yanındaki dosyalar, 2,5 dakikalık demo videosunun akışı ve teslimden önce yapılacak kontroller."],
+    ["Sınırlar", "Ajan mainnet'e deploy etmez, para harcamaz ve teslimi yapmaz; bunlar sende. Private key'ler repoya girmez."],
   ],
-  agentTools: ["Claude Code", "Codex", "Cursor", "Gemini CLI", "Windsurf", "Boundless modelleri"],
+  agentTools: ["Claude Code", "Codex", "Cursor", "Gemini CLI", "Boundless modelleri"],
 };

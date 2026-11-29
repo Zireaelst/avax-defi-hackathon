@@ -54,38 +54,16 @@
   tick(); setInterval(tick, 1000);
 
   /* ── tracks ── */
-  const ICONS = {
-    trading:      ["......#......","..#..###.....",".###.###...#.",".###.###..###",".###..#...###","..#.......###","...........#.","#############"],
-    lending:      ["..........#..",".........###.","..#####.#.#.#",".#######..#..","..#####...#..",".#######.....","..#####......",".#######....."],
-    payments:     ["#############","#...........#","#############","#############","#...........#","#.####...##.#","#...........#","#############"],
-    infra:        ["...#######...",".###########.",".####...####.",".####...####.",".###########.","..#########..","....#####....","......#......"],
-    rwa:          ["......#......","....#####....","..#########..",".#.#.#.#.#.#.",".#.#.#.#.#.#.",".#.#.#.#.#.#.",".###########.","#############"],
-    tokenization: ["....#####....","..##.....##..",".#...###...#.","#...#...#...#","#...#...#...#",".#...###...#.","..##.....##..","....#####...."],
-  };
-  // Dense glyphs only, so the silhouette reads; same char twice per cell keeps cells square and solid.
-  const GLYPH_CHARS = "#@$%";
-  const glyphIcon = (id, salt = 0) => (ICONS[id] || ICONS.infra).map((row, y) => [...row].map((c, x) => {
-    if (c !== "#") return '<i class="g-off">. </i>';
-    const ch = GLYPH_CHARS[(x * 5 + y * 3 + salt) % GLYPH_CHARS.length];
-    return `<i class="g-on">${ch}${ch}</i>`;
-  }).join("")).join("\n");
   $("#trackGrid").innerHTML = H.tracks.map((t, i) => `
     <article class="track" id="track-${t.id}">
       <span class="track-code">[ ${String(i + 1).padStart(2, "0")} / ${esc(t.code)} ]</span>
-      <pre class="track-glyph" aria-hidden="true" data-icon="${t.id}">${glyphIcon(t.id)}</pre>
+      <div class="track-art" aria-hidden="true"><canvas data-icon="${t.id}"></canvas></div>
       <p class="track-name" lang="en">${esc(t.title)}</p>
       <h3>${esc(t.hook)}</h3>
       <p>${esc(t.body)}</p>
       <div class="tags">${t.tags.map((g) => `<span class="tag" lang="en">${esc(g)}</span>`).join("")}</div>
       <div class="track-links"><a href="${esc(H.applyUrl)}" target="_blank" rel="noopener">Bu track'te başvur ↗</a><button type="button" data-prompt="${t.id}">AI prompt ↗</button></div>
     </article>`).join("");
-
-  // shimmer the glyph icon while the card is hovered
-  document.querySelectorAll(".track").forEach((card) => {
-    const pre = card.querySelector(".track-glyph"); let timer, salt = 0;
-    card.addEventListener("mouseenter", () => { if (paused) return; timer = setInterval(() => { pre.innerHTML = glyphIcon(pre.dataset.icon, ++salt); }, 90); });
-    card.addEventListener("mouseleave", () => { clearInterval(timer); salt = 0; pre.innerHTML = glyphIcon(pre.dataset.icon); });
-  });
 
   const promptFor = (t) => `${H.hosts} ${H.name} için bir takıma yardım ediyorsun. Track: "${t.title}".
 
@@ -164,9 +142,12 @@ Teslim: public repo (problem, hedef kullanıcı, mimari, contract adresleri), en
       const dpr = Math.min(devicePixelRatio || 1, 2);
       W = canvas.clientWidth; Hh = canvas.clientHeight; if (!W || !Hh) return;
       canvas.width = W * dpr; canvas.height = Hh * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      cw = W < 420 ? 7 : 8; ch = cw * 1.45; cols = Math.ceil(W / cw); rows = Math.ceil(Hh / ch);
-      relief.width = cols; relief.height = rows;
-      rctx.clearRect(0, 0, cols, rows); drawRelief(rctx, cols, rows);
+      cw = opts.cw || (W < 420 ? 7 : 8); ch = cw * 1.45; cols = Math.ceil(W / cw); rows = Math.ceil(Hh / ch);
+      // draw the relief at full size, then let the browser average it down to one pixel per character cell
+      const big = document.createElement("canvas"); big.width = W; big.height = Hh;
+      drawRelief(big.getContext("2d"), W, Hh);
+      relief.width = cols; relief.height = rows; rctx.imageSmoothingEnabled = true; rctx.imageSmoothingQuality = "high";
+      rctx.clearRect(0, 0, cols, rows); rctx.drawImage(big, 0, 0, cols, rows);
       const d = rctx.getImageData(0, 0, cols, rows).data;
       lum = new Float32Array(cols * rows); seeds = new Float32Array(cols * rows);
       for (let i = 0; i < cols * rows; i++) { lum[i] = (d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11) / 255 * (d[i * 4 + 3] / 255); seeds[i] = Math.random(); }
@@ -179,16 +160,16 @@ Teslim: public repo (problem, hedef kullanıcı, mimari, contract adresleri), en
       ctx.clearRect(0, 0, W, Hh);
       ctx.font = `500 ${cw * 1.25}px "JetBrains Mono", monospace`; ctx.textBaseline = "top";
       for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
-        const i = y * cols + x; let L = lum[i];
-        if (L < 0.04) continue;
-        const wave = Math.sin(x * 0.12 + y * 0.05 - time * 1.4) * 0.08;
+        const i = y * cols + x; let L = opts.gamma ? Math.pow(lum[i], opts.gamma) : lum[i];
+        if (L < (opts.cut ?? 0.04)) continue;
+        const wave = Math.sin(x * 0.12 + y * 0.05 - time * 1.4) * (opts.wave ?? 0.08);
         const md = mouse.x < 0 ? 1e9 : Math.hypot(x * cw - mouse.x, y * ch - mouse.y);
         L = Math.min(1, L + wave + (md < 120 ? (1 - md / 120) * 0.35 : 0));
         const s = seeds[i]; const flick = (s * 997 + Math.floor(time * (2 + s * 6))) | 0;
-        const c = s > 0.82 ? NOISE[flick % NOISE.length] : RAMP[Math.max(1, Math.min(RAMP.length - 1, Math.round(L * (RAMP.length - 1))))];
-        const redMix = opts.redFrom != null ? Math.max(0, Math.min(1, (y / rows - opts.redFrom) / 0.35)) : 0;
+        const c = s > (opts.noise ?? 0.82) ? NOISE[flick % NOISE.length] : RAMP[Math.max(1, Math.min(RAMP.length - 1, Math.round(L * (RAMP.length - 1))))];
+        const redMix = opts.allRed ? 1 : opts.redFrom != null ? Math.max(0, Math.min(1, (y / rows - opts.redFrom) / 0.35)) : 0;
         const r = 255, g = Math.round(255 - redMix * 222), b = Math.round(255 - redMix * 208);
-        ctx.fillStyle = `rgba(${r},${g},${b},${0.12 + L * 0.85})`;
+        ctx.fillStyle = `rgba(${r},${g},${b},${(opts.floor ?? 0.12) + L * 0.85})`;
         ctx.fillText(c, x * cw, y * ch);
       }
     }
@@ -228,4 +209,65 @@ Teslim: public repo (problem, hedef kullanıcı, mimari, contract adresleri), en
     const top = c.createLinearGradient(0, 0, 0, h * 0.5); top.addColorStop(0, "rgba(0,0,0,1)"); top.addColorStop(1, "rgba(0,0,0,0)");
     c.globalCompositeOperation = "destination-out"; c.fillStyle = top; c.fillRect(0, 0, w, h); c.globalCompositeOperation = "source-over";
   }, { redFrom: 0.6 });
+
+  // Track icons: bold vector drawings turned into shaded glyphs, same technique as the hero.
+  // Every stroke is at least one character cell thick, so the shape survives the downsampling.
+  const shade = (c, x0, x1, a0 = 1, a1 = 0.45) => { const g = c.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, `rgba(255,255,255,${a0})`); g.addColorStop(1, `rgba(255,255,255,${a1})`); return g; };
+  const TRACK_ART = {
+    trading(c, w, h) { // rising candlesticks
+      const H = h * 0.78, cx = w / 2, n = 5, bw = H * 0.17, gap = H * 0.11, total = n * bw + (n - 1) * gap, x0 = cx - total / 2, base = h * 0.9;
+      [[.18,.42],[.30,.52],[.24,.46],[.44,.72],[.62,.96]].forEach(([lo, hi], i) => {
+        const x = x0 + i * (bw + gap), top = base - hi * H, bot = base - lo * H;
+        c.fillStyle = "rgba(255,255,255,.6)"; c.fillRect(x + bw / 2 - H * 0.03, top - H * 0.08, H * 0.06, bot - top + H * 0.16);
+        c.fillStyle = shade(c, x, x + bw); c.fillRect(x, top, bw, bot - top);
+      });
+    },
+    lending(c, w, h) { // coin stack + up arrow
+      const H = h * 0.8, cx = w / 2 - H * 0.35, rx = H * 0.32, ry = H * 0.1, t = H * 0.13;
+      for (let i = 0; i < 4; i++) {
+        const y = h * 0.86 - i * (t + H * 0.03);
+        c.fillStyle = shade(c, cx - rx, cx + rx, .9, .4); c.beginPath(); c.ellipse(cx, y, rx, ry, 0, 0, Math.PI); c.lineTo(cx - rx, y - t); c.ellipse(cx, y - t, rx, ry, 0, Math.PI, 0, true); c.closePath(); c.fill();
+        c.fillStyle = "#fff"; c.beginPath(); c.ellipse(cx, y - t, rx, ry, 0, 0, Math.PI * 2); c.fill();
+      }
+      const ax = w / 2 + H * 0.45, sw = H * 0.13;
+      c.fillStyle = shade(c, ax - H * 0.2, ax + H * 0.2, 1, .6);
+      c.fillRect(ax - sw / 2, h * 0.36, sw, h * 0.54);
+      c.beginPath(); c.moveTo(ax, h * 0.08); c.lineTo(ax + H * 0.24, h * 0.4); c.lineTo(ax - H * 0.24, h * 0.4); c.closePath(); c.fill();
+    },
+    payments(c, w, h) { // bank card
+      const H = h * 0.8, cw = H * 1.55, ch = H * 0.95, x = w / 2 - cw / 2, y = h / 2 - ch / 2;
+      c.fillStyle = shade(c, x, x + cw, 1, .5); c.beginPath(); c.roundRect(x, y, cw, ch, H * 0.1); c.fill();
+      c.globalCompositeOperation = "destination-out";
+      c.fillRect(x, y + ch * 0.2, cw, ch * 0.18);                       // magnetic stripe
+      c.beginPath(); c.roundRect(x + cw * 0.1, y + ch * 0.5, cw * 0.22, ch * 0.28, H * 0.04); c.fill();   // chip window
+      c.fillRect(x + cw * 0.45, y + ch * 0.6, cw * 0.42, ch * 0.08);    // number line
+      c.globalCompositeOperation = "source-over";
+      c.fillStyle = "rgba(255,255,255,.55)"; c.beginPath(); c.roundRect(x + cw * 0.12, y + ch * 0.53, cw * 0.18, ch * 0.22, H * 0.03); c.fill();
+    },
+    infra(c, w, h) { // shield with a check mark
+      const cx = w / 2, sw = h * 0.36, top = h * 0.06, bot = h * 0.96;
+      c.fillStyle = shade(c, cx - sw, cx + sw, 1, .45);
+      c.beginPath(); c.moveTo(cx, top); c.lineTo(cx + sw, top + h * 0.12); c.lineTo(cx + sw * 0.94, h * 0.55);
+      c.quadraticCurveTo(cx + sw * 0.7, h * 0.82, cx, bot); c.quadraticCurveTo(cx - sw * 0.7, h * 0.82, cx - sw * 0.94, h * 0.55); c.lineTo(cx - sw, top + h * 0.12); c.closePath(); c.fill();
+      c.globalCompositeOperation = "destination-out"; c.strokeStyle = "#000"; c.lineWidth = h * 0.12; c.lineCap = "round"; c.lineJoin = "round";
+      c.beginPath(); c.moveTo(cx - sw * 0.42, h * 0.5); c.lineTo(cx - sw * 0.08, h * 0.68); c.lineTo(cx + sw * 0.46, h * 0.3); c.stroke();
+      c.globalCompositeOperation = "source-over";
+    },
+    rwa(c, w, h) { // classical building
+      const H = h * 0.86, cx = w / 2, half = H * 0.62, l = cx - half, r = cx + half, top = h * 0.06;
+      c.fillStyle = "#fff"; c.beginPath(); c.moveTo(cx, top); c.lineTo(r + H * 0.08, top + H * 0.26); c.lineTo(l - H * 0.08, top + H * 0.26); c.closePath(); c.fill();
+      const n = 4, colW = H * 0.15, span = r - l, step = (span - colW) / (n - 1), y0 = top + H * 0.32, y1 = top + H * 0.82;
+      for (let i = 0; i < n; i++) { const x = l + i * step; c.fillStyle = shade(c, x, x + colW); c.fillRect(x, y0, colW, y1 - y0); }
+      c.fillStyle = "rgba(255,255,255,.8)"; c.fillRect(l - H * 0.08, y1 + H * 0.02, span + H * 0.16, H * 0.1);
+    },
+    tokenization(c, w, h) { // hexagonal token
+      const cx = w / 2, cy = h / 2, R = h * 0.46;
+      const hex = (r) => { c.beginPath(); for (let i = 0; i < 6; i++) { const a = Math.PI / 3 * i - Math.PI / 2; c.lineTo(cx + r * Math.cos(a), cy + r * Math.sin(a)); } c.closePath(); };
+      c.fillStyle = shade(c, cx - R, cx + R, 1, .45); hex(R); c.fill();
+      c.globalCompositeOperation = "destination-out"; hex(R * 0.7); c.fill(); c.globalCompositeOperation = "source-over";
+      c.fillStyle = "rgba(255,255,255,.95)"; const tw = R * 0.7, sw = R * 0.2;
+      c.fillRect(cx - tw / 2, cy - R * 0.38, tw, sw); c.fillRect(cx - sw / 2, cy - R * 0.38, sw, R * 0.8);
+    },
+  };
+  document.querySelectorAll(".track-art canvas").forEach((cv) => glyphField(cv, TRACK_ART[cv.dataset.icon], { cw: 6, allRed: true, noise: 0.97, floor: 0.1, cut: 0.1, wave: 0.06, gamma: 0.6 }));
 })();
