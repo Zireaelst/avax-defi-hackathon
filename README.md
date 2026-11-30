@@ -12,6 +12,7 @@ Static HTML/CSS/JS with no build step.
 | `HACKATHON.md` | **The agent playbook**: rules, timeline, Avalanche setup, judging mapped to a definition of done, submission package. Keep it in sync with `config.js` |
 | `AGENTS.md` | Template teams drop into their own repo (`curl -sL <site>/AGENTS.md -o AGENTS.md`) |
 | `llms.txt` | Index for agents that look for `/llms.txt` |
+| `template/` | DeFi Hackathon repo template for participants (README format, `hackathon.json` + schema, `scripts/check-submission.mjs`, Avalanche MCP configs). Meant for `Team1-Turkiye/hackathon-template`; served at `/template/` until then |
 | `assets/` | Team1 marks from `avalancheteam1/design-system` (authorized Team1 use only) |
 
 ## Languages

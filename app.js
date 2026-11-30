@@ -133,6 +133,11 @@
   $("#agentCurl").textContent = H.agentCurl.replaceAll("{site}", site);
   $("#agentKnow").innerHTML = H.agentKnows.map(([h, p], i) => `<li><span class="n">0${i + 1}</span><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></li>`).join("");
   $("#agentTools").innerHTML = [...C.agentTools, L.agentToolsExtra].map((t) => `<span class="tag">${esc(t)}</span>`).join("");
+  $("#shipSteps").innerHTML = L.shipSteps.map(([h, p], i) => {
+    const [v, kind] = C.shipCode[i];
+    const box = kind === "link" ? `<a class="ship-code" href="${esc(v)}" target="_blank" rel="noopener">${esc(v.replace("https://", ""))} ↗</a>` : `<code class="ship-code" id="ship${i}">${esc(v)}</code>`;
+    return `<li><span class="l1-n">0${i + 1}</span><h4>${esc(h)}</h4><p>${esc(p)}</p>${box}</li>`;
+  }).join("");
   document.addEventListener("click", async (e) => {
     const b = e.target.closest("[data-copy]"); if (!b) return;
     try { await navigator.clipboard.writeText($(b.dataset.copy).textContent); b.textContent = U.copied; } catch { b.textContent = U.copyFail; }

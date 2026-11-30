@@ -1,0 +1,21 @@
+name: Submission check
+
+# Runs in your fork once you enable Actions there (Actions tab > "I understand
+# my workflows, go ahead and enable them"). Skipped on the template itself.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    if: github.repository != 'Team1-Turkiye/hackathon-template'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-submission.mjs

@@ -301,3 +301,17 @@ dialog pre { white-space: pre-wrap; font: 12.5px/1.55 var(--mono); background: v
 .lang button { border: 0; background: transparent; color: var(--muted); font: 500 12px var(--mono); letter-spacing: .06em; padding: 6px 10px; border-radius: var(--r-full); cursor: pointer; }
 .lang button:hover { color: var(--ink); }
 .lang button[aria-pressed="true"] { background: var(--ink); color: #000; }
+
+/* submission steps */
+.ship { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--hair); }
+.ship-head { max-width: 760px; margin-bottom: 20px; }
+.ship-title { font: 600 clamp(24px, 3vw, 34px)/1.1 var(--display); letter-spacing: -.03em; color: var(--ink); margin: 0 0 8px; }
+.ship-head .muted { margin: 0; }
+.ship-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.ship-steps li { display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--hair); }
+.ship-steps h4 { font: 500 17px var(--display); color: var(--ink); margin: 4px 0 0; }
+.ship-steps p { margin: 0; font-size: 14px; color: var(--muted); }
+.ship-code { margin-top: auto; display: block; font: 12px/1.5 var(--mono); color: var(--ink); background: #050506; border: 1px solid rgba(230,33,47,.3); border-radius: var(--r-sm); padding: 10px 12px; word-break: break-all; text-decoration: none; }
+a.ship-code:hover { border-color: var(--red); }
+@media (max-width: 1024px) { .ship-steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .ship-steps { grid-template-columns: 1fr; } }

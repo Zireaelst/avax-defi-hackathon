@@ -8,7 +8,11 @@ AI coding agents: read HACKATHON.md first. It has the rules, timeline, Avalanche
 
 - [HACKATHON.md](https://avax-defi-hackathon.vercel.app/HACKATHON.md): full agent playbook (start here)
 - [Example prompts per track](https://avax-defi-hackathon.vercel.app/prompts/README.md): one per track
-- [AGENTS.md](https://avax-defi-hackathon.vercel.app/AGENTS.md): template to drop into your team repo
+- [Repository template](https://github.com/Team1-Turkiye/hackathon-template): fork it; DeFi files also at https://avax-defi-hackathon.vercel.app/template/
+- [hackathon.json schema](https://avax-defi-hackathon.vercel.app/template/hackathon.schema.json): the submission manifest
+- [check-submission.mjs](https://avax-defi-hackathon.vercel.app/template/scripts/check-submission.mjs): verifies README, manifest and onchain deployments
+- [Avalanche MCP server](https://build.avax.network/api/mcp): read-only docs, CLI, RPC and code lookups (`claude mcp add avalanche-mcp --transport http https://build.avax.network/api/mcp`)
+- [AGENTS.md](https://avax-defi-hackathon.vercel.app/AGENTS.md): agent rules for your repo
 
 ## Links
 

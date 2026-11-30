@@ -79,6 +79,14 @@ window.HACKATHON = {
   ],
 
   agentCurl: "curl -sL {site}/AGENTS.md -o AGENTS.md",
+  templateUrl: "https://github.com/Team1-Turkiye/hackathon-template",
+  // Submission steps: shared code/link per step; titles and text in the language blocks.
+  shipCode: [
+    ["https://github.com/Team1-Turkiye/hackathon-template", "link"],
+    ["claude mcp add avalanche-mcp --transport http https://build.avax.network/api/mcp", "code"],
+    ["hackathon.json → deployments · demoTransactions", "code"],
+    ["node scripts/check-submission.mjs", "code"],
+  ],
   agentTools: ["Claude Code", "Codex", "Cursor", "Gemini CLI"],
 
   i18n: {
@@ -127,7 +135,7 @@ window.HACKATHON = {
           ["Jüri değerlendiriyor", "Kazananlar akşam 4Vision Live sahnesinde"],
           ["Hackathon tamamlandı", "Kazananlar 4Vision Live sahnesinde açıklandı"],
         ],
-        langLabel: "Dil", navAria: "Ana menü", homeAria: "Ana sayfa",
+        shipKicker: "TESLİM", shipTitle: "Repo şablonu ve onchain kanıt", shipLead: "Herkes aynı şablonla teslim ediyor; jüri ve judge tool her projeyi aynı yerde, aynı formatta okuyor.", langLabel: "Dil", navAria: "Ana menü", homeAria: "Ana sayfa",
       },
 
       tagline: "Avalanche üzerinde DeFi ürünü geliştiren takımlar için bir haftalık hackathon. Son gün Arkhaus İstanbul'da.",
@@ -200,11 +208,17 @@ window.HACKATHON = {
       agentKnows: [
         ["Kurallar ve tarihler", "Kickoff, teslim saati ve hangi kodun puanlandığı. Kickoff'tan önce yazılan kod puana girmiyor."],
         ["Avalanche kurulumu", "Fuji RPC ve chain id, faucet, Foundry ile deploy, contract doğrulama ve L1 kurmanın ne zaman mantıklı olduğu."],
-        ["Değerlendirme", "Her kriter için projede neyin hazır olması gerektiği: testler, RISKS.md, doğrulanabilir deployment, L1 bonusu koşulları."],
-        ["Teslim", "README ve yanındaki dosyalar, 2,5 dakikalık demo videosunun akışı ve teslimden önce yapılacak kontroller."],
+        ["Değerlendirme", "Her kriter için projede neyin hazır olması gerektiği: testler, README risk tablosu, doğrulanabilir deployment, L1 bonusu koşulları."],
+        ["Teslim", "Şablon README, hackathon.json, 2,5 dakikalık demo videosunun akışı ve teslimden önce yapılacak kontroller."],
         ["Sınırlar", "Ajan mainnet'e deploy etmez, para harcamaz ve teslimi yapmaz; bunlar sende. Private key'ler repoya girmez."],
       ],
       agentToolsExtra: "Boundless modelleri",
+      shipSteps: [
+        ["Şablonu fork'la", "Team1 Türkiye hackathon şablonu: jürinin okuduğu README bölümleri ve hackathon.json hazır gelir. “Use this template” değil, Fork."],
+        ["Avalanche MCP'yi bağla", "Ajanın Avalanche dokümanlarında, CLI komutlarında ve RPC metodlarında tahmin etmek yerine arama yapar. Şablonda Claude Code, Cursor ve VS Code için ayarlı."],
+        ["Onchain kanıtı kaydet", "Her contract'ı ve demoda gösterdiğin her işlemi README'nin 3. bölümüne ve hackathon.json'a yaz. Adresler ve işlemler zincir üzerinde kontrol ediliyor."],
+        ["Kontrolü çalıştır, teslim et", "Script README'yi, hackathon.json'ı, git geçmişini, sızmış anahtarları ve her adresi zincirde doğrular. Geçince fork linkini dashboard'dan teslim et."],
+      ],
     },
 
     // ───────────────────────── ENGLISH ─────────────────────────
@@ -252,7 +266,7 @@ window.HACKATHON = {
           ["Judging in progress", "Winners are announced this evening on the 4Vision Live stage"],
           ["Hackathon finished", "Winners were announced on the 4Vision Live stage"],
         ],
-        langLabel: "Language", navAria: "Main menu", homeAria: "Home",
+        shipKicker: "SUBMISSION", shipTitle: "Repo template and onchain evidence", shipLead: "Everyone submits with the same template, so the jury and the judge tool read every project in the same place and format.", langLabel: "Language", navAria: "Main menu", homeAria: "Home",
       },
 
       tagline: "A one-week hackathon for teams building DeFi products on Avalanche. The last day is at Arkhaus İstanbul.",
@@ -325,11 +339,17 @@ window.HACKATHON = {
       agentKnows: [
         ["Rules and dates", "Kickoff, the submission deadline and which code is scored. Code written before kickoff does not count."],
         ["Avalanche setup", "Fuji RPC and chain ID, the faucet, deploying with Foundry, verifying contracts, and when an L1 makes sense."],
-        ["Judging", "What needs to be in place for each criterion: tests, RISKS.md, a verifiable deployment, the L1 bonus conditions."],
-        ["Submission", "The README and the files next to it, a flow for the 2.5-minute demo video, and the checks to run before submitting."],
+        ["Judging", "What needs to be in place for each criterion: tests, the README risk table, a verifiable deployment, the L1 bonus conditions."],
+        ["Submission", "The template README, hackathon.json, a flow for the 2.5-minute demo video, and the checks to run before submitting."],
         ["Limits", "The agent does not deploy to mainnet, spend funds or submit; those stay with you. Private keys never go into the repo."],
       ],
       agentToolsExtra: "Boundless models",
+      shipSteps: [
+        ["Fork the template", "The Team1 Türkiye hackathon template: the README sections the jury reads and hackathon.json come ready. Fork it; don't use “Use this template”."],
+        ["Connect the Avalanche MCP", "Your agent searches Avalanche docs, CLI commands and RPC methods instead of guessing. The template has it set up for Claude Code, Cursor and VS Code."],
+        ["Record onchain evidence", "Every contract and every transaction your demo shows goes into README section 3 and hackathon.json. Addresses and transactions are checked on chain."],
+        ["Run the check, submit", "The script verifies the README, hackathon.json, git history, leaked keys and every address on chain. When it passes, submit your fork's link on the dashboard."],
+      ],
     },
   },
 };
