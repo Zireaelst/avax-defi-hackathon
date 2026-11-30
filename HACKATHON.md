@@ -28,7 +28,7 @@ Instructions for the AI coding agent helping a team take part in the DeFi Hackat
 | Judging | 2026-12-05T13:30:00Z–15:00:00Z |
 | Winners final | 2026-12-05T15:00:00Z (18:00 Istanbul), announced that evening on the 4Vision Live stage |
 | Submission | Fork link on the submission dashboard, shared at kickoff |
-| Repository template | https://github.com/Team1-Turkiye/hackathon-template (files also at https://avax-defi-hackathon.vercel.app/template/) |
+| Repository template | https://github.com/Zireaelst/defi-hackathon-template (based on the Team1 Türkiye template; files also at https://avax-defi-hackathon.vercel.app/template/) |
 | Submission manifest schema | https://avax-defi-hackathon.vercel.app/template/hackathon.schema.json |
 | Submission check | https://avax-defi-hackathon.vercel.app/template/scripts/check-submission.mjs |
 | Avalanche MCP server (read-only) | https://build.avax.network/api/mcp |
@@ -89,7 +89,7 @@ Collect these before you prepare the submission. Do not guess, generate or fill 
 
 **Q-011. Role of the judge tool?** Screening, not deciding. An agentic judge tool reads every submission (README, `hackathon.json`, commit history, contract deployments) and gives judges a summary. Five human judges score; the final score is their average plus any L1 bonus.
 
-**Q-012. Mock data?** Allowed, if disclosed in README section 14, `hackathon.json` → `mocked`, the UI, and when judges ask. A demo whose important parts are mocked lands around 5–6 on Technical Execution.
+**Q-012. Mock data?** Allowed, if disclosed in README section 13, `hackathon.json` → `mocked`, the UI, and when judges ask. A demo whose important parts are mocked lands around 5–6 on Technical Execution.
 
 **Q-013. Live demo required?** No. The video is required; a live demo is a plus. Keep it up through 2026-12-05.
 
@@ -107,9 +107,9 @@ Collect these before you prepare the submission. Do not guess, generate or fill 
 
 ### 1. Set up: fork the template, connect the Avalanche MCP
 
-The human forks https://github.com/Team1-Turkiye/hackathon-template (Fork, not "Use this template") and clones it. The template contains `README.md` (the jury's format), `hackathon.json` (facts the judge tool reads), `AGENTS.md`, `scripts/check-submission.mjs` and MCP configs.
+The human forks https://github.com/Zireaelst/defi-hackathon-template (Fork, not "Use this template") and clones it. The template contains `README.md` (the jury's format), `hackathon.json` (facts the judge tool reads), `AGENTS.md`, `scripts/check-submission.mjs` and MCP configs.
 
-If the fork has no `hackathon.json` yet, add the DeFi Hackathon files from the site (they overwrite the generic README, AGENTS.md and checks):
+If the team started from the generic Team1 Türkiye template (https://github.com/Team1-Turkiye/hackathon-template) instead, add the DeFi Hackathon files from the site (they overwrite the generic README, AGENTS.md and checks):
 
 ```sh
 B=https://avax-defi-hackathon.vercel.app/template
@@ -162,7 +162,7 @@ forge verify-contract <ADDRESS> src/MyContract.sol:MyContract --chain-id 43113 \
 
 For an own L1 (Q-009), use Avalanche CLI or the Builder Console (`cli_lookup_command` in the MCP helps). Keep its RPC reachable through judging.
 
-Before feature freeze (evening of 2026-12-04), fill in README section 10: for each risk (reentrancy, oracle manipulation and stale prices, liquidation and insolvency, access control, decimals and rounding, front-running, first-depositor attacks) whether it applies, how it is handled, and the test that covers it. Every code path that moves funds has a test.
+Before feature freeze (evening of 2026-12-04), fill in README section 8.1: for each risk (reentrancy, oracle manipulation and stale prices, liquidation and insolvency, access control, decimals and rounding, front-running, first-depositor attacks) whether it applies, how it is handled, and the test that covers it. Every code path that moves funds has a test.
 
 Commit small and often. The judge tool reads the commit history (Q-011).
 
@@ -200,7 +200,7 @@ node scripts/check-submission.mjs --json   # same, machine-readable
 
 Fix every ✗. Then give the human one block for the dashboard: project name, description, fork URL, video, live demo, contract addresses. The human submits before 2026-12-05T13:30:00Z.
 
-Judges have 2 minutes per team. Write a one-or-two-sentence answer to each into README section 16 or a `QA.md`, and rehearse with the human:
+Judges have 2 minutes per team. Write a one-or-two-sentence answer to each into README section 15 or a `QA.md`, and rehearse with the human:
 
 1. Which parts of the demo run on real contracts and which on mock data?
 2. What is the biggest security risk, and how did you handle it?

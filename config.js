@@ -79,10 +79,10 @@ window.HACKATHON = {
   ],
 
   agentCurl: "curl -sL {site}/AGENTS.md -o AGENTS.md",
-  templateUrl: "https://github.com/Team1-Turkiye/hackathon-template",
+  templateUrl: "https://github.com/Zireaelst/defi-hackathon-template",
   // Submission steps: shared code/link per step; titles and text in the language blocks.
   shipCode: [
-    ["https://github.com/Team1-Turkiye/hackathon-template", "link"],
+    ["https://github.com/Zireaelst/defi-hackathon-template", "link"],
     ["claude mcp add avalanche-mcp --transport http https://build.avax.network/api/mcp", "code"],
     ["hackathon.json → deployments · demoTransactions", "code"],
     ["node scripts/check-submission.mjs", "code"],
@@ -214,7 +214,7 @@ window.HACKATHON = {
       ],
       agentToolsExtra: "Boundless modelleri",
       shipSteps: [
-        ["Şablonu fork'la", "Team1 Türkiye hackathon şablonu: jürinin okuduğu README bölümleri ve hackathon.json hazır gelir. “Use this template” değil, Fork."],
+        ["Şablonu fork'la", "Team1 Türkiye şablonunu temel alan DeFi Hackathon şablonu: jürinin okuduğu README bölümleri ve hackathon.json hazır gelir. “Use this template” değil, Fork."],
         ["Avalanche MCP'yi bağla", "Ajanın Avalanche dokümanlarında, CLI komutlarında ve RPC metodlarında tahmin etmek yerine arama yapar. Şablonda Claude Code, Cursor ve VS Code için ayarlı."],
         ["Onchain kanıtı kaydet", "Her contract'ı ve demoda gösterdiğin her işlemi README'nin 3. bölümüne ve hackathon.json'a yaz. Adresler ve işlemler zincir üzerinde kontrol ediliyor."],
         ["Kontrolü çalıştır, teslim et", "Script README'yi, hackathon.json'ı, git geçmişini, sızmış anahtarları ve her adresi zincirde doğrular. Geçince fork linkini dashboard'dan teslim et."],
@@ -345,7 +345,7 @@ window.HACKATHON = {
       ],
       agentToolsExtra: "Boundless models",
       shipSteps: [
-        ["Fork the template", "The Team1 Türkiye hackathon template: the README sections the jury reads and hackathon.json come ready. Fork it; don't use “Use this template”."],
+        ["Fork the template", "The DeFi Hackathon template, based on the Team1 Türkiye one: the README sections the jury reads and hackathon.json come ready. Fork it; don't use “Use this template”."],
         ["Connect the Avalanche MCP", "Your agent searches Avalanche docs, CLI commands and RPC methods instead of guessing. The template has it set up for Claude Code, Cursor and VS Code."],
         ["Record onchain evidence", "Every contract and every transaction your demo shows goes into README section 3 and hackathon.json. Addresses and transactions are checked on chain."],
         ["Run the check, submit", "The script verifies the README, hackathon.json, git history, leaked keys and every address on chain. When it passes, submit your fork's link on the dashboard."],

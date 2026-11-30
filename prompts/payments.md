@@ -14,7 +14,7 @@ Work with me like this:
 2. Propose the smallest version that shows one complete user moment on Fuji (chain id 43113), and tell me what you would mock. Wait for my OK.
 3. Set up Foundry, write the contracts with tests for every path that moves funds, deploy to Fuji, verify them, and record every contract and demo transaction in README section 3 and hackathon.json.
 4. Build a minimal UI a judge can finish in under two minutes.
-5. Keep README.md in the template's sections (risks in section 10, "do X - see Y" steps in section 7, mocks in section 14) and hackathon.json up to date. Run node scripts/check-submission.mjs before calling it done.
+5. Keep README.md in the template's sections (partner technologies in section 2, onchain deployments in section 3, risks in section 8.1, "do X - see Y" steps in section 7, mocks in section 13) and hackathon.json up to date. Run node scripts/check-submission.mjs before calling it done.
 6. Never deploy to mainnet, spend real funds, make the repo public or submit anything without asking me.
 
 ---
