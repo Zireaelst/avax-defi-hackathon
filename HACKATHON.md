@@ -6,7 +6,7 @@ Instructions for the AI coding agent helping a team take part in the DeFi Hackat
 ## Start here
 
 1. Every team member applies through the 4Vision form, https://4visiontalks.com/etkinlikler/hackathon. Luma registration is not an application. Applying is the human's job; never fill in the form for them.
-2. The team forks the hackathon template (Procedure, step 1) and builds in the fork from kickoff, 2026-12-02T16:00:00Z. Only work from kickoff on is judged (Q-001).
+2. The team forks the hackathon template (Procedure, step 1) and builds in the fork from kickoff, 2026-12-02T16:00:00Z. No code from before kickoff and no existing projects (Q-001, Q-002).
 3. Connect the Avalanche MCP server, `https://build.avax.network/api/mcp`, and use it for docs, CLI and RPC lookups instead of guessing (Procedure, step 1).
 4. Deploy on Avalanche: C-Chain (Fuji testnet is fine) or the team's own Avalanche L1. Record every contract and every demo transaction in `README.md` and `hackathon.json` (Procedure, step 3).
 5. Run `node scripts/check-submission.mjs` until it passes, then give the human the submission block. The human submits the fork's link on the submission dashboard before 2026-12-05T13:30:00Z. You never submit.
@@ -48,11 +48,11 @@ Collect these before you prepare the submission. Do not guess, generate or fill 
 - The problem and the first user: who has it, how they solve it today, why that falls short.
 - One or more track ids from the Tracks table. Tracks guide; they do not change the score (Q-006).
 - Network: `fuji`, `c-chain` or `l1`. An L1 only with a reason C-Chain can't meet (Q-009).
-- Which parts of the demo may run on mock data. Every mock is listed (Q-012).
-- Anything that existed before kickoff, for `priorWork` (Q-001, Q-002).
+- Which parts, if any, may run on mock data. We want a live product; every mock is listed (Q-011).
+- Which AI tools they used and what for (Q-004).
 - The public repository judges will review: the team's fork of the template.
 - The demo video, 2.5 minutes at most. The human records it; you can write the script.
-- Live demo link, if there is one.
+- The live demo URL: a deployed frontend that talks to the deployed contracts (Q-012).
 - The description they paste into the dashboard. You can draft it; they approve the final text.
 
 ## Never without the human's explicit confirmation
@@ -65,43 +65,37 @@ Collect these before you prepare the submission. Do not guess, generate or fill 
 
 ## Rules
 
-**Q-000. Credits?** Winning teams get DT Cloud and Boundless inference credits (Prizes). Every participant gets a $2,000 DT Cloud discount code. Boundless credits work with Qwen, GLM, MiniMax and Kimi models; by Boundless's estimate, $100 covers about 260,000 requests on GLM-5.3 Flash. The organizers announce how codes are handed out.
+**Q-001. When can we start building?** At kickoff, 2026-12-02T16:00:00Z. From then until submissions close, build and hack as much as you like. Code written before kickoff is not accepted: the oldest commit of the project must be after kickoff, and the judge tool checks this. An idea you had earlier is fine; earlier code is not.
 
-**Q-001. Code before kickoff?** Only what is built from 2026-12-02T16:00:00Z to submission close is judged. Earlier work is baseline. If it is unclear, judges ask the team or check the commit history.
+**Q-002. Can we bring an existing project?** No. Every project starts as a new fork of the template after kickoff. Contracts are deployed after kickoff too. Reworking an old idea from scratch is fine.
 
-**Q-002. Existing product?** Allowed; only the part built this week is judged. Disclose it in README section 4 and `hackathon.json` → `priorWork`. Tag the last pre-kickoff commit `pre-hackathon` and link the diff to the final commit.
+**Q-003. Is the template required?** Yes. Fork it so every submission has the same README sections and a `hackathon.json` the judge tool can read.
 
-**Q-003. Template required?** Yes. Fork the template so every submission has the same README sections and a `hackathon.json` the judge tool can read. Bringing in an existing repo: merge the template files into it and follow Q-002.
+**Q-004. Libraries, starter kits, AI?** Open-source libraries, frameworks and starter kits (OpenZeppelin, `forge init`, `create-next-app` and the like) are allowed; list them in README section 4. AI use is unlimited: write in README section 4 which tools you used and what for.
 
-**Q-004. Libraries, starter kits, AI-generated code?** Allowed. List notable ones in README section 4. Own pre-kickoff code counts as baseline (Q-001).
-
-**Q-005. Testnet only?** Yes. Fuji is fine. Contracts must be deployed and verifiable (Q-008).
+**Q-005. Testnet or mainnet?** Fuji testnet is enough; mainnet deployment is optional. Contracts must be deployed and verifiable (Q-008).
 
 **Q-006. Do tracks matter for the score?** No. There are no separate track prizes; every project is scored on the same criteria in one ranking.
 
-**Q-007. AI, B2B or other non-DeFi ideas?** In scope with a meaningful DeFi connection. A weak connection shows up in the Market Need and Avalanche Integration scores. RWA and tokenization projects need a real financial use, not only asset creation.
+**Q-007. AI, B2B or other ideas?** Welcome. The theme is DeFi; the better the project connects to it, the better it scores on Market Need and Avalanche Integration. RWA and tokenization projects need a real financial use, not only asset creation.
 
 **Q-008. What does Avalanche Integration mean?** Avalanche should contribute to the core function, and the deployment should be verifiable on an explorer or over RPC. A project that would work the same on any EVM chain scores in the middle. A project that uses C-Chain meaningfully can score 7–8 without an L1.
 
 **Q-009. L1 bonus?** +5 on top of the 100-point score, all or nothing, decided jointly by the jury. All three must hold: real transactions happen on the team's own Avalanche L1 during the demo (deployed but unused does not count); the L1 and its activity are verifiable over RPC, an explorer or the judge tool summary; the team explains why the product needs its own L1 instead of C-Chain (own gas token, permissioned access, compliance, custom fee model, custom VM). Set `l1Bonus: true` and fill in `l1` only when all three hold.
 
-**Q-010. Team size and applications?** Individuals or teams of 2–3. Every member applies through the 4Vision form.
+**Q-010. Role of the judge tool?** Screening, not deciding. An agentic judge tool reads every submission (README, `hackathon.json`, commit history, contract deployments, live demo) and gives judges a summary. Five human judges score; the final score is their average plus any L1 bonus.
 
-**Q-011. Role of the judge tool?** Screening, not deciding. An agentic judge tool reads every submission (README, `hackathon.json`, commit history, contract deployments) and gives judges a summary. Five human judges score; the final score is their average plus any L1 bonus.
+**Q-011. Mock data?** We want a real, live product. Mock data is allowed only to show a feature that cannot run live yet, and only if it is disclosed in README section 13, `hackathon.json` → `mocked`, the UI, and when judges ask. A demo whose important parts are mocked lands around 5–6 on Technical Execution.
 
-**Q-012. Mock data?** Allowed, if disclosed in README section 13, `hackathon.json` → `mocked`, the UI, and when judges ask. A demo whose important parts are mocked lands around 5–6 on Technical Execution.
+**Q-012. Live demo required?** Yes. A deployed frontend (Vercel or similar) that judges can open and use to interact with the deployed contracts. Not localhost, not a temporary tunnel. Keep it up until results are announced. The demo video is required too.
 
-**Q-013. Live demo required?** No. The video is required; a live demo is a plus. Keep it up through 2026-12-05.
+**Q-013. Repository visibility and license?** Public from submission until results are announced. Any license; the template ships with MIT.
 
-**Q-014. Repository visibility and license?** Public from submission until results are announced. Any license; the template ships with MIT.
+**Q-014. Ties?** Higher Technical Execution & Security average wins; then Market Need & Problem; then the jury decides.
 
-**Q-015. Ties?** Higher Technical Execution & Security average wins; then Market Need & Problem; then the jury decides.
+**Q-015. Feedback?** Scores and jury deliberations are not shared. Judges can give feedback after results are announced.
 
-**Q-016. Community Favorite?** A separate award by community vote; it does not affect the jury score. Details are not final.
-
-**Q-017. Feedback?** Scores and jury deliberations are not shared. Judges can give feedback after results are announced.
-
-**Q-018. A submission has a mistake?** Do not submit a second time. The human contacts the organizers before submissions close.
+**Q-016. A submission has a mistake?** Do not submit a second time. The human contacts the organizers before submissions close.
 
 ## Procedure
 
@@ -137,7 +131,7 @@ claude mcp add avalanche-chainkit --command "npx -y @avalanche-sdk/chainkit mcp-
 
 Useful tools: `docs_search`, `docs_fetch`, `cli_lookup_command`, `rpc_lookup_method`, `github_search_code`, `blockchain_get_contract_info`. Use them before assuming an endpoint, command or address.
 
-At kickoff make the first project commit. If there is earlier code, tag it `pre-hackathon` first (Q-002).
+Make the first project commit after kickoff. Nothing written before kickoff goes into the repository (Q-001).
 
 ### 2. Build on Avalanche
 
@@ -164,7 +158,7 @@ For an own L1 (Q-009), use Avalanche CLI or the Builder Console (`cli_lookup_com
 
 Before feature freeze (evening of 2026-12-04), fill in README section 8.1: for each risk (reentrancy, oracle manipulation and stale prices, liquidation and insolvency, access control, decimals and rounding, front-running, first-depositor attacks) whether it applies, how it is handled, and the test that covers it. Every code path that moves funds has a test.
 
-Commit small and often. The judge tool reads the commit history (Q-011).
+Commit small and often. The judge tool reads the commit history (Q-010).
 
 ### 3. Record onchain deployments
 
@@ -178,7 +172,7 @@ Onchain evidence is checked, not taken on trust. After every deployment:
 
 ### 4. Write the README for a machine and a human
 
-The judge tool reads the repository before the jury does (Q-011). Fill in every template section; no marketing. Section 7 gets "do X - see Y" steps a judge can finish in under two minutes. Never remove or renumber sections.
+The judge tool reads the repository before the jury does (Q-010). Fill in every template section; no marketing. Section 7 gets "do X - see Y" steps a judge can finish in under two minutes. Never remove or renumber sections.
 
 ### 5. Demo video
 
@@ -225,20 +219,21 @@ Judges have 2 minutes per team. Write a one-or-two-sentence answer to each into 
 | team | array | 1-3 objects with `name`, `github`, `role` |
 | links.repository | string | URL of the public fork |
 | links.demoVideo | string | public URL, video of 2.5 minutes at most |
-| links.liveDemo, links.pitchDeck | string | optional; not localhost, not a tunnel |
+| links.liveDemo | string | public URL of the deployed frontend (Q-012); not localhost, not a tunnel |
+| links.pitchDeck | string | optional |
 | network | string | `fuji`, `c-chain` or `l1` |
 | l1Bonus | boolean | `true` only when all of Q-009 holds |
 | l1 | object or null | `name`, `chainId`, `rpcUrl`, `explorer`, `gasToken`, `whyNotCChain` (40+ characters) |
-| deployments | array | every contract: `name`, `role`, `chainId`, `address`, `deployTx`, `verified`, `preExisting` |
+| deployments | array | every contract: `name`, `role`, `chainId`, `address`, `deployTx` (required), `verified`; deployed after kickoff |
 | demoTransactions | array | `what`, `chainId`, `txHash` for each transaction the demo shows |
-| mocked | array of strings | every mocked part; `[]` if none |
-| priorWork | string | `"none"` or what existed before kickoff |
+| mocked | array of strings | every mocked part; `[]` if none (Q-011) |
+| aiTools | string | which AI tools were used and what for (Q-004) |
 
 | Check result | Meaning | What to do |
 | --- | --- | --- |
 | ✓ | Passed | Nothing. |
-| ! warning | Worth fixing, does not block | e.g. unverified source, missing `deployTx`, deployment before kickoff. Fix or explain in the README. |
-| ✗ failure | Blocks submission | e.g. TODO left, no code at an address, transaction not found or reverted, L1 RPC not answering, secret committed. Fix and run again. |
+| ! warning | Worth fixing, does not block | e.g. unverified source, few commits, a deploy transaction that created a different address (proxies, factories). Fix or explain in the README. |
+| ✗ failure | Blocks submission | e.g. TODO left, no live demo or it does not load, code or deployments from before kickoff, no code at an address, transaction not found or reverted, L1 RPC not answering, secret committed. Fix and run again. |
 
 Exit code 0 means ready. Never edit `hackathon.json` to make a check pass with values that are not true.
 
@@ -287,7 +282,7 @@ $2,000 in cash plus up to $100,000 in credits. One ranking across all tracks.
 
 - ScaleX Build Forward Award: a working session with the ScaleX investment team, an experience-sharing session with a fitting portfolio founder, and a follow-up meeting 30 days later.
 - Every participant: a $2,000 DT Cloud discount code.
-- Community Favorite: planned, by community vote; details are not final (Q-016).
+- Boundless inference credits work with Qwen, GLM, MiniMax and Kimi models; by Boundless's estimate, $100 covers about 260,000 requests on GLM-5.3 Flash. The organizers announce how credits and codes are handed out.
 
 ## Ecosystem
 
@@ -316,9 +311,9 @@ Tools and their documentation. Read the docs, or ask the Avalanche MCP server, b
 ### Partner notes
 
 - Avalanche MCP server: read-only and rate-limited to 60 requests per minute per client. Browser requests are only allowed from claude.ai and build.avax.network; CLI and IDE agents are not affected. Usage is logged anonymously (tool names, counts, latency; queries truncated). Report abuse or security issues to security@avalabs.org.
-- Composing with live protocols: on Fuji, check which protocols and feeds actually have testnet deployments (`docs_search` or `blockchain_get_contract_info`) before designing around them. If one is mainnet-only, mock it, say so (Q-012), and keep the interface identical so the swap is a config change.
+- Composing with live protocols: on Fuji, check which protocols and feeds actually have testnet deployments (`docs_search` or `blockchain_get_contract_info`) before designing around them. If one is mainnet-only, mock it, say so (Q-011), and keep the interface identical so the swap is a config change.
 - Own L1: Avalanche CLI and the Builder Console cover an EVM L1 with its own gas token, allowlists and fee settings; ICM/ICTT connect it to C-Chain. Budget a day for it, and only do it for a reason (Q-009).
-- DT Cloud and Boundless support the hackathon. Credit details come from the organizers (Q-000).
+- DT Cloud and Boundless support the hackathon. Credit details are under Prizes.
 
 ## Community
 

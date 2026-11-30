@@ -161,7 +161,6 @@ window.HACKATHON = {
         ["ScaleX Build Forward Ödülü", "Kazanan ekip ScaleX yatırım ekibiyle özel bir çalışma seansı, ihtiyacına uygun bir portföy kurucusuyla deneyim paylaşımı ve 30 gün sonra bir takip görüşmesi kazanıyor."],
         ["Her katılımcıya", "2.000 $ değerinde DT Cloud indirim kodu."],
         ["Boundless kredileri", "Qwen, GLM, MiniMax ve Kimi modellerinde kullanılabiliyor. Boundless'ın hesabına göre 100 $, GLM-5.3 Flash'ta yaklaşık 260.000 isteğe yetiyor."],
-        ["Community Favorite", "Topluluk oylarıyla belirlenmesi planlanıyor; detayları henüz kesinleşmedi."],
       ],
 
       tracks: {
@@ -210,16 +209,18 @@ window.HACKATHON = {
         ["Kimler katılabilir?", "Herkes. Bireysel ya da 2–3 kişilik takımla başvurabilirsin; takımdaki herkes kendi başvurusunu yapar."],
         ["Nasıl başvururum?", "Başvurular yalnızca 4Vision sitesindeki formla alınıyor. Luma'daki kayıt başvuru yerine geçmiyor."],
         ["Hackathon ne zaman, nerede?", "2 Aralık Çarşamba 19.00'da online kickoff ile başlıyor, hafta boyunca online ilerliyor ve 5 Aralık Cumartesi Arkhaus İstanbul'da bitiyor."],
-        ["Ne teslim ediyoruz?", "Proje açıklaması, public GitHub repository, en fazla 2,5 dakikalık demo videosu ve varsa canlı demo linki. Teslim dashboard'u kickoff'ta paylaşılacak."],
-        ["Mainnet gerekli mi?", "Hayır, Fuji yeterli. Önemli olan contract'ların deploy edilmiş ve doğrulanabilir olması."],
-        ["Eski kodumu kullanabilir miyim?", "Kütüphaneler ve açık kaynak kod evet. Ama yalnızca hackathon haftasında geliştirilen kısım puanlanıyor; önceden var olanı açıkça belirt."],
-        ["AI veya B2B projesi yapabilir miyim?", "DeFi ile anlamlı bir bağ kurduğu sürece evet. Bağ zayıfsa bu Market Need ve Avalanche Integration puanına yansır."],
+        ["Ne teslim ediyoruz?", "Şablondan fork'lanmış public GitHub repository, canlı demo (contract'larla çalışan, Vercel gibi bir yerde deploy edilmiş frontend), en fazla 2,5 dakikalık demo videosu ve proje açıklaması. Teslim dashboard'u kickoff'ta paylaşılacak."],
+        ["Mainnet gerekli mi?", "Hayır, Fuji testnet yeterli; mainnet deployment opsiyonel. Önemli olan contract'ların deploy edilmiş ve doğrulanabilir olması."],
+        ["Daha önce başladığım bir projeyi getirebilir miyim?", "Hayır. Hackathon kickoff ile başlıyor; repodaki en eski commit ve bütün deployment'lar kickoff sonrası olmalı, bu kontrol ediliyor. Daha önce düşündüğün bir fikri sıfırdan yapabilirsin. Açık kaynak kütüphaneler ve starter kit'ler serbest."],
+        ["AI veya B2B projesi yapabilir miyim?", "Evet. Tema DeFi; projeyi DeFi'ye ne kadar iyi bağlarsan Market Need ve Avalanche Integration puanı o kadar yüksek olur."],
         ["Track seçmek puanı etkiler mi?", "Hayır. Track'ler yön göstermek için; ayrı ödül kategorisi yok."],
+        ["AI kullanabilir miyim?", "Sınırsız. README'de hangi araçları neyin için kullandığını yazman yeterli."],
+        ["Mock veri kullanabilir miyim?", "Gerçek, canlı bir ürün istiyoruz. Henüz canlı çalışamayan bir özelliği göstermek için kullanabilirsin, ama mock olduğunu README'de ve arayüzde belirtmen şart."],
       ],
 
       agentPrompt: "{site}/HACKATHON.md dosyasını oku. 4Vision × Team1 Türkiye DeFi Hackathon'una katılıyorum; Avalanche üzerinde birlikte geliştireceğiz. Önce “What the human decides” bölümündeki soruları bana sor, kararları ben vereceğim. Sonra Fuji kurulumunu yap ve AGENTS.md'yi repoya ekle.",
       agentKnows: [
-        ["Kurallar ve tarihler", "Kickoff, teslim saati ve hangi kodun puanlandığı. Kickoff'tan önce yazılan kod puana girmiyor."],
+        ["Kurallar ve tarihler", "Kickoff, teslim saati ve kurallar: kickoff öncesi kod ve mevcut projeler kabul edilmiyor, canlı demo zorunlu."],
         ["Avalanche kurulumu", "Fuji RPC ve chain id, faucet, Foundry ile deploy, contract doğrulama ve L1 kurmanın ne zaman mantıklı olduğu."],
         ["Değerlendirme", "Her kriter için projede neyin hazır olması gerektiği: testler, README risk tablosu, doğrulanabilir deployment, L1 bonusu koşulları."],
         ["Teslim", "Şablon README, hackathon.json, 2,5 dakikalık demo videosunun akışı ve teslimden önce yapılacak kontroller."],
@@ -292,7 +293,6 @@ window.HACKATHON = {
         ["ScaleX Build Forward Award", "The winning team gets a private working session with the ScaleX investment team, a session with a relevant portfolio founder, and a follow-up meeting 30 days later."],
         ["Every participant", "A DT Cloud discount code worth $2,000."],
         ["Boundless credits", "Usable with Qwen, GLM, MiniMax and Kimi models. By Boundless's estimate, $100 covers about 260,000 requests on GLM-5.3 Flash."],
-        ["Community Favorite", "Planned, decided by community votes. Details are not final yet."],
       ],
 
       tracks: {
@@ -341,16 +341,18 @@ window.HACKATHON = {
         ["Who can take part?", "Anyone. Apply on your own or as a team of 2–3; every team member applies separately."],
         ["How do I apply?", "Applications are only accepted through the form on the 4Vision site. A Luma registration is not an application."],
         ["When and where is it?", "It starts with an online kickoff on Wednesday 2 December at 19:00 Istanbul time, runs online during the week, and ends on Saturday 5 December at Arkhaus İstanbul."],
-        ["What do we submit?", "A project description, a public GitHub repository, a demo video of 2.5 minutes at most, and a live demo link if you have one. The submission dashboard is shared at kickoff."],
-        ["Do we need mainnet?", "No, Fuji is enough. What matters is that the contracts are deployed and can be verified."],
-        ["Can I use existing code?", "Libraries and open-source code, yes. Only the part built during the hackathon week is scored; say clearly what existed before."],
-        ["Can we build an AI or B2B project?", "Yes, as long as it has a meaningful connection to DeFi. A weak connection shows up in the Market Need and Avalanche Integration scores."],
+        ["What do we submit?", "A public GitHub repository forked from the template, a live demo (a frontend deployed on Vercel or similar that talks to your contracts), a demo video of 2.5 minutes at most, and a project description. The submission dashboard is shared at kickoff."],
+        ["Do we need mainnet?", "No, Fuji testnet is enough; mainnet deployment is optional. What matters is that the contracts are deployed and can be verified."],
+        ["Can I bring a project I already started?", "No. The hackathon starts at kickoff; the oldest commit in the repo and every deployment must be after kickoff, and this is checked. You can build an idea you had before from scratch. Open-source libraries and starter kits are fine."],
+        ["Can we build an AI or B2B project?", "Yes. The theme is DeFi; the better you connect the project to it, the higher the Market Need and Avalanche Integration scores."],
         ["Does the track affect the score?", "No. Tracks are for direction; there are no separate track prizes."],
+        ["Can we use AI?", "As much as you like. Write in the README which tools you used and what for."],
+        ["Can we use mock data?", "We want a real, live product. You can use mocks to show a feature that cannot run live yet, as long as you say so in the README and the UI."],
       ],
 
       agentPrompt: "Read {site}/HACKATHON.md. I'm taking part in the DeFi Hackathon by 4Vision × Team1 Türkiye, and we'll build on Avalanche together. First ask me the questions under “What the human decides”; I make those decisions. Then set up Fuji and add AGENTS.md to the repo.",
       agentKnows: [
-        ["Rules and dates", "Kickoff, the submission deadline and which code is scored. Code written before kickoff does not count."],
+        ["Rules and dates", "Kickoff, the submission deadline and the rules: no code from before kickoff, no existing projects, a live demo is required."],
         ["Avalanche setup", "Fuji RPC and chain ID, the faucet, deploying with Foundry, verifying contracts, and when an L1 makes sense."],
         ["Judging", "What needs to be in place for each criterion: tests, the README risk table, a verifiable deployment, the L1 bonus conditions."],
         ["Submission", "The template README, hackathon.json, a flow for the 2.5-minute demo video, and the checks to run before submitting."],
