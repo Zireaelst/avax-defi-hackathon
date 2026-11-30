@@ -119,6 +119,7 @@ for f in README.md AGENTS.md hackathon.json hackathon.schema.json .mcp.json .cur
   mkdir -p "$(dirname "$f")" && curl -fsSL "$B/$f" -o "$f"
 done
 printf '# CLAUDE.md\n\nRead [AGENTS.md](./AGENTS.md).\n' > CLAUDE.md
+rm -f scripts/check-readme.sh .github/workflows/readme-check.yml   # replaced by check-submission
 ```
 
 The Avalanche MCP server is read-only: it searches Avalanche docs, academy and integrations, looks up Avalanche CLI commands, RPC methods and ACPs, searches ava-labs repositories (avalanchego, subnet-evm, avalanche-cli, icm-contracts, icm-services…) and reads public chain data. It never runs commands or touches keys. Rate limit: 60 requests per minute.
