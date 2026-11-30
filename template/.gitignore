@@ -27,4 +27,5 @@ artifacts/
 .idea/
 .vscode/*
 !.vscode/extensions.json
+!.vscode/mcp.json
 *.log

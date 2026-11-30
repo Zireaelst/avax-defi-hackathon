@@ -113,11 +113,12 @@ If the fork has no `hackathon.json` yet, add the DeFi Hackathon files from the s
 
 ```sh
 B=https://avax-defi-hackathon.vercel.app/template
-for f in README.md AGENTS.md CLAUDE.md hackathon.json hackathon.schema.json .mcp.json .cursor/mcp.json .vscode/mcp.json \
+for f in README.md AGENTS.md hackathon.json hackathon.schema.json .mcp.json .cursor/mcp.json .vscode/mcp.json \
          .env.example scripts/check-submission.mjs .github/workflows/submission-check.yml \
          docs/PARTICIPANT_GUIDE.md docs/EXAMPLE_README.md docs/example.hackathon.json contracts/README.md; do
   mkdir -p "$(dirname "$f")" && curl -fsSL "$B/$f" -o "$f"
 done
+printf '# CLAUDE.md\n\nRead [AGENTS.md](./AGENTS.md).\n' > CLAUDE.md
 ```
 
 The Avalanche MCP server is read-only: it searches Avalanche docs, academy and integrations, looks up Avalanche CLI commands, RPC methods and ACPs, searches ava-labs repositories (avalanchego, subnet-evm, avalanche-cli, icm-contracts, icm-services…) and reads public chain data. It never runs commands or touches keys. Rate limit: 60 requests per minute.
