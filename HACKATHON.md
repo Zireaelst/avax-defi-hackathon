@@ -16,7 +16,7 @@ Instructions for the AI coding agent helping a team take part in the DeFi Hackat
 
 | Fact | Value |
 | --- | --- |
-| Event | DeFi Hackathon by 4Vision × Team1 Türkiye |
+| Event | DeFi Hackathon, co-hosted by 4Vision and Team1 Türkiye |
 | Website | https://avax-defi-hackathon.vercel.app |
 | Event page | https://4visiontalks.com/etkinlikler/4vision-team1-hackathon |
 | Apply (every team member, human only) | https://4visiontalks.com/etkinlikler/hackathon |
@@ -327,4 +327,6 @@ Tools and their documentation. Read the docs, or ask the Avalanche MCP server, b
 | Event page | https://4visiontalks.com/etkinlikler/4vision-team1-hackathon | Program, venue, jury, prizes |
 | Kickoff | Online, 2026-12-02T16:00:00Z | Rules, submission dashboard link, questions |
 | Mentors | At Arkhaus on 2026-12-05 | Technical help during the build (judges do not give technical guidance) |
-| Team1 Türkiye channels | Announced at kickoff | Questions, finding teammates, updates |
+| Team1 Türkiye on X | https://x.com/Team1TUR | Hackathon announcements and updates |
+| Team1 Türkiye on Telegram | https://t.me/team1turkiye | Questions, finding teammates |
+| Team1 Türkiye | https://turkiye.team1.network/ | The co-host's community site |

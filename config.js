@@ -67,16 +67,20 @@ window.HACKATHON = {
     { name: "Ömer Aksu", role: "Developer Relations", org: "Avalanche Team1", photo: "assets/jury/omer-aksu.jpg", url: "" },
   ],
 
-  // [name, url, logo, shape] — shape: "wide" wordmark or "square" mark (sized up so they look equal)
+  // Co-hosts: [name, url, logo, shape, socials]. Partners: [name, url, logo, shape].
+  // shape: "wide" wordmark or "square" mark (sized up so they look equal).
+  hosts: [
+    ["4Vision", "https://4visiontalks.com", "assets/partners/4vision.webp", "square", [["Web", "https://4visiontalks.com/etkinlikler/4vision-team1-hackathon"]]],
+    ["Team1 Türkiye", "https://turkiye.team1.network/", "assets/partners/team1.svg", "wide", [["X", "https://x.com/Team1TUR"], ["Telegram", "https://t.me/team1turkiye"], ["Web", "https://turkiye.team1.network/"]]],
+  ],
   partners: [
-    ["4Vision", "https://4visiontalks.com", "assets/partners/4vision.webp", "square"],
-    ["Team1 Türkiye", "", "assets/partners/team1.svg", "wide"],
     ["Avalanche", "https://build.avax.network", "assets/partners/avalanche.svg", "wide"],
     ["DT Cloud", "", "assets/partners/dtcloud.svg", "square"],
     ["Boundless", "", "assets/partners/boundless.svg", "wide"],
     ["ScaleX Ventures", "", "assets/partners/scalex.svg", "wide"],
     ["Arkhaus", "https://arkhaus.io/", "assets/partners/arkhaus.png", "wide"],
   ],
+  socials: [["X", "https://x.com/Team1TUR"], ["Telegram", "https://t.me/team1turkiye"], ["turkiye.team1.network", "https://turkiye.team1.network/"]],
 
   toolkit: [
     ["Avalanche Builder Hub", "https://build.avax.network/docs"],
@@ -129,7 +133,7 @@ window.HACKATHON = {
         toolkitKicker: "06 / BUILDER TOOLKIT", toolkitTitle: "Kurulum için<br/><span class=\"red\">gerekenler</span>",
         toolkitLead: "Fuji'de deploy, contract doğrulama, oracle ve L1 kurulumu için linkler. Komutlar <code>HACKATHON.md</code>'nin Procedure bölümünde.",
         downloadMd: "HACKATHON.md indir", docs: "Avalanche docs ↗",
-        partnersKicker: "BİRLİKTE DÜZENLİYORUZ",
+        partnersKicker: "ORTAK EV SAHİPLERİ", supportersKicker: "PARTNERLER VE DESTEKÇİLER", followTeam1: "Team1 Türkiye'yi takip et",
         faqKicker: "07 / SSS", faqTitle: "Sık sorulan<br/><span class=\"red\">sorular</span>",
         ctaKicker: "BAŞVURULAR AÇIK", ctaTitle: "Başvurular<br/>açık",
         ctaLead: "Bireysel ya da 2–3 kişilik takımla başvurabilirsin. Takımdaki herkes formu ayrı dolduruyor; Luma kaydı başvuru yerine geçmiyor.",
@@ -199,7 +203,7 @@ window.HACKATHON = {
       ],
       l1Why: ["Kendi gas token'ı", "İzinli erişim", "Uyumluluk gereksinimi", "Özel ücret yapısı", "Özel VM"],
 
-      partnerRoles: ["Organizatör", "Hackathon partneri", "Ekosistem", "Destekçi", "Destekçi", "Build Forward Ödülü", "Mekân partneri"],
+      hostRole: "Ortak ev sahibi", partnerRoles: ["Ekosistem partneri", "Destekçi", "Destekçi", "Build Forward Ödülü", "Mekân partneri"],
       toolkit: ["Docs, academy, console", "Test AVAX", "L1 bonusu için", "L1'ler arası mesaj ve token", "Explorer (C-Chain ve Fuji)", "Solidity test ve deploy"],
 
       faq: [
@@ -260,7 +264,7 @@ window.HACKATHON = {
         toolkitKicker: "06 / BUILDER TOOLKIT", toolkitTitle: "What you need<br/><span class=\"red\">to get set up</span>",
         toolkitLead: "Links for deploying on Fuji, verifying contracts, oracles and setting up an L1. The commands are in the Procedure section of <code>HACKATHON.md</code>.",
         downloadMd: "Download HACKATHON.md", docs: "Avalanche docs ↗",
-        partnersKicker: "ORGANIZED WITH",
+        partnersKicker: "CO-HOSTS", supportersKicker: "PARTNERS AND SUPPORTERS", followTeam1: "Follow Team1 Türkiye",
         faqKicker: "07 / FAQ", faqTitle: "Frequently asked<br/><span class=\"red\">questions</span>",
         ctaKicker: "APPLICATIONS OPEN", ctaTitle: "Applications<br/>are open",
         ctaLead: "Apply on your own or as a team of 2–3. Every team member fills in the form separately; a Luma registration is not an application.",
@@ -330,7 +334,7 @@ window.HACKATHON = {
       ],
       l1Why: ["Own gas token", "Permissioned access", "Compliance requirements", "Custom fee model", "Custom VM"],
 
-      partnerRoles: ["Organizer", "Hackathon partner", "Ecosystem", "Supporter", "Supporter", "Build Forward Award", "Venue partner"],
+      hostRole: "Co-host", partnerRoles: ["Ecosystem partner", "Supporter", "Supporter", "Build Forward Award", "Venue partner"],
       toolkit: ["Docs, academy, console", "Test AVAX", "For the L1 bonus", "Messages and tokens between L1s", "Explorer (C-Chain and Fuji)", "Solidity testing and deployment"],
 
       faq: [

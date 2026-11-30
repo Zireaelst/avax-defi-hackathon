@@ -124,12 +124,23 @@
 
   /* ── toolkit / partners / faq ── */
   $("#toolList").innerHTML = C.toolkit.map(([n, u], i) => `<li><a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(n)}</b><i>↗</i><span>${esc(L.toolkit[i])}</span></a></li>`).join("");
+  const logoMark = (n, logo, shape) => `<span class="logo-stack ${shape}"><img class="logo-color" src="${esc(logo)}" alt="${esc(n)}" loading="lazy"><img class="logo-mono" src="${esc(logo)}" alt="" aria-hidden="true" loading="lazy"></span>`;
+  const SOCIAL_ICON = {
+    X: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.36 5.77L17.75 3Zm-1.08 16.2h1.7L7.4 4.7H5.58l11.09 14.5Z"/></svg>',
+    Telegram: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.94 4.3 18.9 19.04c-.23 1.02-.83 1.27-1.69.8l-4.66-3.44-2.25 2.17c-.25.25-.46.46-.94.46l.34-4.76 8.66-7.83c.38-.34-.08-.53-.58-.19L7.07 13.02 2.46 11.58c-1-.31-1.02-1 .21-1.48l18.02-6.95c.83-.31 1.56.19 1.25 1.15Z"/></svg>',
+  };
+  const socialLink = ([label, url]) => `<a class="social" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(label)}">${SOCIAL_ICON[label] || ""}<span>${esc(label)}</span></a>`;
+  $("#hostGrid").innerHTML = C.hosts.map(([n, u, logo, shape, socials]) => `
+    <div class="host">
+      <a class="host-logo" href="${esc(u)}" target="_blank" rel="noopener">${logoMark(n, logo, shape)}</a>
+      <p class="host-role">${esc(L.hostRole)}</p>
+      <div class="host-social">${socials.map(socialLink).join("")}</div>
+    </div>`).join("");
   $("#partnerGrid").innerHTML = C.partners.map(([n, u, logo, shape], i) => {
-    const r = L.partnerRoles[i];
-    const mark = logo ? `<span class="logo-stack ${shape}"><img class="logo-color" src="${esc(logo)}" alt="${esc(n)}" loading="lazy"><img class="logo-mono" src="${esc(logo)}" alt="" aria-hidden="true" loading="lazy"></span>` : `<b>${esc(n)}</b>`;
-    const inner = `${mark}<span>${esc(r)}</span>`;
+    const inner = `${logoMark(n, logo, shape)}<span>${esc(L.partnerRoles[i])}</span>`;
     return u ? `<a class="partner" href="${esc(u)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="partner">${inner}</div>`;
   }).join("");
+  $("#footerSocial").innerHTML = C.socials.map(socialLink).join("");
   $("#faqList").innerHTML = H.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
 
   /* ── agentic section ── */
