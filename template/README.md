@@ -264,4 +264,4 @@ TODO: e.g. MIT, see [LICENSE](LICENSE).
 
 ---
 
-<sub>Built at the DeFi Hackathon by 4Vision × Team1 Türkiye. Started from the <a href="https://github.com/Team1-Turkiye/hackathon-template">Team1 Türkiye hackathon template</a>.</sub>
+<sub>Built at the DeFi Hackathon by 4Vision × Team1 Türkiye. Started from the DeFi Hackathon template, based on the <a href="https://github.com/Team1-Turkiye/hackathon-template">Team1 Türkiye hackathon template</a>.</sub>
