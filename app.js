@@ -111,7 +111,7 @@
   /* ── judges ── */
   const initials = (n) => n.split(" ").map((w) => w[0]).slice(0, 2).join("");
   $("#judgeGrid").innerHTML = H.judges.map((j) => {
-    const inner = `<div class="avatar">${esc(initials(j.name))}</div><h3>${esc(j.name)}</h3><p>${esc(j.role)}</p><p class="org">${esc(j.org)}</p>`;
+    const inner = `<div class="avatar">${j.photo ? `<img src="${esc(j.photo)}" alt="" loading="lazy" width="648" height="684">` : esc(initials(j.name))}</div><h3>${esc(j.name)}</h3><p>${esc(j.role)}</p><p class="org">${esc(j.org)}</p>`;
     return j.url ? `<a class="judge" href="${esc(j.url)}" target="_blank" rel="noopener" aria-label="${esc(j.name)}, ${U.linkedin}">${inner}</a>` : `<div class="judge">${inner}</div>`;
   }).join("");
 
@@ -124,7 +124,12 @@
 
   /* ── toolkit / partners / faq ── */
   $("#toolList").innerHTML = C.toolkit.map(([n, u], i) => `<li><a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(n)}</b><i>↗</i><span>${esc(L.toolkit[i])}</span></a></li>`).join("");
-  $("#partnerGrid").innerHTML = C.partners.map(([n, u], i) => { const r = L.partnerRoles[i]; return u ? `<a class="partner" href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(n)}</b><span>${esc(r)}</span></a>` : `<div class="partner"><b>${esc(n)}</b><span>${esc(r)}</span></div>`; }).join("");
+  $("#partnerGrid").innerHTML = C.partners.map(([n, u, logo, shape], i) => {
+    const r = L.partnerRoles[i];
+    const mark = logo ? `<span class="logo-stack ${shape}"><img class="logo-color" src="${esc(logo)}" alt="${esc(n)}" loading="lazy"><img class="logo-mono" src="${esc(logo)}" alt="" aria-hidden="true" loading="lazy"></span>` : `<b>${esc(n)}</b>`;
+    const inner = `${mark}<span>${esc(r)}</span>`;
+    return u ? `<a class="partner" href="${esc(u)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="partner">${inner}</div>`;
+  }).join("");
   $("#faqList").innerHTML = H.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
 
   /* ── agentic section ── */

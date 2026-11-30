@@ -60,14 +60,23 @@ window.HACKATHON = {
   ],
 
   judges: [
-    { name: "Mert Zamir", role: "Co-Founder & CTO", org: "Complizen", url: "https://www.linkedin.com/in/mertzamir/" },
-    { name: "Şafak Tüfekçi", role: "Principal", org: "ScaleX Ventures", url: "https://www.linkedin.com/in/safaktufekci/" },
-    { name: "Melisa Güvenç", role: "Investment Associate", org: "Arya VC", url: "https://www.linkedin.com/in/melisa-g%C3%BCven%C3%A7-968a3b1bb/" },
-    { name: "Can Deniz Tokman", role: "Investment Associate", org: "212", url: "https://www.linkedin.com/in/can-deniz-tokman-74751a155/" },
-    { name: "Ömer Aksu", role: "Developer Relations", org: "Avalanche Team1", url: "" },
+    { name: "Mert Zamir", role: "Co-Founder & CTO", org: "Complizen", photo: "assets/jury/mert-zamir.jpg", url: "https://www.linkedin.com/in/mertzamir/" },
+    { name: "Şafak Tüfekçi", role: "Principal", org: "ScaleX Ventures", photo: "assets/jury/safak-tufekci.jpg", url: "https://www.linkedin.com/in/safaktufekci/" },
+    { name: "Melisa Güvenç", role: "Investment Associate", org: "Arya VC", photo: "assets/jury/melisa-guvenc.jpg", url: "https://www.linkedin.com/in/melisa-g%C3%BCven%C3%A7-968a3b1bb/" },
+    { name: "Can Deniz Tokman", role: "Investment Associate", org: "212", photo: "assets/jury/can-deniz-tokman.jpg", url: "https://www.linkedin.com/in/can-deniz-tokman-74751a155/" },
+    { name: "Ömer Aksu", role: "Developer Relations", org: "Avalanche Team1", photo: "assets/jury/omer-aksu.jpg", url: "" },
   ],
 
-  partners: [ ["4Vision", "https://4visiontalks.com"], ["Team1 Türkiye", ""], ["DT Cloud", ""], ["Boundless", ""], ["ScaleX Ventures", ""], ["Arkhaus", "https://arkhaus.io/"] ],
+  // [name, url, logo, shape] — shape: "wide" wordmark or "square" mark (sized up so they look equal)
+  partners: [
+    ["4Vision", "https://4visiontalks.com", "assets/partners/4vision.webp", "square"],
+    ["Team1 Türkiye", "", "assets/partners/team1.svg", "wide"],
+    ["Avalanche", "https://build.avax.network", "assets/partners/avalanche.svg", "wide"],
+    ["DT Cloud", "", "assets/partners/dtcloud.svg", "square"],
+    ["Boundless", "", "assets/partners/boundless.svg", "wide"],
+    ["ScaleX Ventures", "", "assets/partners/scalex.svg", "wide"],
+    ["Arkhaus", "https://arkhaus.io/", "assets/partners/arkhaus.png", "wide"],
+  ],
 
   toolkit: [
     ["Avalanche Builder Hub", "https://build.avax.network/docs"],
@@ -190,7 +199,7 @@ window.HACKATHON = {
       ],
       l1Why: ["Kendi gas token'ı", "İzinli erişim", "Uyumluluk gereksinimi", "Özel ücret yapısı", "Özel VM"],
 
-      partnerRoles: ["Organizatör", "Organizatör", "Destekçi", "Destekçi", "Build Forward Ödülü", "Mekân"],
+      partnerRoles: ["Organizatör", "Hackathon partneri", "Ekosistem", "Destekçi", "Destekçi", "Build Forward Ödülü", "Mekân partneri"],
       toolkit: ["Docs, academy, console", "Test AVAX", "L1 bonusu için", "L1'ler arası mesaj ve token", "Explorer (C-Chain ve Fuji)", "Solidity test ve deploy"],
 
       faq: [
@@ -321,7 +330,7 @@ window.HACKATHON = {
       ],
       l1Why: ["Own gas token", "Permissioned access", "Compliance requirements", "Custom fee model", "Custom VM"],
 
-      partnerRoles: ["Organizer", "Organizer", "Supporter", "Supporter", "Build Forward Award", "Venue"],
+      partnerRoles: ["Organizer", "Hackathon partner", "Ecosystem", "Supporter", "Supporter", "Build Forward Award", "Venue partner"],
       toolkit: ["Docs, academy, console", "Test AVAX", "For the L1 bonus", "Messages and tokens between L1s", "Explorer (C-Chain and Fuji)", "Solidity testing and deployment"],
 
       faq: [
