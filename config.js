@@ -14,8 +14,8 @@ window.HACKATHON = {
   submitUrl: "", // Teslim dashboard'u kickoff'ta paylaşılacak.
 
   // Landing'den gizlenen bölümler (section id). Bölümler silinmedi; geri açmak için listeden çıkar.
-  // program = Program, odul = Ödüller, juri = Jüri, partnerler = Ortak ev sahipleri + Partnerler ve destekçiler
-  hiddenSections: ["program", "odul", "juri", "partnerler"],
+  // program = Program, prizes = Ödüller, jury = Jüri, partners = Ortak ev sahipleri + Partnerler ve destekçiler
+  hiddenSections: ["program", "prizes", "jury", "partners"],
 
   venue: {
     name: "Arkhaus İstanbul",

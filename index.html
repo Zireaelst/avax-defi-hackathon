@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script>(function(){var m={ajan:"agents",teslim:"submission",ag:"network",odul:"prizes",juri:"jury",degerlendirme:"judging",partnerler:"partners",sss:"faq"},h=location.hash.slice(1);if(m[h]){history.replaceState(null,"",location.pathname+location.search+"#"+m[h]);addEventListener("load",function(){var e=document.getElementById(m[h]);if(e)e.scrollIntoView();});}})();</script>
   <script>(function(){var q=new URLSearchParams(location.search).get("lang"),l=null;try{l=localStorage.getItem("lang")}catch(e){}var v=(q==="tr"||q==="en")?q:(l==="tr"||l==="en")?l:((navigator.language||"tr").toLowerCase().indexOf("tr")===0?"tr":"en");document.documentElement.lang=v;})();</script>
 </head>
 <body>
@@ -30,8 +31,8 @@
         <img src="assets/team1-turkiye.svg" alt="Team1 Türkiye" class="brand-t1" />
       </a>
       <div class="nav-links">
-        <a href="#ajan" data-i18n="navAgents">Ajanlar</a><a href="#ag" data-i18n="navNetwork">Ağ</a><a href="#tracks" data-i18n="navTracks">Track'ler</a><a href="#program" data-i18n="navProgram">Program</a><a href="#odul" data-i18n="navPrizes">Ödüller</a>
-        <a href="#juri" data-i18n="navJury">Jüri</a><a href="#degerlendirme" data-i18n="navJudging">Değerlendirme</a><a href="#sss" data-i18n="navFaq">SSS</a>
+        <a href="#agents" data-i18n="navAgents">Ajanlar</a><a href="#network" data-i18n="navNetwork">Ağ</a><a href="#tracks" data-i18n="navTracks">Track'ler</a><a href="#program" data-i18n="navProgram">Program</a><a href="#prizes" data-i18n="navPrizes">Ödüller</a>
+        <a href="#jury" data-i18n="navJury">Jüri</a><a href="#judging" data-i18n="navJudging">Değerlendirme</a><a href="#faq" data-i18n="navFaq">SSS</a>
       </div>
       <div class="nav-actions">
         <div class="lang" role="group" data-i18n-aria="langLabel" aria-label="Dil"><button type="button" data-lang="tr">TR</button><button type="button" data-lang="en">EN</button></div>
@@ -50,7 +51,7 @@
         <p class="hero-prize" data-bind="prizeHeadline"></p>
         <div class="row gap">
           <a class="btn btn-red" data-apply><span data-i18n="apply">Başvur</span> <span aria-hidden="true">→</span></a>
-          <a class="btn btn-glass" href="#ajan"><span data-i18n="heroAgent">Ajanına ver</span> <span aria-hidden="true">→</span> HACKATHON.md</a>
+          <a class="btn btn-glass" href="#agents"><span data-i18n="heroAgent">Ajanına ver</span> <span aria-hidden="true">→</span> HACKATHON.md</a>
         </div>
         <dl class="stats" id="stats"></dl>
       </div>
@@ -73,7 +74,7 @@
     <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
 
     <!-- 00 AGENTIC -->
-    <section class="section container" id="ajan">
+    <section class="section container" id="agents">
       <div class="section-head">
         <div><p class="kicker" data-i18n="agentKicker"></p><h2 class="h2" data-i18n="agentTitle"></h2></div>
         <p class="muted maxw" data-i18n="agentLead"></p>
@@ -93,14 +94,14 @@
         <ol class="agent-know" id="agentKnow"></ol>
       </div>
       <p class="agent-works"><span class="label" data-i18n="worksWith"></span><span id="agentTools"></span></p>
-      <div class="ship" id="teslim">
+      <div class="ship" id="submission">
         <div class="ship-head"><p class="kicker" data-i18n="shipKicker"></p><h3 class="ship-title" data-i18n="shipTitle"></h3><p class="muted" data-i18n="shipLead"></p></div>
         <ol class="ship-steps" id="shipSteps"></ol>
       </div>
     </section>
 
     <!-- NETWORK: add Fuji / C-Chain to a wallet, live RPC status -->
-    <section class="section container" id="ag">
+    <section class="section container" id="network">
       <div class="section-head">
         <div><p class="kicker" data-i18n="netKicker"></p><h2 class="h2" data-i18n="netTitle"></h2></div>
         <p class="muted maxw" data-i18n="netLead"></p>
@@ -158,7 +159,7 @@
     </section>
 
     <!-- 03 PRIZES -->
-    <section class="section container" id="odul" hidden>
+    <section class="section container" id="prizes" hidden>
       <div class="section-head">
         <div><p class="kicker" data-i18n="prizesKicker"></p><h2 class="h2"><span data-bind="prizeHeadline"></span></h2></div>
       </div>
@@ -167,14 +168,14 @@
     </section>
 
     <!-- 04 JUDGES -->
-    <section class="section container" id="juri" hidden>
+    <section class="section container" id="jury" hidden>
       <p class="kicker" data-i18n="juryKicker"></p>
       <h2 class="h2" data-i18n="juryTitle"></h2>
       <div class="judge-grid" id="judgeGrid"></div>
     </section>
 
     <!-- 05 CRITERIA -->
-    <section class="section container" id="degerlendirme">
+    <section class="section container" id="judging">
       <div class="section-head">
         <div><p class="kicker" data-i18n="judgingKicker"></p><h2 class="h2" data-i18n="judgingTitle"></h2></div>
         <p class="muted maxw" data-i18n="judgingLead"></p>
@@ -219,7 +220,7 @@
     </section>
 
     <!-- PARTNERS -->
-    <section class="section container" id="partnerler" hidden>
+    <section class="section container" id="partners" hidden>
       <p class="kicker" data-i18n="partnersKicker"></p>
       <div class="host-grid" id="hostGrid"></div>
       <p class="kicker supporters-kicker" data-i18n="supportersKicker"></p>
@@ -227,7 +228,7 @@
     </section>
 
     <!-- 07 FAQ -->
-    <section class="section container" id="sss">
+    <section class="section container" id="faq">
       <div class="split">
         <div><p class="kicker" data-i18n="faqKicker"></p><h2 class="h2" data-i18n="faqTitle"></h2></div>
         <div class="faq" id="faqList"></div>
