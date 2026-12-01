@@ -1,3 +1,5 @@
 .vercel
 .DS_Store
 .env*
+# anvil-fork deployment written by contracts/script/deploy.mjs with LOCAL=1
+dex/deployments.local.json

@@ -1,0 +1,497 @@
+{
+  "chainId": 43113,
+  "network": "Avalanche Fuji",
+  "deployer": "0xD803637331FC53BD508C2aE1e3F2AC4AFC5504Ac",
+  "deployedAt": "2026-12-01T22:43:29.320Z",
+  "wrappedNative": "0xd00ae08403B9bbb9124bB305C09058E32C39A48c",
+  "contracts": {
+    "USDT": "0xD7794cFE08F1Ae3Cd600f8BE6DE95689e94a56D8",
+    "USDC": "0x4B0a3494DfE605bEDD545c5c16e6282Ad79e562a",
+    "WBTC": "0xf42172C4241Cd13E6146fBd35e706cEdC9186770",
+    "WETH": "0x3f61Ba9eC47439C58f82568F080cF12cE3eB8Bb5",
+    "TEST": "0xE58fb387BB97440Ed94da60053e5E0404dFe7dCe",
+    "faucet": "0x68Eb26CF201262cAd4cdE1749783027CD0b8b539",
+    "v2Factory": "0x29B3a5a0b8996972b4f0A9631eFF3650b8F9B167",
+    "v2Router": "0xE05E3fCc1e3568F10be1c285F93Bd4723d29CBEA",
+    "v3Factory": "0xD5Ac719a8f70eb8EA10652632934C4E70C7F445f",
+    "v3Router": "0x82d803efBb5f10eb67a6b21551C41328399F88fE",
+    "v3Positions": "0x77683Eb341Fa33919587dc38c836E0021474e2c4",
+    "v3Quoter": "0x8026B3E9304fB8FA22fB116d8DF4c0fC2456e8fc",
+    "v4PoolManager": "0x908fEB9E2B24b6ef4DE9FA377740214f770B4472",
+    "v4Positions": "0x08Ee70759839fDCf0eC783768572fcF8728229F3",
+    "v4Quoter": "0x2662b148559b8dCb86fC58C4C41583734E227730",
+    "v4StateView": "0x66b21fa542CcCB3584B15C4191D21d2DB76E34F1",
+    "v4Router": "0x58C4Ac39F853dEC20fCfb95CFb6A837801783D84",
+    "permit2": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+    "multicall3": "0xcA11bde05977b3631167028862bE2a173976CA11",
+    "WAVAX": "0xaf10ba95b728c7e80676F1D29C39827C10E24B8A"
+  },
+  "tokens": [
+    {
+      "symbol": "AVAX",
+      "name": "Avalanche",
+      "address": "0x0000000000000000000000000000000000000000",
+      "decimals": 18,
+      "native": true,
+      "gasOnly": true
+    },
+    {
+      "symbol": "WAVAX",
+      "name": "Test Wrapped AVAX",
+      "address": "0xaf10ba95b728c7e80676F1D29C39827C10E24B8A",
+      "decimals": 18,
+      "test": true
+    },
+    {
+      "symbol": "USDT",
+      "name": "Test Tether USD",
+      "address": "0xD7794cFE08F1Ae3Cd600f8BE6DE95689e94a56D8",
+      "decimals": 6,
+      "test": true
+    },
+    {
+      "symbol": "USDC",
+      "name": "Test USD Coin",
+      "address": "0x4B0a3494DfE605bEDD545c5c16e6282Ad79e562a",
+      "decimals": 6,
+      "test": true
+    },
+    {
+      "symbol": "WBTC",
+      "name": "Test Wrapped Bitcoin",
+      "address": "0xf42172C4241Cd13E6146fBd35e706cEdC9186770",
+      "decimals": 8,
+      "test": true
+    },
+    {
+      "symbol": "WETH",
+      "name": "Test Wrapped Ether",
+      "address": "0x3f61Ba9eC47439C58f82568F080cF12cE3eB8Bb5",
+      "decimals": 18,
+      "test": true
+    },
+    {
+      "symbol": "TEST",
+      "name": "Test ERC20",
+      "address": "0xE58fb387BB97440Ed94da60053e5E0404dFe7dCe",
+      "decimals": 18,
+      "test": true
+    }
+  ],
+  "v4Pools": [
+    {
+      "currency0": "0x3f61Ba9eC47439C58f82568F080cF12cE3eB8Bb5",
+      "currency1": "0x4B0a3494DfE605bEDD545c5c16e6282Ad79e562a",
+      "fee": 3000,
+      "tickSpacing": 60,
+      "hooks": "0x0000000000000000000000000000000000000000"
+    },
+    {
+      "currency0": "0x4B0a3494DfE605bEDD545c5c16e6282Ad79e562a",
+      "currency1": "0xf42172C4241Cd13E6146fBd35e706cEdC9186770",
+      "fee": 500,
+      "tickSpacing": 10,
+      "hooks": "0x0000000000000000000000000000000000000000"
+    },
+    {
+      "currency0": "0x4B0a3494DfE605bEDD545c5c16e6282Ad79e562a",
+      "currency1": "0xD7794cFE08F1Ae3Cd600f8BE6DE95689e94a56D8",
+      "fee": 500,
+      "tickSpacing": 10,
+      "hooks": "0x0000000000000000000000000000000000000000"
+    },
+    {
+      "currency0": "0x4B0a3494DfE605bEDD545c5c16e6282Ad79e562a",
+      "currency1": "0xE58fb387BB97440Ed94da60053e5E0404dFe7dCe",
+      "fee": 3000,
+      "tickSpacing": 60,
+      "hooks": "0x0000000000000000000000000000000000000000"
+    },
+    {
+      "currency0": "0x4B0a3494DfE605bEDD545c5c16e6282Ad79e562a",
+      "currency1": "0xaf10ba95b728c7e80676F1D29C39827C10E24B8A",
+      "fee": 3000,
+      "tickSpacing": 60,
+      "hooks": "0x0000000000000000000000000000000000000000"
+    }
+  ],
+  "deployTx": {
+    "USDT": {
+      "contract": "TestToken",
+      "address": "0xD7794cFE08F1Ae3Cd600f8BE6DE95689e94a56D8",
+      "deployTx": "0xb3eb122ca03fcdac87177376f3a38404149d80abb8ddd552ab8c4e5549a6b640",
+      "block": 61933483
+    },
+    "USDC": {
+      "contract": "TestToken",
+      "address": "0x4B0a3494DfE605bEDD545c5c16e6282Ad79e562a",
+      "deployTx": "0x1128c6cff80fde35f15842078304060388f17d52e13b524f1e9a80399104cc84",
+      "block": 61933484
+    },
+    "WBTC": {
+      "contract": "TestToken",
+      "address": "0xf42172C4241Cd13E6146fBd35e706cEdC9186770",
+      "deployTx": "0x15264e83613274bb15096678c23156745542192e82680d5aa498f6a5014823da",
+      "block": 61933485
+    },
+    "WETH": {
+      "contract": "TestToken",
+      "address": "0x3f61Ba9eC47439C58f82568F080cF12cE3eB8Bb5",
+      "deployTx": "0xf5303026878c2124fb0ed6dc243b450d418ed0781e84b14755287a97a598dd49",
+      "block": 61933490
+    },
+    "TEST": {
+      "contract": "TestToken",
+      "address": "0xE58fb387BB97440Ed94da60053e5E0404dFe7dCe",
+      "deployTx": "0x089b78b457baed82b3bb52f064f33597cb2c3455560e77faa25ee55e536adec0",
+      "block": 61933494
+    },
+    "faucet": {
+      "contract": "ClaimFaucet",
+      "address": "0x68Eb26CF201262cAd4cdE1749783027CD0b8b539",
+      "deployTx": "0x5598c8ae20d5d69da1f8fa7cc5aaaf065b344877467211dd5cc22683d60f301e",
+      "block": 61933497
+    },
+    "v2Factory": {
+      "contract": "UniswapV2Factory",
+      "address": "0x29B3a5a0b8996972b4f0A9631eFF3650b8F9B167",
+      "deployTx": "0xdfb5970f0c8fca949902c9501475b7001e335f568b0d57c53d7bfa490b00e801",
+      "block": 61933526
+    },
+    "v2Router": {
+      "contract": "UniswapV2Router02",
+      "address": "0xE05E3fCc1e3568F10be1c285F93Bd4723d29CBEA",
+      "deployTx": "0x5c961799e556e3afca587f8366588ac6051c5c6e8661444c7b350b6511770553",
+      "block": 61933529
+    },
+    "v3Factory": {
+      "contract": "UniswapV3Factory",
+      "address": "0xD5Ac719a8f70eb8EA10652632934C4E70C7F445f",
+      "deployTx": "0x7eb68f22cde04631bdd1e29b7743c0ab29855e8fae53438c7b769315625188a2",
+      "block": 61933531
+    },
+    "v3Router": {
+      "contract": "SwapRouter",
+      "address": "0x82d803efBb5f10eb67a6b21551C41328399F88fE",
+      "deployTx": "0x5380a905c894cdcf0c3edf0c170180d0b09c8630895113f090790caf15fbf21e",
+      "block": 61933536
+    },
+    "v3Positions": {
+      "contract": "NonfungiblePositionManager",
+      "address": "0x77683Eb341Fa33919587dc38c836E0021474e2c4",
+      "deployTx": "0xcec50fda32a8d8f315b728e829cc65b6ccaa0d18867c914c7e038c06776aecfa",
+      "block": 61933538
+    },
+    "v3Quoter": {
+      "contract": "QuoterV2",
+      "address": "0x8026B3E9304fB8FA22fB116d8DF4c0fC2456e8fc",
+      "deployTx": "0x9e4d4daac35d5544b5fdf29cf0970f27dd66af83e4a2c0492ed91c49e2e5ad44",
+      "block": 61933539
+    },
+    "v4PoolManager": {
+      "contract": "PoolManager",
+      "address": "0x908fEB9E2B24b6ef4DE9FA377740214f770B4472",
+      "deployTx": "0xb1c4b2c5452b9db4b2d32fe4e300739ab64f6c04b654616d71fbe88c5d63d489",
+      "block": 61933544
+    },
+    "v4Positions": {
+      "contract": "PositionManager",
+      "address": "0x08Ee70759839fDCf0eC783768572fcF8728229F3",
+      "deployTx": "0xa529e6769ecf44fb9a55b69cecb79e1367e466491d021ddb69c80b11dcea74b4",
+      "block": 61933548
+    },
+    "v4Quoter": {
+      "contract": "V4Quoter",
+      "address": "0x2662b148559b8dCb86fC58C4C41583734E227730",
+      "deployTx": "0xa6285d66df2b998fd9ed61cac01769025a393c64431c05a57645ebb3a4798197",
+      "block": 61933552
+    },
+    "v4StateView": {
+      "contract": "StateView",
+      "address": "0x66b21fa542CcCB3584B15C4191D21d2DB76E34F1",
+      "deployTx": "0xdae5a3e7e3748e22ba366d0d50e38b44b62698a5d56e32f52756884aaf1c2196",
+      "block": 61933557
+    },
+    "v4Router": {
+      "contract": "V4SwapRouter",
+      "address": "0x58C4Ac39F853dEC20fCfb95CFb6A837801783D84",
+      "deployTx": "0xbf91ab5f753f54b4cfd29ab32f03c340f4b5f9b2a9e0b5d8672db6e5735aa477",
+      "block": 61933560
+    },
+    "WAVAX": {
+      "contract": "TestToken",
+      "address": "0xaf10ba95b728c7e80676F1D29C39827C10E24B8A",
+      "deployTx": "0x74ba0096a8151d1428c9c816c68c7647231236fd8015f0174989db3dfd0be217",
+      "block": 61934795
+    }
+  },
+  "setupTx": [
+    {
+      "label": "setMinter USDT",
+      "hash": "0x03e3437644d62db99f19bf8a1e7bb66948c783c09ae48093b17b2f200f8a3efe"
+    },
+    {
+      "label": "setMinter USDC",
+      "hash": "0x3ef40d69bcc73b4b213c072c000c0e1bd50758f159b48fe169a011e45d5d0ac8"
+    },
+    {
+      "label": "setMinter WBTC",
+      "hash": "0x22e40cdff80cff070f42e0907624dc62a9c04ac7421b71933c92d967bbbc6021"
+    },
+    {
+      "label": "setMinter WETH",
+      "hash": "0x13b1c68c79a3bddec4fb6655c96fb340660d900e70f879838e2f6f86ba60f061"
+    },
+    {
+      "label": "setMinter TEST",
+      "hash": "0x211cc0b24ad90d2cf0b6be2f680941f058b5e587103ace657417d2dfb1022367"
+    },
+    {
+      "label": "setDrops",
+      "hash": "0x0ba34a7e5e2d13e7ad07f3191c9d9961f077270890549ba17d3d19ea75691a60"
+    },
+    {
+      "label": "fund faucet 2 AVAX",
+      "hash": "0xea7a5d863c67b67256d3c5c5b7940fcb3f10e620f5f4e68fd3e3b606a969aa7b"
+    }
+  ],
+  "seedTx": [
+    {
+      "pool": "WETH/USDC",
+      "version": "v2",
+      "fee": 3000,
+      "hash": "0x9e5d36f43d5e18b68ba0cc7590a098de2c2e20a2474c3ee0652c514ff8fd217b"
+    },
+    {
+      "pool": "WETH/USDC",
+      "version": "v3",
+      "fee": 500,
+      "hash": "0x8a5eae0938e40a0d333b01858297925d99aeeede64dffc0c0037c3ce51845d91"
+    },
+    {
+      "pool": "WETH/USDC",
+      "version": "v4",
+      "fee": 3000,
+      "hash": "0x44633f53b0034c997c7de40534d51948e1249d86f910f608c09cc03471366e25"
+    },
+    {
+      "pool": "WBTC/USDC",
+      "version": "v2",
+      "fee": 3000,
+      "hash": "0xb57c4518e4fc8069aa932b6e39eb243bcef929aef7f7a446132ab6e4fe378c66"
+    },
+    {
+      "pool": "WBTC/USDC",
+      "version": "v3",
+      "fee": 3000,
+      "hash": "0x49b08e70b6075adc7c31d056a30f7f3a26054375b97b6fcc143d462299fea655"
+    },
+    {
+      "pool": "WBTC/USDC",
+      "version": "v4",
+      "fee": 500,
+      "hash": "0xe40dc6911d3eee8be75790c29194f1d87dd991756f35b064192e8226d785fb14"
+    },
+    {
+      "pool": "USDT/USDC",
+      "version": "v2",
+      "fee": 3000,
+      "hash": "0xfe0e88d1ecc5966b82a23eb8bd4634afebb93b3f326ecb1c2ed8b77b27f93f17"
+    },
+    {
+      "pool": "USDT/USDC",
+      "version": "v3",
+      "fee": 500,
+      "hash": "0xac2dee676f42a6bf0df2093d45ad6a145bcc6146804ee686a1d35497961274fd"
+    },
+    {
+      "pool": "USDT/USDC",
+      "version": "v4",
+      "fee": 500,
+      "hash": "0xac9487644b918741618fe28d3a94106deaa908b92c897b4049bba110a53dbc83"
+    },
+    {
+      "pool": "TEST/USDC",
+      "version": "v2",
+      "fee": 3000,
+      "hash": "0x52d8f199b312f362ca220b8fccfe18eb7db980b8a32cd8a1ca4d812422892913"
+    },
+    {
+      "pool": "TEST/USDC",
+      "version": "v3",
+      "fee": 3000,
+      "hash": "0x7e1505446491dd674cfdb3e95140fb47d4dcac76fa5fad18f1bbea5539027bb2"
+    },
+    {
+      "pool": "TEST/USDC",
+      "version": "v4",
+      "fee": 3000,
+      "hash": "0x107bc25922809b3012b91c720304ebefd6de92470e712c0ef6659b1942a8e4d9"
+    },
+    {
+      "pool": "WAVAX/USDC",
+      "version": "v2",
+      "fee": 3000,
+      "hash": "0x71b8adc68fd560841224a21b8dec27d8417b28874d22c994acdc8a3a6d82e276"
+    },
+    {
+      "pool": "WAVAX/USDC",
+      "version": "v3",
+      "fee": 3000,
+      "hash": "0x363baea92f37cc16aebcba2b9fef6644cc463439365bba0ce90789d74bccf685"
+    },
+    {
+      "pool": "WAVAX/USDC",
+      "version": "v4",
+      "fee": 3000,
+      "hash": "0xdc31b1924c0d969966e17783c51c9e303b4d58b370c418b024c2ed49241d4161"
+    }
+  ],
+  "demoTx": [
+    {
+      "action": "ClaimFaucet.claim",
+      "hash": "0xcfe33cdcef301f5b27e3f87c77605b726476cf32edfbc1b3d22b90b7518cf009"
+    },
+    {
+      "action": "Swap 0.01 AVAX for USDC on Uniswap v2",
+      "hash": "0x72df87a391ce434646d2935dce5e6bbaf1ef6145f1377babccbaec9654114e96"
+    },
+    {
+      "action": "Swap 0.01 AVAX for USDC on Uniswap v3",
+      "hash": "0x316ea3bf85fb6f67d8f844f492872a64eed6a797fecaeef39c0b0b63a70fcc4f"
+    },
+    {
+      "action": "Swap 0.01 AVAX for USDC on Uniswap v4",
+      "hash": "0xa93fd43bfd0e073402cb1ed73d17d7ef4a6f208bd694e4889bbd16c169ac1b10"
+    }
+  ],
+  "retired": {
+    "note": "AVAX/USDC pools from the first deployment. Deployer liquidity removed; no longer listed.",
+    "v4Pools": [
+      {
+        "currency0": "0x0000000000000000000000000000000000000000",
+        "currency1": "0x4B0a3494DfE605bEDD545c5c16e6282Ad79e562a",
+        "fee": 3000,
+        "tickSpacing": 60,
+        "hooks": "0x0000000000000000000000000000000000000000"
+      }
+    ],
+    "seedTx": [
+      {
+        "pool": "AVAX/USDC",
+        "version": "v2",
+        "fee": 3000,
+        "hash": "0x782cf0cc3077c66084011a237a566693d332099a8c4b60cf866ec4a2f415e7e1"
+      },
+      {
+        "pool": "AVAX/USDC",
+        "version": "v3",
+        "fee": 3000,
+        "hash": "0x43bc4f9368977eadef37eb8433580228e4ac8bf515fb4f7c90746950444a0044"
+      },
+      {
+        "pool": "AVAX/USDC",
+        "version": "v4",
+        "fee": 3000,
+        "hash": "0xa05eb50ce7f0c3ae63147bd448b84718170f05fd7e910d35690ecbfa3bd15552"
+      }
+    ]
+  },
+  "migrationTx": [
+    {
+      "label": "Remove AVAX/USDC liquidity on v2",
+      "hash": "0x920c156a061dd6791ce01f48628e0278a865147bbe7e241e3b0e53c44b7df4d2"
+    },
+    {
+      "label": "Remove AVAX/USDC liquidity on v3",
+      "hash": "0xffccb41119391cd04983038a2093fe2d2491253398a8ff258da89bc79f269f28"
+    },
+    {
+      "label": "Remove AVAX/USDC liquidity on v4",
+      "hash": "0x5f755af782a3dadca8898aee44d4ebef435a1b716e6d96112d96644b3fcc0119"
+    },
+    {
+      "label": "setMinter WAVAX",
+      "hash": "0xdc2a9f752eddd0554fc8864f38c77efea1e2cd883d4a09790ae5eb2f45f6a487"
+    },
+    {
+      "label": "setDrops with WAVAX",
+      "hash": "0xda47380d49ede5cecd0cc551eea49f309a48a8aab3a031399d9cafc7341ffd9e"
+    },
+    {
+      "label": "fund faucet 1.529999999475446284 AVAX",
+      "hash": "0xa0ec4d6b4a071f257e3ce93e3f5a2127eb390b23f9de5df9d454efaab85e1fe7"
+    }
+  ],
+  "migratedAt": "2026-12-01T23:18:41.338Z",
+  "deepenTx": [
+    {
+      "label": "Mint 102,898,130 USDC to the deployer",
+      "hash": "0xdfde021ffdc100215cc42b8f48a8538b4a5b039debe8741015074b8f55dec820"
+    },
+    {
+      "label": "Mint 11,190,000 TEST to the deployer",
+      "hash": "0xef803e2a770795544de5c5670c16b511c7c0d8ae3f53f9d8899f2b4239320f12"
+    },
+    {
+      "label": "Deepen WAVAX/USDC on v2",
+      "hash": "0x62a76f63d28b78a254f67d0c7b5da1fb0ff8791796a378068e317ecc87fcff53"
+    },
+    {
+      "label": "Deepen WAVAX/USDC on v3",
+      "hash": "0xd851e154082a1665d5a11236a89880afc3b0b6e9a172410f7eb20aaa228e8d4d"
+    },
+    {
+      "label": "Deepen USDT/USDC on v2",
+      "hash": "0x963e8708a6c813ac4fea4c6fa665f5972c3c05443720782140875e4a4b1e8428"
+    },
+    {
+      "label": "Deepen USDT/USDC on v3",
+      "hash": "0x656d70415a401200141323ef5d6d502097c6f692bfe50d0ad40efcf5f86b4595"
+    },
+    {
+      "label": "Deepen WBTC/USDC on v2",
+      "hash": "0x33be5ca1fa09da8da9d3b9e6d7a332320fdd9446202a42eb1d2f0c5785fe93ca"
+    },
+    {
+      "label": "Deepen WBTC/USDC on v3",
+      "hash": "0xd2c344137196f15d26b020842989ed1fe856ff3eec57c9271a7afa0bd17bf0cb"
+    },
+    {
+      "label": "Deepen WETH/USDC on v2",
+      "hash": "0xb3042b637b8f4119451e859051229d7ab5666ebcf11420f534552ff4da6a7e0c"
+    },
+    {
+      "label": "Deepen WETH/USDC on v3",
+      "hash": "0x720507e80dd4ebc91f0c984fe8da9e5dec868a2797ccc93e392ccc08b52d9783"
+    },
+    {
+      "label": "Deepen TEST/USDC on v2",
+      "hash": "0x1d2d85f21f45439f151fe366f4647f562eccbfa1b705130126626f4e7ec09e39"
+    },
+    {
+      "label": "Deepen TEST/USDC on v3",
+      "hash": "0x8202697fa3f642cddcb531114ea7927a705eaa03a4f9b1beabb96259c7aeba68"
+    },
+    {
+      "label": "Deepen WETH/USDC on v4",
+      "hash": "0xdc39503b81aff35ef0a8c607fab780d82e1af802319fbe0c17ffc40ca08c33f6"
+    },
+    {
+      "label": "Deepen WBTC/USDC on v4",
+      "hash": "0xdf15cdcfe00ad5907152db5a714a2ef8f8a097e754c05ce2b4e300029c8754cd"
+    },
+    {
+      "label": "Deepen USDT/USDC on v4",
+      "hash": "0x37ed388a65856c9c576a1e52d206e82e9ebbb69a24518e7f043f894b8d42e16a"
+    },
+    {
+      "label": "Deepen TEST/USDC on v4",
+      "hash": "0x15117751be67e34f2ab525d4ab3baa4f8e1de07ddfa21b65781e0aadbef23715"
+    },
+    {
+      "label": "Deepen WAVAX/USDC on v4",
+      "hash": "0x4470822c56f46039604bf471b25192eac7df70dfa9df2eadfaf4bdf89bcf692b"
+    }
+  ]
+}

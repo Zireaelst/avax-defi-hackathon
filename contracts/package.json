@@ -1,0 +1,20 @@
+{
+  "name": "fuji-dex-contracts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "bash script/setup.sh",
+    "build": "forge build",
+    "test": "forge test",
+    "deploy": "node script/deploy.mjs",
+    "e2e": "node test-e2e/e2e.mjs",
+    "vendor": "esbuild script/viem-entry.mjs --bundle --format=esm --minify --target=es2022 --outfile=../dex/vendor/viem.js"
+  },
+  "dependencies": {
+    "@uniswap/v2-core": "1.0.1",
+    "@uniswap/v2-periphery": "1.1.0-beta.0",
+    "@uniswap/v3-core": "1.0.1",
+    "@uniswap/v3-periphery": "1.4.4",
+    "viem": "2.21.55"
+  }
+}
