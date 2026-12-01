@@ -171,6 +171,87 @@
     setTimeout(() => { b.textContent = U.copy; }, 1800);
   });
 
+  /* ── network: add Fuji / C-Chain to the wallet (EIP-3085 / EIP-3326), live RPC status ── */
+  const wallets = [];                          // EIP-6963 announced providers
+  window.addEventListener("eip6963:announceProvider", (e) => {
+    const d = e.detail; if (d && d.provider && !wallets.some((w) => w.info.uuid === d.info.uuid)) wallets.push(d);
+  });
+  window.dispatchEvent(new Event("eip6963:requestProvider"));
+  let net = C.networks[0], picked = null, rpcTimer;
+  const hex = (n) => "0x" + n.toString(16);
+  const setStatus = (msg, kind = "") => { const el = $("#netStatus"); el.textContent = msg; el.className = "net-status " + kind; };
+  function renderNetwork() {
+    $("#netTabs").innerHTML = C.networks.map((n) => `<button type="button" role="tab" aria-selected="${n.id === net.id}" data-net="${n.id}">${esc(n.name)}</button>`).join("");
+    $("#netName").textContent = net.name;
+    $("#netBadge").textContent = net.testnet ? U.netTestnet : U.netMainnet;
+    $("#netBadge").className = "net-badge" + (net.testnet ? "" : " main");
+    $("#netChainId").textContent = `${net.chainId} (${hex(net.chainId)})`;
+    $("#netChainCopy").dataset.copyText = String(net.chainId);
+    $("#netCurrency").textContent = net.symbol;
+    $("#netBlock").textContent = "—";
+    $("#addNetworkLabel").textContent = `${U.netAdd}: ${net.testnet ? "Fuji" : "C-Chain"}`;
+    const f = $("#netFaucet"); f.hidden = !net.faucet; if (net.faucet) { f.href = net.faucet; f.textContent = U.netFaucet; }
+    $("#explorerRows").innerHTML = net.explorers.map(([n, u]) => `<tr><td>${esc(n)}</td><td><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace("https://", ""))} ↗</a></td></tr>`).join("");
+    $("#rpcRows").innerHTML = net.rpcs.map((u, i) => `<tr><td><code>${esc(u)}</code> <button class="copy sm" type="button" data-copy-text="${esc(u)}">${U.copy}</button></td><td id="rpcH${i}">…</td><td id="rpcL${i}">…</td><td><span class="dot-status" id="rpcS${i}"></span></td></tr>`).join("");
+    setStatus(""); $("#walletPick").hidden = true;
+    checkRpcs();
+  }
+  async function checkRpcs() {
+    clearTimeout(rpcTimer);
+    const current = net;
+    let best = 0;
+    await Promise.all(current.rpcs.map(async (u, i) => {
+      const t0 = performance.now();
+      try {
+        const r = await fetch(u, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_blockNumber", params: [] }), signal: AbortSignal.timeout(8000) });
+        const j = await r.json(); const h = parseInt(j.result, 16); if (!Number.isFinite(h)) throw 0;
+        if (current !== net) return;
+        best = Math.max(best, h);
+        $(`#rpcH${i}`).textContent = h.toLocaleString(C.i18n[lang].locale);
+        $(`#rpcL${i}`).textContent = ((performance.now() - t0) / 1000).toFixed(3) + "s";
+        $(`#rpcS${i}`).className = "dot-status ok";
+      } catch {
+        if (current !== net) return;
+        $(`#rpcH${i}`).textContent = "—"; $(`#rpcL${i}`).textContent = U.netDown; $(`#rpcS${i}`).className = "dot-status down";
+      }
+    }));
+    if (current === net && best) $("#netBlock").textContent = best.toLocaleString(C.i18n[lang].locale);
+    rpcTimer = setTimeout(() => { if (!document.hidden) checkRpcs(); else rpcTimer = setTimeout(checkRpcs, 15000); }, 15000);
+  }
+  async function addToWallet(provider) {
+    const params = { chainId: hex(net.chainId), chainName: net.name, nativeCurrency: { name: "Avalanche", symbol: net.symbol, decimals: 18 }, rpcUrls: [net.rpcs[0]], blockExplorerUrls: [net.explorers[0][1]] };
+    setStatus(U.netAdding);
+    try {
+      try { await provider.request({ method: "wallet_switchEthereumChain", params: [{ chainId: params.chainId }] }); }
+      catch (e) {
+        const code = e?.code ?? e?.data?.originalError?.code;
+        if (code === 4902 || code === -32603 || /unrecognized|not added|unknown chain/i.test(e?.message || "")) await provider.request({ method: "wallet_addEthereumChain", params: [params] });
+        else throw e;
+      }
+      setStatus(U.netAdded.replace("{name}", net.name), "ok");
+    } catch (e) {
+      const code = e?.code;
+      setStatus(code === 4001 ? U.netRejected : code === -32002 ? U.netPending : U.netError.replace("{msg}", e?.message || String(e)), "err");
+    }
+  }
+  $("#netTabs").addEventListener("click", (e) => { const b = e.target.closest("[data-net]"); if (!b || b.dataset.net === net.id) return; net = C.networks.find((n) => n.id === b.dataset.net); renderNetwork(); });
+  $("#rpcRefresh").onclick = () => checkRpcs();
+  $("#addNetwork").onclick = () => {
+    const list = wallets.length ? wallets : (window.ethereum ? [{ info: { uuid: "injected", name: "Browser wallet", icon: "" }, provider: window.ethereum }] : []);
+    if (!list.length) return setStatus(U.netNoWallet, "err");
+    if (list.length === 1 || picked) return addToWallet((picked || list[0]).provider);
+    const box = $("#walletPick");
+    box.innerHTML = `<p class="label">${U.netPick}</p>` + list.map((w, i) => `<button type="button" class="wallet" data-w="${i}">${w.info.icon ? `<img src="${esc(w.info.icon)}" alt="">` : ""}${esc(w.info.name)}</button>`).join("");
+    box.hidden = false;
+    box.onclick = (e) => { const b = e.target.closest("[data-w]"); if (!b) return; picked = list[+b.dataset.w]; box.hidden = true; addToWallet(picked.provider); };
+  };
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-copy-text]"); if (!b) return;
+    try { await navigator.clipboard.writeText(b.dataset.copyText); b.textContent = U.copied; } catch { b.textContent = U.copyFail; }
+    setTimeout(() => { b.textContent = U.copy; }, 1600);
+  });
+  renderNetwork();
+
   /* ── glyph field: a lit relief rendered as text characters ── */
   const RAMP = " .·:;-=+*xX#$%@";
   const NOISE = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$#%&";

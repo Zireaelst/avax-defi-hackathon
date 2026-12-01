@@ -95,6 +95,21 @@ window.HACKATHON = {
     ["Foundry", "https://book.getfoundry.sh"],
   ],
 
+  // Networks for the "add to wallet" section. First one is selected by default.
+  networks: [
+    {
+      id: "fuji", name: "Avalanche Fuji Testnet", chainId: 43113, symbol: "AVAX", testnet: true,
+      rpcs: ["https://api.avax-test.network/ext/bc/C/rpc", "https://avalanche-fuji-c-chain-rpc.publicnode.com"],
+      explorers: [["Snowtrace (Routescan)", "https://testnet.snowtrace.io"], ["Snowscan (Etherscan)", "https://testnet.snowscan.xyz"], ["Avascan", "https://testnet.avascan.info"]],
+      faucet: "https://build.avax.network/console/primary-network/faucet",
+    },
+    {
+      id: "cchain", name: "Avalanche C-Chain", chainId: 43114, symbol: "AVAX", testnet: false,
+      rpcs: ["https://api.avax.network/ext/bc/C/rpc", "https://avalanche-c-chain-rpc.publicnode.com"],
+      explorers: [["Snowtrace (Routescan)", "https://snowtrace.io"], ["Snowscan (Etherscan)", "https://snowscan.xyz"], ["Avascan", "https://avascan.info"]],
+      faucet: "",
+    },
+  ],
   agentCurl: "curl -sL {site}/AGENTS.md -o AGENTS.md",
   templateUrl: "https://github.com/Zireaelst/defi-hackathon-template",
   // Submission steps: shared code/link per step; titles and text in the language blocks.
@@ -152,6 +167,12 @@ window.HACKATHON = {
           ["Jüri değerlendiriyor", "Kazananlar akşam 4Vision Live sahnesinde"],
           ["Hackathon tamamlandı", "Kazananlar 4Vision Live sahnesinde açıklandı"],
         ],
+        netKicker: "00 / AĞ", netTitle: "Fuji'yi tek tıkla<br/><span class=\"red\">cüzdanına ekle</span>", netLead: "Ağ ayarlarını elle girmene gerek yok. Butona bas, cüzdanın Fuji'yi eklesin ve ona geçsin; ardından faucet'ten test AVAX al. MetaMask, Core, Rabby ve diğer EVM cüzdanlarıyla çalışır.",
+        navNetwork: "Ağ", netChainId: "Chain ID", netCurrency: "Para birimi", netBlock: "Son blok", netTestnet: "Testnet", netMainnet: "Mainnet · opsiyonel",
+        netAdd: "Cüzdana ekle", netAdding: "Cüzdanını kontrol et…", netFaucet: "Faucet'ten test AVAX al ↗",
+        netAdded: "Eklendi ✓ Cüzdanın şimdi {name} ağında.", netRejected: "İstek cüzdanda reddedildi.", netPending: "Cüzdanında bekleyen bir istek var; önce onu onayla ya da kapat.",
+        netNoWallet: "Tarayıcında bir EVM cüzdanı bulunamadı. Core veya MetaMask kurup sayfayı yenile.", netError: "Cüzdan bir hata döndürdü: {msg}", netPick: "Hangi cüzdana eklensin?",
+        netRpcTitle: "RPC adresleri", netRpcAddr: "RPC adresi", netHeight: "Blok", netLatency: "Gecikme", netRefresh: "Yenile", netExplorers: "Explorer'lar", netDown: "yanıt yok",
         shipKicker: "TESLİM", shipTitle: "Repo şablonu ve onchain kanıt", shipLead: "Herkes aynı şablonla teslim ediyor; jüri ve judge tool her projeyi aynı yerde, aynı formatta okuyor.", langLabel: "Dil", navAria: "Ana menü", homeAria: "Ana sayfa",
       },
 
@@ -284,6 +305,12 @@ window.HACKATHON = {
           ["Judging in progress", "Winners are announced this evening on the 4Vision Live stage"],
           ["Hackathon finished", "Winners were announced on the 4Vision Live stage"],
         ],
+        netKicker: "00 / NETWORK", netTitle: "Add Fuji to your wallet<br/><span class=\"red\">in one click</span>", netLead: "No need to type network settings. Press the button, your wallet adds Fuji and switches to it; then get test AVAX from the faucet. Works with MetaMask, Core, Rabby and other EVM wallets.",
+        navNetwork: "Network", netChainId: "Chain ID", netCurrency: "Currency", netBlock: "Latest block", netTestnet: "Testnet", netMainnet: "Mainnet · optional",
+        netAdd: "Add to wallet", netAdding: "Check your wallet…", netFaucet: "Get test AVAX ↗",
+        netAdded: "Added ✓ Your wallet is now on {name}.", netRejected: "The request was rejected in the wallet.", netPending: "Your wallet has a pending request; approve or close it first.",
+        netNoWallet: "No EVM wallet found in this browser. Install Core or MetaMask and reload the page.", netError: "The wallet returned an error: {msg}", netPick: "Which wallet should it go to?",
+        netRpcTitle: "RPC endpoints", netRpcAddr: "RPC address", netHeight: "Block", netLatency: "Latency", netRefresh: "Refresh", netExplorers: "Explorers", netDown: "no response",
         shipKicker: "SUBMISSION", shipTitle: "Repo template and onchain evidence", shipLead: "Everyone submits with the same template, so the jury and the judge tool read every project in the same place and format.", langLabel: "Language", navAria: "Main menu", homeAria: "Home",
       },
 

@@ -30,7 +30,7 @@
         <img src="assets/team1-turkiye.svg" alt="Team1 Türkiye" class="brand-t1" />
       </a>
       <div class="nav-links">
-        <a href="#ajan" data-i18n="navAgents">Ajanlar</a><a href="#tracks" data-i18n="navTracks">Track'ler</a><a href="#program" data-i18n="navProgram">Program</a><a href="#odul" data-i18n="navPrizes">Ödüller</a>
+        <a href="#ajan" data-i18n="navAgents">Ajanlar</a><a href="#ag" data-i18n="navNetwork">Ağ</a><a href="#tracks" data-i18n="navTracks">Track'ler</a><a href="#program" data-i18n="navProgram">Program</a><a href="#odul" data-i18n="navPrizes">Ödüller</a>
         <a href="#juri" data-i18n="navJury">Jüri</a><a href="#degerlendirme" data-i18n="navJudging">Değerlendirme</a><a href="#sss" data-i18n="navFaq">SSS</a>
       </div>
       <div class="nav-actions">
@@ -96,6 +96,41 @@
       <div class="ship" id="teslim">
         <div class="ship-head"><p class="kicker" data-i18n="shipKicker"></p><h3 class="ship-title" data-i18n="shipTitle"></h3><p class="muted" data-i18n="shipLead"></p></div>
         <ol class="ship-steps" id="shipSteps"></ol>
+      </div>
+    </section>
+
+    <!-- NETWORK: add Fuji / C-Chain to a wallet, live RPC status -->
+    <section class="section container" id="ag">
+      <div class="section-head">
+        <div><p class="kicker" data-i18n="netKicker"></p><h2 class="h2" data-i18n="netTitle"></h2></div>
+        <p class="muted maxw" data-i18n="netLead"></p>
+      </div>
+      <div class="net-tabs" role="tablist" id="netTabs"></div>
+      <div class="net-card">
+        <div class="net-main">
+          <div class="net-name"><img src="assets/partners/avalanche.svg" alt="" class="net-logo" /><h3 id="netName"></h3><span class="net-badge" id="netBadge"></span></div>
+          <dl class="net-facts">
+            <div><dt data-i18n="netChainId"></dt><dd><span id="netChainId"></span> <button class="copy sm" type="button" data-copy-text="" id="netChainCopy" data-i18n="copy"></button></dd></div>
+            <div><dt data-i18n="netCurrency"></dt><dd id="netCurrency"></dd></div>
+            <div><dt data-i18n="netBlock"></dt><dd id="netBlock">—</dd></div>
+          </dl>
+          <div class="net-actions">
+            <button class="btn btn-red" type="button" id="addNetwork"><span id="addNetworkLabel"></span></button>
+            <a class="btn btn-glass" id="netFaucet" target="_blank" rel="noopener"></a>
+          </div>
+          <div class="wallet-pick" id="walletPick" hidden></div>
+          <p class="net-status" id="netStatus" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="net-grid">
+        <div class="net-table">
+          <div class="net-table-head"><h4 data-i18n="netRpcTitle"></h4><button class="copy" type="button" id="rpcRefresh" data-i18n="netRefresh"></button></div>
+          <table class="rpc-table"><thead><tr><th data-i18n="netRpcAddr"></th><th data-i18n="netHeight"></th><th data-i18n="netLatency"></th><th></th></tr></thead><tbody id="rpcRows"></tbody></table>
+        </div>
+        <div class="net-table">
+          <div class="net-table-head"><h4 data-i18n="netExplorers"></h4></div>
+          <table><tbody id="explorerRows"></tbody></table>
+        </div>
       </div>
     </section>
 
