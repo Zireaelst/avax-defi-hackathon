@@ -13,6 +13,10 @@ window.HACKATHON = {
   dayUrl: "https://4visiontalks.com/etkinlikler",
   submitUrl: "", // Teslim dashboard'u kickoff'ta paylaşılacak.
 
+  // Landing'den gizlenen bölümler (section id). Bölümler silinmedi; geri açmak için listeden çıkar.
+  // program = Program, odul = Ödüller, juri = Jüri, partnerler = Ortak ev sahipleri + Partnerler ve destekçiler
+  hiddenSections: ["program", "odul", "juri", "partnerler"],
+
   venue: {
     name: "Arkhaus İstanbul",
     url: "https://arkhaus.io/",

@@ -351,3 +351,5 @@ a.ship-code:hover { border-color: var(--red); }
 .supporters-kicker { margin-top: 36px; }
 .footer-social { display: flex; gap: 8px; flex-wrap: wrap; }
 @media (max-width: 640px) { .host-grid { grid-template-columns: 1fr; } }
+
+[hidden] { display: none !important; }

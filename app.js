@@ -9,9 +9,20 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const usd = (n) => lang === "tr" ? n.toLocaleString("tr-TR") + " $" : "$" + n.toLocaleString("en-US");
 
+  /* ── sections hidden from the landing page (config.hiddenSections) ── */
+  const hidden = new Set(C.hiddenSections || []);
+  document.querySelectorAll("main > section[id]").forEach((sec) => { sec.hidden = hidden.has(sec.id); });
+  document.querySelectorAll('.nav-links a[href^="#"]').forEach((a) => { a.hidden = hidden.has(a.getAttribute("href").slice(1)); });
+
   /* ── i18n: static strings, meta, language switch ── */
   document.querySelectorAll("[data-i18n]").forEach((n) => { if (U[n.dataset.i18n] != null) n.innerHTML = U[n.dataset.i18n]; });
   document.querySelectorAll("[data-i18n-aria]").forEach((n) => n.setAttribute("aria-label", U[n.dataset.i18nAria]));
+  // Number the visible sections 00, 01, 02… so hidden ones leave no gaps.
+  let secNo = 0;
+  document.querySelectorAll("main > section[id]:not([hidden]) > .section-head .kicker, main > section[id]:not([hidden]) > .kicker, main > section[id]:not([hidden]) > .split .kicker").forEach((k) => {
+    const m = k.innerHTML.match(/^\d{2} \/ (.*)$/s);
+    if (m) k.innerHTML = `${String(secNo++).padStart(2, "0")} / ${m[1]}`;
+  });
   document.title = L.title;
   document.querySelector('meta[name="description"]').setAttribute("content", L.description);
   root.style.setProperty("--now-label", `" ● ${U.now}"`);
