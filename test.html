@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fuji DEX: Uniswap v2, v3 and v4 on Avalanche Fuji</title>
+  <meta name="description" content="A testnet DEX on Avalanche Fuji. Every trade is quoted on Uniswap v2, v3 and v4 pools at once and sent through the best one." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/apple-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="dex/dex.css" />
+</head>
+<body class="dx">
+  <a class="skip" href="#main">Skip to the app</a>
+  <div class="fog" aria-hidden="true"><div class="fog-plum"></div><div class="fog-dusk"></div><div class="fog-red"></div><div class="fog-grain"></div></div>
+
+  <header class="dx-top">
+    <nav class="dx-nav" aria-label="DEX">
+      <div class="dx-nav-left">
+        <a class="nav-brand" href="/" aria-label="DeFi Hackathon home">
+          <span class="brand-4v">4Vision</span>
+          <span class="brand-x">×</span>
+          <img src="assets/team1-turkiye.svg" alt="Team1 Türkiye" class="brand-t1" />
+        </a>
+        <div class="dx-tabs" role="tablist" aria-label="Sections">
+          <button type="button" role="tab" data-view="swap" aria-selected="true">Trade</button>
+          <button type="button" role="tab" data-view="pools" aria-selected="false">Pools</button>
+          <button type="button" role="tab" data-view="positions" aria-selected="false">Positions</button>
+          <button type="button" role="tab" data-view="faucet" aria-selected="false">Faucet</button>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <span class="dx-net" id="netChip"><i class="dot-status" aria-hidden="true"></i><span id="netLabel">Fuji</span></span>
+        <button class="btn btn-red sm" type="button" id="connectBtn">Connect wallet</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container dx-main" id="main">
+    <div class="dx-notice" id="notice" role="status" hidden></div>
+
+    <!-- SWAP -->
+    <section class="dx-view" id="view-swap" role="tabpanel" aria-label="Swap">
+      <div class="dx-trade">
+      <div class="dx-panel dx-chart" aria-label="Price chart">
+        <div class="dx-chart-top">
+          <div class="dx-chart-head" id="chartHead"></div>
+          <div class="dx-seg" id="chartWindow" role="group" aria-label="Time window">
+            <button type="button" data-w="1h">1H</button><button type="button" data-w="6h">6H</button><button type="button" data-w="24h">24H</button><button type="button" data-w="all">All</button>
+          </div>
+        </div>
+        <div class="dx-chart-plot" id="chartPlot"></div>
+        <p class="dx-sub" id="chartNote"></p>
+      </div>
+      <div class="dx-panel dx-swap">
+        <div class="dx-swap-head">
+          <h1 class="dx-title sm">Swap</h1>
+          <div class="dx-slip">
+            <button class="dx-chip" type="button" id="slipBtn" aria-haspopup="true" aria-expanded="false">Slippage <b id="slipVal">0.5%</b></button>
+            <div class="dx-pop" id="slipPop" hidden>
+              <p class="dx-pop-label">Max slippage</p>
+              <div class="dx-seg" id="slipSeg">
+                <button type="button" data-bps="10">0.1%</button><button type="button" data-bps="50">0.5%</button><button type="button" data-bps="100">1%</button>
+              </div>
+              <label class="dx-field-inline"><span>Custom</span><input id="slipCustom" inputmode="decimal" placeholder="0.5" autocomplete="off" /><span>%</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="dx-box sell">
+          <label for="amountIn" class="dx-box-label">Sell</label>
+          <div class="dx-box-row"><input class="dx-amount" id="amountIn" inputmode="decimal" placeholder="0" autocomplete="off" spellcheck="false" /><button class="dx-token" type="button" id="tokenInBtn"></button></div>
+          <div class="dx-box-foot"><span class="dx-quick"><button type="button" class="dx-mini" data-frac="50">Half</button><button type="button" class="dx-mini" data-frac="100">Max</button></span><p class="dx-bal" id="balIn">0</p></div>
+        </div>
+        <div class="dx-flip-wrap"><button class="dx-flip" type="button" id="flipBtn" aria-label="Switch sell and buy tokens">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></button></div>
+        <div class="dx-box buy">
+          <span class="dx-box-label">Buy</span>
+          <div class="dx-box-row"><output class="dx-amount" id="amountOut" for="amountIn">0</output><button class="dx-token" type="button" id="tokenOutBtn"></button></div>
+          <div class="dx-box-foot"><span></span><p class="dx-bal" id="balOut">0</p></div>
+        </div>
+
+        <button class="btn btn-red dx-cta" type="button" id="swapBtn" disabled>Enter an amount</button>
+        <ol class="dx-steps" id="swapSteps" hidden></ol>
+
+        <dl class="dx-facts" id="swapFacts" hidden>
+          <div><dt>Rate</dt><dd id="factRate"></dd></div>
+          <div><dt>Route</dt><dd id="factRoute"></dd></div>
+          <div><dt>Price impact</dt><dd id="factImpact"></dd></div>
+          <div><dt>Minimum received</dt><dd id="factMin"></dd></div>
+        </dl>
+
+      </div>
+      </div>
+
+      <div class="dx-routes-wrap">
+        <div class="dx-routes-head"><h2 class="dx-title sm">Routes</h2><p class="dx-sub" id="routesSub"></p></div>
+        <div class="dx-routes" id="routes"></div>
+      </div>
+    </section>
+
+    <!-- POOLS -->
+    <section class="dx-view" id="view-pools" role="tabpanel" aria-label="Pools" hidden>
+      <div class="dx-view-head">
+        <div><h1 class="dx-title">Pools</h1><p class="dx-sub">Live state read from the Fuji contracts</p></div>
+        <div class="dx-view-actions">
+          <div class="dx-seg" id="poolFilter" role="group" aria-label="Protocol version">
+            <button type="button" data-v="all" aria-pressed="true">All</button><button type="button" data-v="v2" aria-pressed="false">v2</button><button type="button" data-v="v3" aria-pressed="false">v3</button><button type="button" data-v="v4" aria-pressed="false">v4</button>
+          </div>
+          <button class="btn btn-white sm" type="button" id="newPositionBtn">Add liquidity</button>
+        </div>
+      </div>
+      <div class="dx-panel dx-table-wrap"><table class="dx-table" id="poolTable">
+        <thead><tr><th>Pool</th><th>Version</th><th class="num">Fee</th><th class="num">Price</th><th class="num">Active depth</th><th></th></tr></thead>
+        <tbody id="poolRows"></tbody>
+      </table></div>
+    </section>
+
+    <!-- ADD LIQUIDITY: one page, the sections change with the protocol version -->
+    <section class="dx-view" id="view-add" role="region" aria-label="New position" hidden>
+      <nav class="dx-crumbs" aria-label="Breadcrumb"><button type="button" data-go="positions">Your positions</button><span aria-hidden="true">/</span><span>New position</span></nav>
+      <div class="dx-view-head">
+        <div><h1 class="dx-title">New position</h1><p class="dx-sub" id="addVersionSub"></p></div>
+        <div class="dx-seg" id="addVersion" role="group" aria-label="Protocol version">
+          <button type="button" data-v="v2">v2</button><button type="button" data-v="v3">v3</button><button type="button" data-v="v4">v4</button>
+        </div>
+      </div>
+
+      <div class="dx-add">
+        <aside class="dx-panel dx-add-side" id="addPoolCard"></aside>
+
+        <div class="dx-panel dx-add-main">
+          <section class="dx-sec">
+            <h2 class="dx-sec-title">Select pair</h2>
+            <p class="dx-sec-sub">Choose the two tokens to provide. Prices below are quoted in the second token.</p>
+            <div class="dx-pairpick">
+              <button class="dx-token big" type="button" id="addTokenA"></button>
+              <button class="dx-flip inline" type="button" id="addSwapTokens" aria-label="Switch the two tokens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></button>
+              <button class="dx-token big" type="button" id="addTokenB"></button>
+            </div>
+          </section>
+
+          <section class="dx-sec" id="addFeeSec">
+            <h2 class="dx-sec-title">Fee tier</h2>
+            <p class="dx-sec-sub">The share of every swap that goes to liquidity providers. Each tier is its own pool.</p>
+            <div class="dx-tiers" id="addTiers" role="group" aria-label="Fee tier"></div>
+          </section>
+
+          <section class="dx-sec" id="addInitSec" hidden>
+            <h2 class="dx-sec-title">Set starting price</h2>
+            <p class="dx-sec-sub">This pool does not exist yet. Your position creates it at the price you set here.</p>
+            <label class="dx-init"><input id="addInitPrice" inputmode="decimal" placeholder="0" autocomplete="off" spellcheck="false" /><span id="addInitUnit"></span></label>
+          </section>
+
+          <section class="dx-sec" id="addRangeSec">
+            <h2 class="dx-sec-title">Set price range</h2>
+            <div class="dx-seg full big" id="addMode" role="group" aria-label="Range type">
+              <button type="button" data-mode="full">Full range</button><button type="button" data-mode="custom">Custom range</button>
+            </div>
+            <p class="dx-sec-sub" id="addModeSub"></p>
+            <div id="addRangeBody">
+              <div class="dx-rangeviz" id="addViz"></div>
+              <p class="dx-label">Price strategies</p>
+              <div class="dx-strats" id="addStrats"></div>
+              <div class="dx-bounds">
+                <div class="dx-bound"><label for="addMin">Min price</label><input id="addMin" inputmode="decimal" autocomplete="off" spellcheck="false" /><small id="addMinSub"></small>
+                  <span class="dx-steppers"><button type="button" data-step="min:-1" aria-label="Lower the min price by one tick step">&minus;</button><button type="button" data-step="min:1" aria-label="Raise the min price by one tick step">+</button></span></div>
+                <div class="dx-bound"><label for="addMax">Max price</label><input id="addMax" inputmode="decimal" autocomplete="off" spellcheck="false" /><small id="addMaxSub"></small>
+                  <span class="dx-steppers"><button type="button" data-step="max:-1" aria-label="Lower the max price by one tick step">&minus;</button><button type="button" data-step="max:1" aria-label="Raise the max price by one tick step">+</button></span></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="dx-sec">
+            <h2 class="dx-sec-title">Deposit tokens</h2>
+            <p class="dx-sec-sub" id="addDepositSub">Specify the token amounts for your liquidity contribution.</p>
+            <div class="dx-deposit">
+              <div class="dx-box buy" id="addBoxA">
+                <div class="dx-box-row"><input class="dx-amount" id="liqAmountA" inputmode="decimal" placeholder="0" autocomplete="off" spellcheck="false" aria-label="First token amount" /><span class="dx-token static" id="liqTokenA"></span></div>
+                <div class="dx-box-foot"><span class="dx-quick"><button type="button" class="dx-mini" data-liq-frac="A:25">25%</button><button type="button" class="dx-mini" data-liq-frac="A:50">50%</button><button type="button" class="dx-mini" data-liq-frac="A:75">75%</button><button type="button" class="dx-mini" data-liq-frac="A:100">Max</button></span><p class="dx-bal" id="liqBalA">0</p></div>
+              </div>
+              <div class="dx-box buy" id="addBoxB">
+                <div class="dx-box-row"><input class="dx-amount" id="liqAmountB" inputmode="decimal" placeholder="0" autocomplete="off" spellcheck="false" aria-label="Second token amount" /><span class="dx-token static" id="liqTokenB"></span></div>
+                <div class="dx-box-foot"><span class="dx-quick"><button type="button" class="dx-mini" data-liq-frac="B:25">25%</button><button type="button" class="dx-mini" data-liq-frac="B:50">50%</button><button type="button" class="dx-mini" data-liq-frac="B:75">75%</button><button type="button" class="dx-mini" data-liq-frac="B:100">Max</button></span><p class="dx-bal" id="liqBalB">0</p></div>
+              </div>
+            </div>
+            <dl class="dx-facts" id="liqFacts"></dl>
+            <button class="btn btn-red dx-cta" type="button" id="liqBtn" disabled>Enter an amount</button>
+            <ol class="dx-steps" id="liqSteps" hidden></ol>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- POSITIONS -->
+    <section class="dx-view" id="view-positions" role="tabpanel" aria-label="Positions" hidden>
+      <div class="dx-view-head">
+        <div><h1 class="dx-title">Positions</h1><p class="dx-sub">Your liquidity on v2, v3 and v4</p></div>
+        <div class="dx-view-actions"><button class="btn btn-white sm" type="button" data-open-liq>Add liquidity</button></div>
+      </div>
+      <div id="positionList"></div>
+    </section>
+
+    <!-- FAUCET -->
+    <section class="dx-view" id="view-faucet" role="tabpanel" aria-label="Faucet" hidden>
+      <div class="dx-view-head">
+        <div><h1 class="dx-title">Faucet</h1><p class="dx-sub">One claim gives every test token and some AVAX for gas. The tokens have no value.</p></div>
+        <div class="dx-view-actions"><a class="btn btn-glass sm" href="https://build.avax.network/console/primary-network/faucet" target="_blank" rel="noopener">Open Avalanche faucet</a></div>
+      </div>
+      <div class="dx-panel dx-table-wrap"><table class="dx-table">
+        <thead><tr><th>Token</th><th class="num">Per claim</th><th class="num">Your balance</th></tr></thead>
+        <tbody id="faucetRows"></tbody>
+      </table></div>
+      <div class="dx-claim">
+        <p class="dx-sub" id="faucetNote"></p>
+        <div><button class="btn btn-red dx-cta" type="button" id="claimBtn" disabled>Claim test tokens</button>
+        <ol class="dx-steps" id="claimSteps" hidden></ol></div>
+      </div>
+      <div class="dx-panel dx-contracts">
+        <div class="dx-panel-head"><h2 class="dx-title sm">Contracts</h2><p class="dx-sub" id="contractsSub"></p></div>
+        <div class="dx-table-wrap flat"><table class="dx-table"><tbody id="contractRows"></tbody></table></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container dx-footer">
+    <p class="small muted">Fuji DEX runs on Avalanche Fuji testnet only. Uniswap v2, v3 and v4 contracts, unaudited deployment.</p>
+    <a class="small" href="/">DeFi Hackathon</a>
+  </footer>
+
+  <!-- token picker -->
+  <dialog class="dx-dialog" id="tokenDlg" aria-labelledby="tokenDlgTitle">
+    <div class="dx-dialog-head"><h2 class="dx-title sm" id="tokenDlgTitle">Select a token</h2><button class="dx-x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <ul class="dx-token-list" id="tokenList"></ul>
+  </dialog>
+
+  <!-- wallet picker -->
+  <dialog class="dx-dialog" id="walletDlg" aria-labelledby="walletDlgTitle">
+    <div class="dx-dialog-head"><h2 class="dx-title sm" id="walletDlgTitle">Connect a wallet</h2><button class="dx-x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <ul class="dx-token-list" id="walletList"></ul>
+  </dialog>
+
+  <!-- remove liquidity -->
+  <dialog class="dx-dialog" id="removeDlg" aria-labelledby="removeDlgTitle">
+    <div class="dx-dialog-head"><h2 class="dx-title sm" id="removeDlgTitle">Remove liquidity</h2><button class="dx-x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <div class="dx-form">
+      <p class="dx-remove-pair" id="removePair"></p>
+      <div class="dx-seg full" id="removePct" role="group" aria-label="Share to remove">
+        <button type="button" data-pct="25">25%</button><button type="button" data-pct="50">50%</button><button type="button" data-pct="75">75%</button><button type="button" data-pct="100">100%</button>
+      </div>
+      <dl class="dx-facts" id="removeFacts"></dl>
+      <button class="btn btn-red dx-cta" type="button" id="removeBtn">Remove liquidity</button>
+      <ol class="dx-steps" id="removeSteps" hidden></ol>
+    </div>
+  </dialog>
+
+  <div class="dx-toasts" id="toasts" role="status" aria-live="polite"></div>
+  <script type="module" src="dex/app.js"></script>
+</body>
+</html>
