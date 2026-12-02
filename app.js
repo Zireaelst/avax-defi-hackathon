@@ -251,6 +251,7 @@
     setTimeout(() => { b.textContent = U.copy; }, 1600);
   });
   renderNetwork();
+  $("#dexLinks").innerHTML = C.dexLinks.map((u, i) => { const [h, p] = U.dexLinkLabels[i]; return `<li><a href="${esc(u)}"><b>${esc(h)}</b><span>${esc(p)}</span><i>→</i></a></li>`; }).join("");
 
   /* ── glyph field: a lit relief rendered as text characters ── */
   const RAMP = " .·:;-=+*xX#$%@";

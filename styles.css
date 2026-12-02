@@ -395,4 +395,18 @@ a.ship-code:hover { border-color: var(--red); }
   .net-table th, .net-table td { padding: 10px 12px; }
 }
 
+/* Fuji test DEX card (network section) */
+.dex-card { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: center; margin-top: 16px; padding: 32px; border-radius: var(--r-lg);
+  border: 1px solid var(--hair-strong); background: radial-gradient(60% 120% at 0% 100%, rgba(230,33,47,.18), transparent 70%), #050506; }
+.dex-title { font: 600 clamp(26px, 3vw, 36px)/1.08 var(--display); letter-spacing: -.03em; color: var(--ink); margin: 0 0 12px; }
+.dex-copy .muted { margin: 0 0 20px; max-width: 52ch; }
+.dex-links { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hair); }
+.dex-links a { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 14px 4px; border-bottom: 1px solid var(--hair); text-decoration: none; transition: padding .2s, background .2s; }
+.dex-links a:hover { padding-left: 12px; background: rgba(255,255,255,.02); }
+.dex-links b { font-weight: 500; color: var(--ink); } .dex-links span { font-size: 13px; color: var(--muted); }
+.dex-links b, .dex-links span { grid-column: 1; }
+.dex-links i { font-style: normal; grid-column: 2; grid-row: 1 / span 2; align-self: center; color: var(--red-text); }
+@media (max-width: 1024px) { .dex-card { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .dex-card { padding: 22px 16px; } }
+
 [hidden] { display: none !important; }

@@ -110,6 +110,8 @@ window.HACKATHON = {
       faucet: "",
     },
   ],
+  // Fuji test DEX (Uniswap v2/v3/v4) at /test (test.html); the hash opens a tab.
+  dexLinks: ["test.html", "test.html#pools", "test.html#add", "test.html#positions"],
   agentCurl: "curl -sL {site}/AGENTS.md -o AGENTS.md",
   templateUrl: "https://github.com/Zireaelst/defi-hackathon-template",
   // Submission steps: shared code/link per step; titles and text in the language blocks.
@@ -173,6 +175,8 @@ window.HACKATHON = {
         netAdded: "Eklendi ✓ Cüzdanın şimdi {name} ağında.", netRejected: "İstek cüzdanda reddedildi.", netPending: "Cüzdanında bekleyen bir istek var; önce onu onayla ya da kapat.",
         netNoWallet: "Tarayıcında bir EVM cüzdanı bulunamadı. Core veya MetaMask kurup sayfayı yenile.", netError: "Cüzdan bir hata döndürdü: {msg}", netPick: "Hangi cüzdana eklensin?",
         netRpcTitle: "RPC adresleri", netRpcAddr: "RPC adresi", netHeight: "Blok", netLatency: "Gecikme", netRefresh: "Yenile", netExplorers: "Explorer'lar", netDown: "yanıt yok",
+        dexKicker: "FUJI TEST DEX", dexTitle: "Uniswap v2, v3 ve v4<br/><span class=\"red\">Fuji'de, test token'larla</span>", dexLead: "Projeni test etmek için hazır likidite: swap yap, havuzlara bak, pozisyon aç. Faucet tek seferde gas için AVAX ve altı test token veriyor. Token'ların değeri yok.",
+        dexOpen: "DEX'i aç →", dexFaucet: "Test token al ↗", dexLinkLabels: [["Swap", "v2, v3 ve v4 havuzlarından en iyi fiyat"], ["Havuzlar", "15 havuzun canlı fiyatı ve derinliği"], ["Likidite ekle", "Fee tier, aralık ve başlangıç fiyatı"], ["Pozisyonlar", "Payın, ücretlerin, toplama ve çekme"]],
         shipKicker: "TESLİM", shipTitle: "Repo şablonu ve onchain kanıt", shipLead: "Herkes aynı şablonla teslim ediyor; jüri ve judge tool her projeyi aynı yerde, aynı formatta okuyor.", langLabel: "Dil", navAria: "Ana menü", homeAria: "Ana sayfa",
       },
 
@@ -311,6 +315,8 @@ window.HACKATHON = {
         netAdded: "Added ✓ Your wallet is now on {name}.", netRejected: "The request was rejected in the wallet.", netPending: "Your wallet has a pending request; approve or close it first.",
         netNoWallet: "No EVM wallet found in this browser. Install Core or MetaMask and reload the page.", netError: "The wallet returned an error: {msg}", netPick: "Which wallet should it go to?",
         netRpcTitle: "RPC endpoints", netRpcAddr: "RPC address", netHeight: "Block", netLatency: "Latency", netRefresh: "Refresh", netExplorers: "Explorers", netDown: "no response",
+        dexKicker: "FUJI TEST DEX", dexTitle: "Uniswap v2, v3 and v4<br/><span class=\"red\">on Fuji, with test tokens</span>", dexLead: "Ready-made liquidity to test your project against: swap, check the pools, open a position. One faucet claim gives AVAX for gas and six test tokens. The tokens have no value.",
+        dexOpen: "Open the DEX →", dexFaucet: "Get test tokens ↗", dexLinkLabels: [["Swap", "Best price across v2, v3 and v4 pools"], ["Pools", "Live price and depth for 15 pools"], ["Add liquidity", "Fee tier, range and starting price"], ["Positions", "Your share, fees, collect and remove"]],
         shipKicker: "SUBMISSION", shipTitle: "Repo template and onchain evidence", shipLead: "Everyone submits with the same template, so the jury and the judge tool read every project in the same place and format.", langLabel: "Language", navAria: "Main menu", homeAria: "Home",
       },
 
