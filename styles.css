@@ -409,4 +409,9 @@ a.ship-code:hover { border-color: var(--red); }
 @media (max-width: 1024px) { .dex-card { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .dex-card { padding: 22px 16px; } }
 
+/* navbar: DEX link opens its own page */
+.nav-links .nav-dex { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; margin: -5px 0; border-radius: var(--r-full); border: 1px solid rgba(230,33,47,.45); color: var(--ink); }
+.nav-links .nav-dex:hover { border-color: var(--red); background: rgba(230,33,47,.12); }
+.nav-links .nav-dex .dot { width: 6px; height: 6px; }
+
 [hidden] { display: none !important; }
