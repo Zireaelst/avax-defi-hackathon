@@ -1,0 +1,13 @@
+# Not served: source, tooling and local files. Everything else in the repo root is public.
+.git
+.gitignore
+.vercel
+.wrangler
+.DS_Store
+.env*
+node_modules
+contracts
+wrangler.jsonc
+vercel.json
+.assetsignore
+dex/deployments.local.json

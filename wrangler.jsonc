@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers, static assets only (no Worker script). Deploy: npx wrangler deploy
+  "name": "avax-defi-hackathon",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": ".",
+    // /test serves test.html, /foo/ serves foo/index.html (same as Vercel cleanUrls)
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  }
+}
