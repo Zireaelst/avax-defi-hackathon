@@ -28,7 +28,7 @@ Instructions for the AI coding agent helping a team take part in the DeFi Hackat
 | Judging | 2026-12-05T13:30:00Z–15:00:00Z |
 | Winners final | 2026-12-05T15:00:00Z (18:00 Istanbul), announced that evening on the 4Vision Live stage |
 | Submission | Fork link on the submission dashboard, shared at kickoff |
-| Repository template | https://github.com/Zireaelst/defi-hackathon-template (based on the Team1 Türkiye template; files also at https://avax-defi-hackathon.vercel.app/template/) |
+| Repository template | https://github.com/Zireaelst/defi-hackathon-template (based on the Team1 Türkiye template; single files at https://avax-defi-hackathon.vercel.app/template/<path>, e.g. https://avax-defi-hackathon.vercel.app/template/README.md) |
 | Submission manifest schema | https://avax-defi-hackathon.vercel.app/template/hackathon.schema.json |
 | Submission check | https://avax-defi-hackathon.vercel.app/template/scripts/check-submission.mjs |
 | Avalanche MCP server (read-only) | https://build.avax.network/api/mcp |

@@ -100,7 +100,7 @@ window.HACKATHON = {
     {
       id: "fuji", name: "Avalanche Fuji Testnet", chainId: 43113, symbol: "AVAX", testnet: true,
       rpcs: ["https://api.avax-test.network/ext/bc/C/rpc", "https://avalanche-fuji-c-chain-rpc.publicnode.com"],
-      explorers: [["Snowtrace (Routescan)", "https://testnet.snowtrace.io"], ["Snowscan (Etherscan)", "https://testnet.snowscan.xyz"], ["Avascan", "https://testnet.avascan.info"]],
+      explorers: [["Snowtrace (Routescan)", "https://testnet.snowtrace.io"], ["Avascan", "https://testnet.avascan.info"]],
       faucet: "https://build.avax.network/console/primary-network/faucet",
     },
     {
