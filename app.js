@@ -38,6 +38,52 @@
   /* ── bindings & links ── */
   document.querySelectorAll("[data-bind]").forEach((n) => { n.textContent = H[n.dataset.bind] ?? ""; });
   document.querySelectorAll("[data-apply]").forEach((a) => { a.href = H.applyUrl; a.target = "_blank"; a.rel = "noopener"; });
+
+  /* ── Team1 heading language: one red full stop per section heading ── */
+  document.querySelectorAll(".h2, .l1-title, .dex-title, .ship-title, .cta-card .display").forEach((h) => {
+    if (h.querySelector(".stop")) return;
+    const last = h.querySelector(".red") || h;
+    const text = last.textContent.trimEnd();
+    if (/[\p{L}\p{N}]$/u.test(text)) last.insertAdjacentHTML("beforeend", '<span class="stop">.</span>');
+    else if (text.endsWith(".")) last.innerHTML = last.innerHTML.replace(/\.(\s*)$/, '<span class="stop">.</span>$1');
+  });
+
+  /* ── nav: active section pill + mobile menu ── */
+  const navLinks = [...document.querySelectorAll('#navLinks a[href^="#"]')];
+  const markActive = (id) => navLinks.concat([...document.querySelectorAll('#navMenu a[href^="#"]')]).forEach((a) => {
+    if (a.getAttribute("href") === `#${id}`) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+  });
+  const watched = navLinks.map((a) => document.getElementById(a.getAttribute("href").slice(1))).filter((el) => el && !el.hidden);
+  if (watched.length && "IntersectionObserver" in window) {
+    const seen = new Map();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => seen.set(e.target.id, e.isIntersecting ? e.boundingClientRect.top : null));
+      const top = [...seen].filter(([, v]) => v !== null).sort((a, b) => Math.abs(a[1]) - Math.abs(b[1]))[0];
+      markActive(top ? top[0] : "");
+    }, { rootMargin: "-35% 0px -55% 0px" });
+    watched.forEach((el) => io.observe(el));
+  }
+  const toggle = $("#navToggle"), menu = $("#navMenu");
+  if (toggle && menu) {
+    const setOpen = (open) => {
+      if (open) {
+        const links = [...document.querySelectorAll("#navLinks a")].filter((a) => !a.hidden).map((a) => {
+          const c = a.cloneNode(true); c.removeAttribute("data-i18n"); return c;
+        });
+        const cta = document.querySelector(".nav-cta").cloneNode(true);
+        cta.classList.remove("sm", "nav-cta");
+        menu.replaceChildren(...links, cta);
+        menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+      }
+      menu.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+      document.querySelector(".nav-wrap").classList.toggle("open", open);
+    };
+    toggle.addEventListener("click", () => setOpen(menu.hidden));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) { setOpen(false); toggle.focus(); } });
+    document.addEventListener("pointerdown", (e) => { if (!menu.hidden && !e.target.closest(".nav-wrap")) setOpen(false); });
+    matchMedia("(min-width: 1101px)").addEventListener("change", (m) => { if (m.matches) setOpen(false); });
+  }
   $("#dayLink").href = H.dayUrl;
   $("#venueLink").href = H.venue.url; $("#venueLink").textContent = H.venue.name + " ↗"; $("#venueAddr").textContent = H.venue.address;
   $("#stats").innerHTML = C.stats.map((n, i) => `<div><dt>${esc(n)}</dt><dd>${esc(L.stats[i])}</dd></div>`).join("");

@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="assets/apple-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Kanit:wght@300;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script>(function(){var m={ajan:"agents",teslim:"submission",ag:"network",odul:"prizes",juri:"jury",degerlendirme:"judging",partnerler:"partners",sss:"faq"},h=location.hash.slice(1);if(m[h]){history.replaceState(null,"",location.pathname+location.search+"#"+m[h]);addEventListener("load",function(){var e=document.getElementById(m[h]);if(e)e.scrollIntoView();});}})();</script>
   <script>(function(){var q=new URLSearchParams(location.search).get("lang"),l=null;try{l=localStorage.getItem("lang")}catch(e){}var v=(q==="tr"||q==="en")?q:(l==="tr"||l==="en")?l:((navigator.language||"tr").toLowerCase().indexOf("tr")===0?"tr":"en");document.documentElement.lang=v;})();</script>
@@ -24,21 +24,24 @@
   <div class="fog" aria-hidden="true"><div class="fog-plum"></div><div class="fog-dusk"></div><div class="fog-red"></div><div class="fog-grain"></div></div>
 
   <header class="nav-wrap">
-    <nav class="nav glass" aria-label="Ana menü" data-i18n-aria="navAria">
+    <nav class="nav" aria-label="Ana menü" data-i18n-aria="navAria">
       <a class="nav-brand" href="#top" aria-label="Ana sayfa" data-i18n-aria="homeAria">
         <span class="brand-4v">4Vision</span>
         <span class="brand-x">×</span>
         <img src="assets/team1-turkiye.svg" alt="Team1 Türkiye" class="brand-t1" />
       </a>
-      <div class="nav-links">
-        <a href="#agents" data-i18n="navAgents">Ajanlar</a><a href="#network" data-i18n="navNetwork">Ağ</a><a href="test.html" class="nav-dex"><span class="dot" aria-hidden="true"></span><span data-i18n="navDex">Fuji DEX</span> <span aria-hidden="true">↗</span></a><a href="#tracks" data-i18n="navTracks">Track'ler</a><a href="#program" data-i18n="navProgram">Program</a><a href="#prizes" data-i18n="navPrizes">Ödüller</a>
-        <a href="#jury" data-i18n="navJury">Jüri</a><a href="#judging" data-i18n="navJudging">Değerlendirme</a><a href="#faq" data-i18n="navFaq">SSS</a>
+      <div class="nav-links" id="navLinks">
+        <a href="#agents" data-i18n="navAgents">Ajanlar</a><a href="#network" data-i18n="navNetwork">Ağ</a><a href="test.html" class="nav-dex"><span class="dot" aria-hidden="true"></span><span data-i18n="navDex">Fuji DEX</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a href="#tracks" data-i18n="navTracks">Track'ler</a><a href="#program" data-i18n="navProgram">Program</a><a href="#prizes" data-i18n="navPrizes">Ödüller</a><a href="#jury" data-i18n="navJury">Jüri</a><a href="#judging" data-i18n="navJudging">Değerlendirme</a><a href="#faq" data-i18n="navFaq">SSS</a>
       </div>
       <div class="nav-actions">
         <div class="lang" role="group" data-i18n-aria="langLabel" aria-label="Dil"><button type="button" data-lang="tr">TR</button><button type="button" data-lang="en">EN</button></div>
-        <a class="btn btn-red sm" data-apply><span data-i18n="apply">Başvur</span> <span aria-hidden="true">→</span></a>
+        <a class="btn btn-red sm nav-cta" data-apply><span data-i18n="apply">Başvur</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <button class="nav-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Menu" data-i18n-aria="menuAria">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="m-open" d="M4 7h16M4 12h16M4 17h16"/><path class="m-close" d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
       </div>
     </nav>
+    <div class="nav-menu" id="navMenu" hidden></div>
   </header>
 
   <main id="top">

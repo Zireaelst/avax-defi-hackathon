@@ -177,7 +177,7 @@ window.HACKATHON = {
         netRpcTitle: "RPC adresleri", netRpcAddr: "RPC adresi", netHeight: "Blok", netLatency: "Gecikme", netRefresh: "Yenile", netExplorers: "Explorer'lar", netDown: "yanıt yok",
         dexKicker: "FUJI TEST DEX", dexTitle: "Uniswap v2, v3 ve v4<br/><span class=\"red\">Fuji'de, test token'larla</span>", dexLead: "Projeni test etmek için hazır likidite: swap yap, havuzlara bak, pozisyon aç. Faucet tek seferde gas için AVAX ve altı test token veriyor. Token'ların değeri yok.",
         dexOpen: "DEX'i aç →", dexFaucet: "Test token al ↗", dexLinkLabels: [["Swap", "v2, v3 ve v4 havuzlarından en iyi fiyat"], ["Havuzlar", "15 havuzun canlı fiyatı ve derinliği"], ["Likidite ekle", "Fee tier, aralık ve başlangıç fiyatı"], ["Pozisyonlar", "Payın, ücretlerin, toplama ve çekme"]],
-        shipKicker: "TESLİM", shipTitle: "Repo şablonu ve onchain kanıt", shipLead: "Herkes aynı şablonla teslim ediyor; jüri ve judge tool her projeyi aynı yerde, aynı formatta okuyor.", langLabel: "Dil", navAria: "Ana menü", homeAria: "Ana sayfa",
+        shipKicker: "TESLİM", shipTitle: "Repo şablonu ve onchain kanıt", shipLead: "Herkes aynı şablonla teslim ediyor; jüri ve judge tool her projeyi aynı yerde, aynı formatta okuyor.", langLabel: "Dil", navAria: "Ana menü", homeAria: "Ana sayfa", menuAria: "Menü",
       },
 
       tagline: "Avalanche üzerinde DeFi ürünü geliştiren takımlar için bir haftalık hackathon. Son gün Arkhaus İstanbul'da.",
@@ -317,7 +317,7 @@ window.HACKATHON = {
         netRpcTitle: "RPC endpoints", netRpcAddr: "RPC address", netHeight: "Block", netLatency: "Latency", netRefresh: "Refresh", netExplorers: "Explorers", netDown: "no response",
         dexKicker: "FUJI TEST DEX", dexTitle: "Uniswap v2, v3 and v4<br/><span class=\"red\">on Fuji, with test tokens</span>", dexLead: "Ready-made liquidity to test your project against: swap, check the pools, open a position. One faucet claim gives AVAX for gas and six test tokens. The tokens have no value.",
         dexOpen: "Open the DEX →", dexFaucet: "Get test tokens ↗", dexLinkLabels: [["Swap", "Best price across v2, v3 and v4 pools"], ["Pools", "Live price and depth for 15 pools"], ["Add liquidity", "Fee tier, range and starting price"], ["Positions", "Your share, fees, collect and remove"]],
-        shipKicker: "SUBMISSION", shipTitle: "Repo template and onchain evidence", shipLead: "Everyone submits with the same template, so the jury and the judge tool read every project in the same place and format.", langLabel: "Language", navAria: "Main menu", homeAria: "Home",
+        shipKicker: "SUBMISSION", shipTitle: "Repo template and onchain evidence", shipLead: "Everyone submits with the same template, so the jury and the judge tool read every project in the same place and format.", langLabel: "Language", navAria: "Main menu", homeAria: "Home", menuAria: "Menu",
       },
 
       tagline: "A one-week hackathon for teams building DeFi products on Avalanche. The last day is at Arkhaus İstanbul.",
