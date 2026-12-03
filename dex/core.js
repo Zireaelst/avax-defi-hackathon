@@ -13,6 +13,7 @@ export const FEE_TIERS = [
   { fee: 10000, tickSpacing: 200 },
 ];
 export const V2_FEE = 3000;
+const isPlainV4Key = (key) => /^0x0{40}$/i.test(key.hooks) && FEE_TIERS.some((t) => t.fee === Number(key.fee) && t.tickSpacing === Number(key.tickSpacing));
 
 const MAX_U128 = (1n << 128n) - 1n;
 const MAX_U160 = (1n << 160n) - 1n;
@@ -317,8 +318,9 @@ export function createDex({ client, deployment, extraV4Keys = [] }) {
     const native0 = isNative(token0), native1 = isNative(token1);
     const pairName = `${token0.symbol} / ${token1.symbol}`;
     const label = `Add ${pairName} liquidity on ${version}`;
-    // A brand-new pool takes the amounts exactly: there is no price to slip from.
-    const min = (x) => (plan.exists ? minusSlippage(x, slippageBps) : version === "v2" ? x : 0n);
+    // A brand-new v2 pool takes the amounts exactly. A new v3 pool keeps slippage mins too: someone can
+    // initialize it at another price before this tx lands, and then createAndInitialize does nothing.
+    const min = (x) => (plan.exists || version !== "v2" ? minusSlippage(x, slippageBps) : x);
 
     if (version === "v2") {
       if (native0 || native1) {
@@ -435,7 +437,9 @@ export function createDex({ client, deployment, extraV4Keys = [] }) {
         if (info.status !== "success" || liq.status !== "success" || liq.result === 0n) return;
         const [key, packed] = info.result;
         const pool = pools.find((p) => p.version === "v4" && p.poolId === poolIdOf(key));
-        if (!pool) { unknownV4Keys.push(key); return; }
+        // Only adopt hookless pools on a standard fee tier: a position NFT can be sent to anyone, and a pool
+        // with a hook must never become a swap route or deposit target on this page.
+        if (!pool) { if (isPlainV4Key(key)) unknownV4Keys.push(key); return; }
         positions.push(concentrated(pool, { id: `v4:${tokenId}`, version: "v4", tokenId }, signed24(packed >> 8n), signed24(packed >> 32n), liq.result));
       });
     }

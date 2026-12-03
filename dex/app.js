@@ -3,7 +3,7 @@ import { createPublicClient, createWalletClient, http, custom, fallback, defineC
 import { createDex, executeSteps, FEE_TIERS } from "./core.js";
 import { getSqrtPriceAtTick, priceFromSqrt, encodeSqrtPriceX96 } from "./math.js";
 
-const LOCAL = new URLSearchParams(location.search).has("local"); // dev: anvil fork + deployments.local.json
+const LOCAL = new URLSearchParams(location.search).has("local") && ["localhost", "127.0.0.1"].includes(location.hostname); // dev only: anvil fork + deployments.local.json
 const RPCS = LOCAL ? ["http://127.0.0.1:8545"] : ["https://api.avax-test.network/ext/bc/C/rpc", "https://avalanche-fuji-c-chain-rpc.publicnode.com"];
 const EXPLORER = "https://testnet.snowtrace.io";
 const CHAIN_ID = 43113;
@@ -27,7 +27,7 @@ const publicClient = createPublicClient({ chain: fuji, transport: fallback(RPCS.
 const S = {
   deployment: null, dex: null, account: null, chainId: null, provider: null, walletClient: null,
   pools: [], balances: {}, positions: [], view: "swap", busy: false, loaded: false, poolFilter: "all",
-  swap: { tokenIn: null, tokenOut: null, amount: "", routes: [], pick: null, loading: false, slippageBps: store.get("dx:slip", 50), seq: 0 },
+  swap: { tokenIn: null, tokenOut: null, amount: "", routes: [], pick: null, loading: false, slippageBps: ((v) => (Number.isInteger(v) && v >= 1 && v <= 5000 ? v : 50))(store.get("dx:slip", 50)), seq: 0 },
   liq: { version: "v3", tokenA: null, tokenB: null, fee: 3000, mode: "full", dLo: null, dHi: null, strategy: null, initPrice: "", amountA: "", amountB: "", edited: "A", plan: null },
   remove: { position: null, percent: 100 },
 };
@@ -65,7 +65,7 @@ const disc = (t, cls = "") => LOGOS[t.symbol]
 const pairDisc = (a, b) => `<span class="tk-pair">${disc(a)}${disc(b)}</span>`;
 const chevron = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 const balanceOf = (t) => S.balances[t.address.toLowerCase()] ?? 0n;
-const txLink = (hash, text = "View") => (LOCAL ? "" : `<a href="${EXPLORER}/tx/${hash}" target="_blank" rel="noopener">${text}</a>`);
+const txLink = (hash, text = "View") => (LOCAL || !/^0x[0-9a-f]{64}$/i.test(hash) ? "" : `<a href="${EXPLORER}/tx/${hash}" target="_blank" rel="noopener">${text}</a>`);
 const deadline = () => BigInt(Math.floor(Date.now() / 1000) + 1200);
 
 /* ───────────── toasts and errors ───────────── */
@@ -370,7 +370,7 @@ function renderRoutes() {
 
 function initSwap() {
   const sw = S.swap, input = $("#amountIn");
-  input.addEventListener("input", () => { cleanInput(input); sw.amount = input.value; sw.pick = null; requote(250); });
+  input.addEventListener("input", () => { cleanInput(input); sw.amount = input.value; sw.pick = null; sw.routes = []; renderSwap(); requote(250); });
   $("#tokenInBtn").onclick = () => pickToken(sw.tokenIn, (t) => { if (t === sw.tokenOut) sw.tokenOut = sw.tokenIn; sw.tokenIn = t; sw.pick = null; sw.routes = []; requote(); });
   $("#tokenOutBtn").onclick = () => pickToken(sw.tokenOut, (t) => { if (t === sw.tokenIn) sw.tokenIn = sw.tokenOut; sw.tokenOut = t; sw.pick = null; sw.routes = []; requote(); });
   $("#flipBtn").onclick = () => {
@@ -384,7 +384,7 @@ function initSwap() {
     let amount = (balanceOf(sw.tokenIn) * BigInt(b.dataset.frac)) / 100n;
     if (sw.tokenIn.native && b.dataset.frac === "100") amount = amount > GAS_RESERVE ? amount - GAS_RESERVE : 0n;
     sw.amount = input.value = amount > 0n ? exact(amount, sw.tokenIn) : "";
-    sw.pick = null; requote();
+    sw.pick = null; sw.routes = []; requote();
   }));
   $("#routes").addEventListener("click", (e) => {
     const b = e.target.closest(".dx-route:not(:disabled)");
@@ -404,6 +404,9 @@ function initSwap() {
   gated($("#swapBtn"), async () => {
     const route = activeRoute();
     if (!route) return;
+    // Never swap on a quote for another amount or pair (the input can change while a quote is in flight).
+    const same = (x, y) => x.address.toLowerCase() === y.address.toLowerCase();
+    if (route.amountIn !== swapAmount() || !same(route.tokenIn, sw.tokenIn) || !same(route.tokenOut, sw.tokenOut)) return requote();
     const ok = await runFlow({ listEl: $("#swapSteps"), btn: $("#swapBtn"),
       build: () => S.dex.swapSteps({ route, account: S.account, slippageBps: sw.slippageBps, deadline: deadline() }) });
     if (ok) { sw.amount = input.value = ""; sw.routes = []; sw.pick = null; renderSwap(); }
