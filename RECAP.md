@@ -183,10 +183,10 @@ All 16 projects, in final ranking order. Builders are listed as they appear in e
 
 | # | Project | Team | Builders | Track | Idea in one line |
 |---|---|---|---|---|---|
-| 1 | carrytrade.fi | — | Feyyaz Numan Cavlak, Barış Bice | Lending, Borrowing & Yield | Open a multi-currency carry trade in one transaction and see the risk before signing |
+| 1 | carrytrade.fi | ITU Blockchain | Feyyaz Numan Cavlak, Barış Bice | Lending, Borrowing & Yield | Open a multi-currency carry trade in one transaction and see the risk before signing |
 | 2 | Exchange of AI | Token & Exchange | Çağan Çalışkan, Mehmet Buğra Alageyik | Trading & Liquidity | A market for AI inference capacity sold in standard units, with escrow and a compute price index |
-| 3 | Kalibra | Solo | Biar | Payments & Stablecoin Finance | Experts rate AI model outputs and get paid in USDC straight from a contract, with no middleman |
-| 4 | Belay | Solo | Samet | Lending, Borrowing & Yield | Rescues Aave positions before liquidation for a 0.5–2% fee instead of a 5–9% penalty, with zero keeper capital |
+| 3 | Kalibra | Solo | Biar Arf | Payments & Stablecoin Finance | Experts rate AI model outputs and get paid in USDC straight from a contract, with no middleman |
+| 4 | Belay | Solo | Samet Seyhanlıoğlu | Lending, Borrowing & Yield | Rescues Aave positions before liquidation for a 0.5–2% fee instead of a 5–9% penalty, with zero keeper capital |
 | 5 | Peshin | radyosu | Emir Ceylan, Ada Sarabil, Naz Zağlı | Real-World Assets (RWA) | Onchain dollar funding for Turkish exporters' receivables, built for licensed factoring companies |
 | 6 | LOCKSTEP | BBchain | Seyit Ali Değirmen, Ali Andaç Erdaş, Barış | Lending, Borrowing & Yield | Device-backed pay-as-you-go loans where the phone's hardware key proves the collateral onchain |
 | 7 | GuardVault | Solo | Nergis Kartal | DeFi Infrastructure & Risk Management | A smart crypto vault with bank-style fraud rules and passkey approval for risky transfers |
@@ -198,7 +198,7 @@ All 16 projects, in final ranking order. Builders are listed as they appear in e
 | 13 | Wicket | Solo | Marwa İpek | Lending, Borrowing & Yield | Sell staked AVAX (sAVAX) instantly instead of waiting 48 hours; vault depositors earn the fee |
 | 14 | Seans | HWBT (solo) | Enes Özkan | Trading & Liquidity | A Uniswap v4 hook that blocks swaps pushing FX pools off price while reference markets are closed |
 | 15 | Ulak | Solo | Yakup Bozkurt | Payments & Stablecoin Finance | Exporters collect invoices in USDC; the buyer signs once and Ulak delivers the payment |
-| 16 | Ouroboros | — | Yasir Kılınç, Berat Karaca | Payments & Stablecoin Finance | Nets circular trade debts on a private L1 and turns the remaining invoices into early cash |
+| 16 | Ouroboros | ITU Blockchain | Yasir Kılınç, Berat Karaca | Payments & Stablecoin Finance | Nets circular trade debts on a private L1 and turns the remaining invoices into early cash |
 
 ### Project details
 
