@@ -41,7 +41,7 @@ Onchain data was collected on 6 December 2026 from Snowtrace/Routescan, the Aval
 | Track | Projects | Names |
 |---|---|---|
 | Lending, Borrowing & Yield | 5 | carrytrade.fi, Belay, LOCKSTEP, AWIS, Wicket |
-| Payments & Stablecoin Finance | 5 | Kalibra, Gordion, oldubitti, Float402, Ulak |
+| Payments & Stablecoin Finance | 6 | Kalibra, Gordion, oldubitti, Float402, Ulak, Ouroboros |
 | Trading & Liquidity | 2 | Exchange of AI, Seans |
 | DeFi Infrastructure & Risk Management | 2 | GuardVault, DeFiFlow |
 | Real-World Assets (RWA) | 1 | Peshin |
@@ -172,3 +172,132 @@ Each project was scored by 3–5 judges (mostly 4). 4 of the top 6 projects run 
 ## 9. One-paragraph summary
 
 The Avalanche DeFi Hackathon received 77 applications and accepted 34 participants (8 teams and 15 solo builders). 16 projects were submitted, and every project forked the hackathon template (16 forks). All 16 projects deployed on Avalanche Fuji. Teams shipped at least 81 smart contracts, 94% of them source-verified on Snowtrace, and these contracts received at least 1,586 transactions. 7 projects launched their own Avalanche L1 that produces blocks, and at least 8 subnets/chains were created on the Fuji P-Chain. 6 projects used ICM/Teleporter, 3 used ICTT and 3 used the P-256 precompile. The winner, carrytrade.fi, runs a USDC-gas L1 with a Sepolia → Fuji → L1 flow, and 4 of the top 6 projects run their own L1.
+
+---
+
+## Appendix: Projects and teams
+
+All 16 projects, in final ranking order. Builders are listed as they appear in each project's README.
+
+### Overview
+
+| # | Project | Team | Builders | Track | Idea in one line |
+|---|---|---|---|---|---|
+| 1 | carrytrade.fi | — | Feyyaz Numan Cavlak, Barış Bice | Lending, Borrowing & Yield | Open a multi-currency carry trade in one transaction and see the risk before signing |
+| 2 | Exchange of AI | Token & Exchange | Çağan Çalışkan, Mehmet Buğra Alageyik | Trading & Liquidity | A market for AI inference capacity sold in standard units, with escrow and a compute price index |
+| 3 | Kalibra | Solo | Biar | Payments & Stablecoin Finance | Experts rate AI model outputs and get paid in USDC straight from a contract, with no middleman |
+| 4 | Belay | Solo | Samet | Lending, Borrowing & Yield | Rescues Aave positions before liquidation for a 0.5–2% fee instead of a 5–9% penalty, with zero keeper capital |
+| 5 | Peshin | radyosu | Emir Ceylan, Ada Sarabil, Naz Zağlı | Real-World Assets (RWA) | Onchain dollar funding for Turkish exporters' receivables, built for licensed factoring companies |
+| 6 | LOCKSTEP | BBchain | Seyit Ali Değirmen, Ali Andaç Erdaş, Barış | Lending, Borrowing & Yield | Device-backed pay-as-you-go loans where the phone's hardware key proves the collateral onchain |
+| 7 | GuardVault | Solo | Nergis Kartal | DeFi Infrastructure & Risk Management | A smart crypto vault with bank-style fraud rules and passkey approval for risky transfers |
+| 8 | DeFiFlow | Solo | Ahmet Selim Uğur | DeFi Infrastructure & Risk Management | No-code AI workflows that protect Aave loans, tested against real AVAX crashes |
+| 9 | Gordion | Solo | Umut Delek | Payments & Stablecoin Finance | Nets supply-chain invoices in one transaction and lends to the link that cannot pay |
+| 10 | oldubitti | Solo | Özgür Eryılmaz | Payments & Stablecoin Finance | A purchase layer for personal AI agents: a task budget onchain, parallel checkout, one payment |
+| 11 | AWIS | NeoX | Samet Ergüç, Uğur Coşkun, Zeynep Gül Özataş | Lending, Borrowing & Yield | Shows whether moving idle treasury funds to another Avalanche chain is worth the cost |
+| 12 | Float402 | Solo | Serdar Arif Çınar | Payments & Stablecoin Finance | Spending-limited corporate cards for AI agents, with the backing funds earning yield as collateral |
+| 13 | Wicket | Solo | Marwa İpek | Lending, Borrowing & Yield | Sell staked AVAX (sAVAX) instantly instead of waiting 48 hours; vault depositors earn the fee |
+| 14 | Seans | HWBT (solo) | Enes Özkan | Trading & Liquidity | A Uniswap v4 hook that blocks swaps pushing FX pools off price while reference markets are closed |
+| 15 | Ulak | Solo | Yakup Bozkurt | Payments & Stablecoin Finance | Exporters collect invoices in USDC; the buyer signs once and Ulak delivers the payment |
+| 16 | Ouroboros | — | Yasir Kılınç, Berat Karaca | Payments & Stablecoin Finance | Nets circular trade debts on a private L1 and turns the remaining invoices into early cash |
+
+### Project details
+
+**1. carrytrade.fi** · [GitHub](https://github.com/itublockchain/carrytrade) · [Live](https://carrytrade.fi) · [Video](https://youtu.be/M06CkDyZkVY)
+- **Problem:** Running a carry trade onchain (earn lira yield, borrow dollars) takes several manual borrow-and-swap rounds, and there is no market to borrow yen at all.
+- **Solution:** Pick the yield token and the funding currency, set leverage, and the position opens and closes with one signature. Net yield, break-even FX rate and liquidation rate are shown before signing.
+- **On Avalanche:** Own L1 Carrywall (818718) with USDC as gas and a deployer allowlist. A euro yield token moves from Sepolia to the L1 through Chainlink CCIP and ICM.
+- **Next:** Real price feeds, a testnet league, then a capped launch.
+
+**2. Exchange of AI** · [GitHub](https://github.com/cagancaliskan/defi-tne) · [Live](https://app.exchangeof.ai) · [Video](https://youtu.be/8keb1J0OOZU)
+- **Problem:** GPU and data center owners have no standard way to sell AI inference capacity, and buyers have no delivery guarantee.
+- **Solution:** Capacity is sold in standard units by duration, region and service class. Payment sits in escrow, sellers post collateral, delivery is metered, and trades feed an onchain Compute Price Index. A Commitment Desk lets companies transfer unused AI commitments.
+- **On Avalanche:** 14 verified contracts on Fuji, 780 transactions from 26 addresses.
+- **Next:** Fuji pilot (Dec 2026 – Feb 2027), external audit and its own L1 (Mar – May 2027).
+
+**3. Kalibra** · [GitHub](https://github.com/justbiar/kalibra) · [Live](https://kalibra.selfbiar.workers.dev/) · [Video](https://www.youtube.com/watch?v=r2t57bPo8Mc)
+- **Problem:** Experts who rate AI model outputs (RLHF) depend on closed platforms for pay and get paid through high-fee intermediaries. Companies cannot see where their money goes.
+- **Solution:** Companies lock the budget in USDC up front. Experts verify with GitHub or ORCID, pass a test and stake a small deposit. Hidden check questions catch cheaters, whose stake is slashed and paid to honest experts.
+- **On Avalanche:** Fuji with Circle USDC, plus its own L1 (288960) with gas token KALI, Native Minter and an ICTT bridge for USDC.
+- **Next:** Keep building part time.
+
+**4. Belay** · [GitHub](https://github.com/SmtDcs/belay) · [Live](https://belay-fi.vercel.app/) · [Video](https://youtu.be/IVjMiYDGT0I)
+- **Problem:** Aave V3 on Avalanche holds about $110M in loans. Liquidations cost borrowers a 5–9% penalty, and Avalanche has no DeFi Saver-style protection.
+- **Solution:** Borrowers register a rescue rule. When health factor drops, any keeper repays just enough debt for a 0.5–2% premium. With FlashRescue, a keeper needs no capital: flash loan, rescue and swap on LFJ in one transaction.
+- **On Avalanche:** Aave V3 and LFJ V2.2 Liquidity Book on C-Chain, tested against a mainnet fork.
+- **Next:** Mainnet launch on Aave V3 + LFJ, an Aave V4 adapter and a Team1 Mini Grants application.
+
+**5. Peshin** · [GitHub](https://github.com/EmirC356/radyosu-defi) · [Live](https://peshin-xi.vercel.app) · [Video](https://drive.google.com/file/d/1qinkXfNhG6VeV6NgsDM86BG3qN3oZ_W8/view)
+- **Problem:** Turkish exporters selling on open account wait months to get paid, and factoring funding is slow and expensive.
+- **Solution:** The exporter registers the receivable, the foreign buyer confirms it, and an allowlisted funder pays the discounted amount in USDC in the same transaction. An ERC-4626 pool shares the risk among approved institutions.
+- **On Avalanche:** 3 verified contracts on Fuji (150 tests), plus a permissioned L1 (77551) where the chain itself decides who can transact.
+- **Next:** Pilot talks with a licensed factoring company.
+
+**6. LOCKSTEP** · [GitHub](https://github.com/sayweer/lockstep) · [Live](https://lockstep-omega.vercel.app/) · [Video](https://youtu.be/5BFR1tx68As)
+- **Problem:** Investors funding pay-as-you-go device loans in emerging markets cannot verify that the devices exist or that the remote lock works.
+- **Solution:** Each phone registers a hardware P-256 key and sends a signed daily heartbeat that the contract verifies onchain. Lock levels are computed by the contract, never by the lender. Repaying in USDC unlocks the device over ICM in about 4 seconds, tested on a real Android phone.
+- **On Avalanche:** Senior and junior ERC-4626 tranches on Fuji, device contracts on its own L1 (202612), P-256 precompile, ICM.
+- **Next:** Testnet pilot with a Kenyan PAYGo distributor and Team1 grant applications.
+
+**7. GuardVault** · [GitHub](https://github.com/nergiskartal/defi-hackathon-template-2) · [Live](https://guardvault-delta.vercel.app) · [Video](https://youtu.be/5c2Uc3kvQFk)
+- **Problem:** Crypto transfers cannot be reversed, and address poisoning, social engineering and stolen keys can drain a wallet in seconds.
+- **Solution:** A smart vault with bank-style rules: first transfers to new contacts are delayed, lookalike addresses are blocked, a daily USD limit uses Chainlink, and over-limit transfers or emergency freezes need a phone passkey.
+- **On Avalanche:** The P-256 precompile verifies passkeys for about 7k gas instead of 240k.
+- **Next:** Start with Turkish crypto communities and look for a B2B partner (exchange or wallet).
+
+**8. DeFiFlow** · [GitHub](https://github.com/Aselimu/DeFiFlow) · [Live](https://web-defiflow.vercel.app) · [Demo](https://web-defiflow.vercel.app/demo)
+- **Problem:** Borrowers on Aave who use AVAX as collateral have no simple way to automate protection against price crashes.
+- **Solution:** Users describe a protection plan in plain language. AI turns it into a visual flow, tests it against real AVAX crises (FTX, Terra/LUNA), and a contract enforces it from a locked reserve. AI suggests, the contract limits.
+- **On Avalanche:** AaveGuard on Fuji on top of real Aave V3, Chainlink AVAX/USD, mainnet Aave data.
+- **Next:** Grow if users ask for it, guided by the first ten user conversations.
+
+**9. Gordion** · [GitHub](https://github.com/umutdelek1/gordion) · [Live](https://gordion-avalanche.vercel.app) · [Video](https://youtu.be/QlvJTwQhIQI)
+- **Problem:** Firms in a supply chain owe each other at the same time, and one unpaid link stalls the whole chain.
+- **Solution:** Confirmed invoices are collected, a solver finds a plan that cancels circular debt without cash, and one atomic transaction settles every leg. An ERC-4626 vault lends to the link that cannot pay.
+- **On Avalanche:** Verified contracts on Fuji. In the demo, €230,000 of debt closed with €74,000 of cash and €22,000 of credit. A consortium L1 was created on the P-Chain.
+- **Next:** Full time: a netting-only pilot with one supplier network, then a EURC pilot in the EU.
+
+**10. oldubitti** · [GitHub](https://github.com/ozgureyilmaz/oldubitti) · [Live](https://oldubitti.solodot.io) · [Video](https://youtu.be/l7YuMI49M14)
+- **Problem:** Letting an AI agent spend money means either handing over a card or doing the last step yourself, and card checkouts are slow.
+- **Solution:** The user sets a task budget in an Avalanche vault with a per-task limit, approved merchants and an expiry. The agent checks out at all matching offers at once, completes the first one, and pays once.
+- **On Avalanche:** Vault and payments on Fuji with USDC, built on x402. The demo eSIM purchase took about 27 seconds.
+- **Next:** More agents through MCP, real merchants through x402, and mainnet.
+
+**11. AWIS** · [GitHub](https://github.com/Sametergucc/awis-mvp) · [Live](https://awis-mvp.vercel.app/?testnet) · [Video](https://drive.google.com/drive/folders/1-c1O3_wRfl9NArEQusVtRwEkNW6zZGJ4)
+- **Problem:** Teams with idle treasury funds do not know whether moving them to another chain for yield is worth the cost.
+- **Solution:** AWIS keeps the money the team needs, then calculates whether deploying the rest on another Avalanche chain pays off after costs.
+- **On Avalanche:** Sent test USDC from Fuji to Dispatch with ICM/ICTT, deposited into a pool and withdrew it back.
+
+**12. Float402** · [GitHub](https://github.com/Angel-Dev-Studio/defi-hackathon-2026) · [Live](https://float402.vercel.app) · [Video](https://github.com/Angel-Dev-Studio/defi-hackathon-2026/blob/gelistirme/docs/Float402-demo.mp4)
+- **Problem:** Companies need to give AI agents a spending budget with hard limits, without leaving the money idle.
+- **Solution:** Each agent gets hourly and daily limits in a contract. Breaking the limit stops the agent, and unfreezing needs 2-of-3 passkeys. Vendors batch x402 micro-payments, can sell receivables to a pool, and the company's funds earn yield on Morpho as collateral.
+- **On Avalanche:** 21 contracts on Fuji, P-256 precompile, its own permissioned L1 (161901), ICM delivered from Dispatch to Fuji, ERC-8004, Chainlink. 781 contract tests.
+- **Next:** A Team1/ScaleX grant application, then a pilot with one company running agents on Fuji.
+
+**13. Wicket** · [GitHub](https://github.com/mrvipek259-ui/wicket) · [Live](https://wicket-rust.vercel.app) · [Video](https://youtu.be/r31VHUpI_IY)
+- **Problem:** About 50,000 AVAX a day is queued for unstaking from BENQI sAVAX. Holders either wait 48 hours or sell on a DEX with slippage.
+- **Solution:** Sell sAVAX to an ERC-4626 vault for AVAX at BENQI's own rate, starting at a 0.066% fee. The vault waits in BENQI's queue, and depositors earn the fee. No admin key, no oracle.
+- **On Avalanche:** Built around BENQI sAVAX, which exists only on Avalanche. Live on Fuji with a labeled mock and tested against real sAVAX on a mainnet fork.
+- **Next:** Keep building if a prize or grant covers the audit and mainnet launch.
+
+**14. Seans** · [GitHub](https://github.com/enesteve0/defi-hackathon-template) · [Live](https://enesteve0.github.io/seans-demo/) · [Video](https://youtu.be/0XpCQrp5jNw)
+- **Problem:** FX stablecoins and tokenized assets trade 24/7 in AMMs, but the markets that price them close. One weekend swap moved a mainnet EURC/USDC pool about 3% off the Chainlink rate.
+- **Solution:** A Uniswap v4 hook that, while the FX market is closed, rejects swaps that would push the pool price outside a band around the last Chainlink close. No owner, no pause, and it can never block liquidity withdrawals.
+- **On Avalanche:** Installed on the organizers' Uniswap v4 pool on Fuji with Circle USDC/EURC and Chainlink EUR/USD. 77 tests, including mainnet fork tests.
+- **Next:** Continue at about 10 hours a week.
+
+**15. Ulak** · [GitHub](https://github.com/Nghtphl/ulak) · [Live](https://ulak-rho.vercel.app) · [Video](https://youtu.be/PcKikbX-nJM)
+- **Problem:** Exporting SMEs lose time and fees collecting payments from abroad.
+- **Solution:** The foreign buyer opens a payment link and pays in USDC with one signature, without buying AVAX. The invoice is marked paid automatically.
+- **On Avalanche:** USDC is locked on Fuji and sent over ICM to its own L1 (362699), where native USDC is minted and the invoice is paid in the same call. USDC is the L1's gas token, and only approved businesses can transact.
+- **Next:** Open the L1 → C-Chain direction, replace manual KYC with a provider, and pilot with a few exporters.
+
+**16. Ouroboros** · [GitHub](https://github.com/exTypen/ouroboros) · [Live](https://ouroboros.extypen.me)
+- **Problem:** Firms that sell to each other on credit are debtors and creditors at the same time, yet each pays its debts in cash, and the invoice graph is a trade secret.
+- **Solution:** Invoices live on a private permissioned L1, circular debts are netted without cash, and remaining invoices can be financed early from a public pool on C-Chain that only sees anonymized claims.
+- **On Avalanche:** A private validatorOnly L1 (487731) with its own gas token, connected to an ERC-4626 pool on Fuji in both directions with ICM and ICTT. Real Circle USDC moved from Sepolia with CCTP.
+
+### After the hackathon
+
+- **Plan to keep building:** At least 12 of 16 teams said so in their README.
+- **Grant pipeline:** Belay (Team1 Mini Grants), LOCKSTEP and Float402 (Team1/ScaleX) plan to apply.
+- **Pilots:** Peshin (licensed factoring company), LOCKSTEP (Kenyan PAYGo distributor), Gordion (supplier network, then EURC in the EU), Ulak (exporters), Float402 (company running agents), Exchange of AI (Fuji pilot, Dec 2026 – Feb 2027).
